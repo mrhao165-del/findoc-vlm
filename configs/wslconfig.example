@@ -1,0 +1,15 @@
+# Copy this file to C:\Users\<YourWindowsUsername>\.wslconfig
+# Then run `wsl --shutdown` in PowerShell to apply changes.
+#
+# Target Host: Windows 11/10, Intel i7-11800H, 16 GB RAM (15.7 GB usable).
+# Purpose: Prevent Docker Desktop / WSL2 / kind from exhausting Windows host RAM.
+
+[wsl2]
+memory=8GB
+processors=6
+swap=4GB
+localhostForwarding=true
+
+[experimental]
+autoMemoryReclaim=gradual
+sparseVhd=true

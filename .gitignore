@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Data, Models & Caches (managed by DVC / HF Hub / Google Drive)
+# Use wildcard `/*` instead of trailing `/` so Git traverses subdirectories for `.dvc` & split manifests
+data/raw/*
+data/interim/*
+data/processed/*
+!data/processed/splits/
+data/processed/splits/*
+!data/processed/splits/*.json
+!data/processed/splits/.gitkeep
+!data/**/*.dvc
+
+cache/
+models/
+outputs/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tar
+*.tar.gz
+*.zip
+*.parquet
+*.sqlite
+*.db
+
+# Re-allow small versioned test fixtures AFTER binary/document wildcard rules
+!data/sample_fixtures/
+!data/sample_fixtures/**
+
+# Reports (commit finalized full summaries; ignore temporary smoke artifacts)
+reports/smoke/
+*.tmp
+
+# Infrastructure & Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!infra/terraform/*.tfvars.example
+kubeconfig*
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
