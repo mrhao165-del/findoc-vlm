@@ -154,7 +154,7 @@ Every script in `benchmarks/` MUST emit machine-readable JSON + Markdown matchin
 | Base `Qwen2.5-VL-7B-Instruct` | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
 | Fine-tuned `Qwen2.5-VL-7B` (SFT only) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
 | Fine-tuned `Qwen2.5-VL-7B` (SFT + DPO, AWQ/FP8) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| Frontier API (`gemini-3.5-flash-lite`) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
+| Frontier API (`gemini-3.5-flash-lite`) | `99.0%` | `0.4480` | `0.7745` (Struct `0.8267`) | `100.0% (13/13)` | `$0.8784` |
 | Frontier API (`gemini-2.5-pro`) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
 
 ### Table 2 — Pure vLLM GPU Serving Concurrency Benchmark (Phase 3)

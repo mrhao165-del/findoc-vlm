@@ -13,7 +13,7 @@ from typing import Any
 
 from datasets import load_dataset  # type: ignore[import-untyped]
 from huggingface_hub import HfApi, hf_hub_download
-from huggingface_hub.errors import HfHubHTTPError
+from huggingface_hub.errors import HfHubHTTPError, LocalEntryNotFoundError
 from PIL import Image
 
 from src.contracts.api_cache import compute_file_sha256
@@ -25,7 +25,7 @@ from src.contracts.financial import (
     ReportedTotals,
     StatementType,
 )
-from src.data.image_utils import render_pdf_pages, smart_resize_for_vlm
+from src.data.image_utils import render_pdf_pages, smart_resize_for_vlm, valid_cached_png_dims
 from src.data.vietfintab_parser import canonicalize_ticker, reconstruct_vietfintab_sample
 from src.eval.vn_number_normalizer import normalize_vi_text, normalize_vn_number
 
@@ -63,6 +63,14 @@ DEFAULT_VN30_PDF_TICKERS: tuple[str, ...] = (
 )
 
 
+def _is_permanent_hf_http_error(exc: Exception) -> bool:
+    return (
+        isinstance(exc, HfHubHTTPError)
+        and exc.response is not None
+        and exc.response.status_code in (400, 401, 403, 404)
+    )
+
+
 def _compute_backoff_seconds(exc: Exception, attempt: int) -> float:
     scale = float(1 << attempt)
     if (
@@ -78,16 +86,53 @@ def _compute_backoff_seconds(exc: Exception, attempt: int) -> float:
             except ValueError:
                 pass
         return min(60.0, 10.0 * scale)
+    if "429" in str(exc):
+        return min(60.0, 10.0 * scale)
     return min(30.0, 1.5 * scale)
 
 
-def _retry_hf_download(repo_id: str, filename: str, *, repo_type: str = "dataset") -> Path:
+def _retry_hf_download(
+    repo_id: str,
+    filename: str,
+    *,
+    repo_type: str = "dataset",
+    prefer_local_cache: bool = True,
+    local_dir: Path | None = None,
+) -> Path:
+    if prefer_local_cache:
+        if local_dir is not None:
+            candidate = local_dir / filename
+            if candidate.exists() and candidate.stat().st_size > 0:
+                return candidate
+        try:
+            local = hf_hub_download(
+                repo_id=repo_id,
+                filename=filename,
+                repo_type=repo_type,
+                local_files_only=True,
+            )
+            return Path(local)
+        except (LocalEntryNotFoundError, FileNotFoundError, OSError):
+            pass
+
     last_err: Exception | None = None
     for attempt in range(7):
         try:
-            local = hf_hub_download(repo_id=repo_id, filename=filename, repo_type=repo_type)
+            kwargs: dict[str, Any] = {
+                "repo_id": repo_id,
+                "filename": filename,
+                "repo_type": repo_type,
+            }
+            if local_dir is not None:
+                local_dir.mkdir(parents=True, exist_ok=True)
+                kwargs["local_dir"] = local_dir
+            local = hf_hub_download(**kwargs)
             return Path(local)
-        except (HfHubHTTPError, OSError) as exc:
+        except Exception as exc:  # noqa: BLE001
+            # Fail fast on permanent 4xx or Windows MAX_PATH (WinError 3 / 206)
+            win_err = getattr(exc, "winerror", None)
+            if _is_permanent_hf_http_error(exc) or win_err in (3, 206):
+                raise
             last_err = exc
             if attempt == 6:
                 break
@@ -113,12 +158,8 @@ def _retry_list_repo_tree(
                     recursive=recursive,
                 )
             )
-        except (HfHubHTTPError, OSError) as exc:
-            if (
-                isinstance(exc, HfHubHTTPError)
-                and exc.response is not None
-                and exc.response.status_code == 404
-            ):
+        except Exception as exc:  # noqa: BLE001
+            if _is_permanent_hf_http_error(exc):
                 raise
             last_err = exc
             if attempt == 6:
@@ -128,9 +169,14 @@ def _retry_list_repo_tree(
 
 
 def _save_resized_image(src_img: Image.Image, dest_path: Path) -> str:
+    if valid_cached_png_dims(dest_path) is not None:
+        return compute_file_sha256(dest_path)
+
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     resized = smart_resize_for_vlm(src_img)
-    resized.save(dest_path, format="PNG", optimize=True)
+    tmp_path = dest_path.with_suffix(".png.tmp")
+    resized.save(tmp_path, format="PNG", optimize=True)
+    tmp_path.replace(dest_path)
     return compute_file_sha256(dest_path)
 
 
@@ -139,7 +185,9 @@ def _ingest_vietfintab(
     max_samples: int,
     images_dir: Path,
 ) -> list[dict[str, Any]]:
-    meta_path = _retry_hf_download("WuanHP/VietFinTab", "metadata.jsonl")
+    meta_path = _retry_hf_download(
+        "WuanHP/VietFinTab", "metadata.jsonl", prefer_local_cache=False
+    )
     rows = [
         json.loads(line)
         for line in meta_path.read_text(encoding="utf-8").splitlines()
@@ -202,7 +250,7 @@ def _ingest_vietfintab(
 
     records: list[dict[str, Any]] = []
     total_selected = len(selected)
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(_process_single, row) for row in selected]
         for done, fut in enumerate(as_completed(futures), start=1):
             records.append(fut.result())
@@ -312,15 +360,26 @@ def _cord_sample_to_record(
 def _ingest_cord_v2(*, max_samples: int, images_dir: Path) -> list[dict[str, Any]]:
     if max_samples <= 0:
         return []
-    ds = load_dataset("naver-clova-ix/cord-v2", split="train", streaming=True)
-    records: list[dict[str, Any]] = []
-    for idx, sample in enumerate(ds):
-        if len(records) >= max_samples:
-            break
-        records.append(_cord_sample_to_record(idx=idx, sample=sample, images_dir=images_dir))
-        if len(records) % 100 == 0 or len(records) == max_samples:
-            print(f"[CORD-v2] {len(records)}/{max_samples} processed", flush=True)
-    return records
+    last_err: Exception | None = None
+    for attempt in range(3):
+        try:
+            ds = load_dataset("naver-clova-ix/cord-v2", split="train", streaming=True)
+            records: list[dict[str, Any]] = []
+            for idx, sample in enumerate(ds):
+                if len(records) >= max_samples:
+                    break
+                records.append(
+                    _cord_sample_to_record(idx=idx, sample=sample, images_dir=images_dir)
+                )
+                if len(records) % 100 == 0 or len(records) == max_samples:
+                    print(f"[CORD-v2] {len(records)}/{max_samples} processed", flush=True)
+            return records
+        except Exception as exc:  # noqa: BLE001
+            last_err = exc
+            if attempt == 2:
+                break
+            time.sleep(3.0 * float(1 << attempt))
+    raise RuntimeError(f"Failed streaming naver-clova-ix/cord-v2: {last_err}")
 
 
 def _ingest_tinixai_pdfs(
@@ -373,7 +432,12 @@ def _ingest_tinixai_pdfs(
             if not pdf_paths:
                 continue
             chosen_pdf = pdf_paths[0]
-            local_pdf = _retry_hf_download("tinixai/ocr_annual_financials", chosen_pdf)
+            pdf_local_dir = images_dir.parent / "hf_pdfs"
+            local_pdf = _retry_hf_download(
+                "tinixai/ocr_annual_financials",
+                chosen_pdf,
+                local_dir=pdf_local_dir,
+            )
             year_str = y_path.rstrip("/").split("/")[-1]
             fiscal_year = int(year_str) if year_str.isdigit() else None
             doc_id = Path(chosen_pdf).stem
