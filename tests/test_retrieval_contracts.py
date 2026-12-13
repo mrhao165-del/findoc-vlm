@@ -344,3 +344,32 @@ def test_embed_corpus_b_to_npy_preserves_order_and_syncs(
     assert (sync_dir / out_npy.name).exists()
     assert (sync_dir / meta_json.name).exists()
     assert (sync_dir / chunks_gz.name).exists()
+
+
+def test_ocr_cache_store_skips_truncated_trailing_json_line(tmp_path: Path) -> None:
+    import json
+
+    from src.ingestion.ocr_pipeline import OcrCacheStore
+
+    cache_path = tmp_path / "pipeline_a_ocr_cache.jsonl"
+    valid_row = {
+        "record_id": "vietfintab_VNM_2024_1",
+        "image_sha256": "deadbeef",
+        "engine_used": "docling",
+        "chars": 12,
+        "markdown": "| A | 1 |",
+    }
+    cache_path.write_text(
+        json.dumps(valid_row) + '\n{"record_id": "broken',
+        encoding="utf-8",
+    )
+
+    store = OcrCacheStore(cache_path)
+    loaded = store.get("deadbeef")
+    assert loaded is not None
+    assert loaded["record_id"] == "vietfintab_VNM_2024_1"
+    # Verify corrupted trailing fragment was cleaned so appending next entry stays valid JSONL
+    store.put_and_append({**valid_row, "image_sha256": "cafebabe", "record_id": "rec_2"})
+    lines = [ln for ln in cache_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert len(lines) == 2
+    assert json.loads(lines[1])["image_sha256"] == "cafebabe"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import shutil
 from collections.abc import Sequence
@@ -131,6 +132,9 @@ class DoclingOcrExtractor:
             ) from exc
 
         pipe_opts = PdfPipelineOptions(do_ocr=True, do_table_structure=True)
+        logging.getLogger("RapidOCR").setLevel(logging.ERROR)
+        logging.getLogger("rapidocr").setLevel(logging.ERROR)
+        logging.getLogger("docling.models.stages.ocr.rapid_ocr_model").setLevel(logging.ERROR)
         self._docling_converter = DocumentConverter(
             format_options={
                 InputFormat.PDF: PdfFormatOption(pipeline_options=pipe_opts),
@@ -202,13 +206,28 @@ class OcrCacheStore:
     def _load_existing(self) -> None:
         if not self.cache_path.exists():
             return
-        for line in self.cache_path.read_text(encoding="utf-8").splitlines():
+        had_corrupt_line = False
+        for line in self.cache_path.read_text(encoding="utf-8", errors="ignore").splitlines():
             if not line.strip():
                 continue
-            row = json.loads(line)
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                had_corrupt_line = True
+                continue
+            if not isinstance(row, dict):
+                had_corrupt_line = True
+                continue
             sha = str(row.get("image_sha256") or "")
             if sha:
                 self.entries[sha] = row
+        if had_corrupt_line:
+            tmp_path = self.cache_path.with_suffix(".jsonl.tmp")
+            content = "".join(
+                json.dumps(v, ensure_ascii=False) + "\n" for v in self.entries.values()
+            )
+            tmp_path.write_text(content, encoding="utf-8")
+            os.replace(tmp_path, self.cache_path)
 
     def get(self, image_sha256: str) -> dict[str, Any] | None:
         return self.entries.get(image_sha256)
@@ -238,9 +257,12 @@ def run_ocr_pipeline(
     export_snapshot_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Run real OCR (zero GT leakage) -> table-aware chunking -> BGE-M3 -> Qdrant."""
-    if resume and sync_dir is not None and not ocr_cache_path.exists():
+    if resume and sync_dir is not None:
         synced_src = sync_dir / ocr_cache_path.name
-        if synced_src.exists():
+        if synced_src.exists() and (
+            not ocr_cache_path.exists()
+            or synced_src.stat().st_size > ocr_cache_path.stat().st_size
+        ):
             ocr_cache_path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(synced_src, ocr_cache_path)
 
