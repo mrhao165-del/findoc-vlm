@@ -1,4 +1,4 @@
-name: Phase 0 CI — Lint, Typecheck & Contract Tests
+name: FinDoc-VLM CI — Lint, Typecheck & Unit Tests
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  contracts-ci:
+  lint-type-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,10 +25,10 @@ jobs:
           uv pip install --python .venv/bin/python -r envs/app/pyproject.toml --extra dev
 
       - name: Lint with Ruff
-        run: .venv/bin/ruff check --config envs/app/pyproject.toml src tests
+        run: .venv/bin/ruff check --config envs/app/pyproject.toml src tests benchmarks
 
-      - name: Typecheck contracts with mypy
-        run: .venv/bin/mypy --config-file envs/app/pyproject.toml src/contracts
+      - name: Typecheck contracts, eval, data & benchmarks with mypy
+        run: .venv/bin/mypy --config-file envs/app/pyproject.toml src/contracts src/eval src/data benchmarks
 
-      - name: Run contract unit tests
-        run: .venv/bin/pytest tests/test_contracts.py tests/test_accounting_verifier.py tests/test_query_normalizer.py tests/test_api_cache.py -v
+      - name: Run full offline unit test suite
+        run: .venv/bin/pytest tests/ -v

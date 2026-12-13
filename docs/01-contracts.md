@@ -331,7 +331,7 @@ Returns `{ "status": "ok", "qdrant": "up|down", "redis": "up|down", "vllm_config
     "routing": {
       "cache_hit": false,
       "cache_bypass": false,
-      "model_used": "qwen2.5-vl-7b-awq | gemini-2.5-flash",
+      "model_used": "qwen2.5-vl-7b-awq | gemini-3.5-flash-lite",
       "fallback_triggered": false,
       "fallback_reason": null
     },
@@ -369,7 +369,7 @@ Returns `{ "status": "ok", "qdrant": "up|down", "redis": "up|down", "vllm_config
 
 ### 7.2 Model Router & Fallback Conditions
 1. **Primary Engine:** Fine-tuned `Qwen2.5-VL-7B` served on `vLLM` (`VLLM_BASE_URL`).
-2. **Automatic Fallback to Google Gemini API (`gemini-2.5-flash` / `gemini-2.5-pro`)** is triggered ONLY when at least one of the following occurs:
+2. **Automatic Fallback to Google Gemini API (`gemini-3.5-flash-lite` / `gemini-2.5-pro`)** is triggered ONLY when at least one of the following occurs:
    - `accounting_check.status == "mismatch"` (arithmetic violation > `0.5%` on extracted totals)
    - `FinancialExtraction` Pydantic validation fails after 1 retry
    - `vLLM` HTTP timeout / `5xx` error

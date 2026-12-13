@@ -1,0 +1,38 @@
+stages:
+  prepare_corpus_a:
+    cmd: python -m src.data.prepare_corpus_a --mode ${data.mode} --limit ${data.corpus_a_limit}
+    deps:
+      - src/data/prepare_corpus_a.py
+      - src/data/vietfintab_parser.py
+      - src/data/image_utils.py
+      - src/contracts/constants.py
+      - src/contracts/financial.py
+    params:
+      - data.mode
+      - data.corpus_a_limit
+    outs:
+      - data/interim/corpus_a_records.jsonl
+
+  prepare_corpus_b:
+    cmd: python -m src.data.prepare_corpus_b --mode ${data.mode} --limit ${data.corpus_b_limit}
+    deps:
+      - src/data/prepare_corpus_b.py
+    params:
+      - data.mode
+      - data.corpus_b_limit
+    outs:
+      - data/processed/corpus_b_chunks.jsonl
+      - data/processed/splits/corpus_b_100k_manifest.json
+
+  split_manifests:
+    cmd: python -m src.data.group_split --mode ${data.mode} --seed ${data.seed} --verify-no-leakage
+    deps:
+      - src/data/group_split.py
+      - data/interim/corpus_a_records.jsonl
+    params:
+      - data.mode
+      - data.seed
+    outs:
+      - data/processed/splits/train_manifest.json
+      - data/processed/splits/val_manifest.json
+      - data/processed/splits/test_manifest.json

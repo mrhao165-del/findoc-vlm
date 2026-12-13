@@ -1,0 +1,5 @@
+data:
+  mode: smoke
+  seed: 42
+  corpus_a_limit: 100
+  corpus_b_limit: 500

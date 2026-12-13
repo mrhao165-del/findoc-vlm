@@ -55,9 +55,13 @@ checkpoints/
 !data/sample_fixtures/
 !data/sample_fixtures/**
 
-# Reports (commit finalized full summaries; ignore temporary smoke artifacts)
+# Reports & local MLflow tracking fallback
 reports/smoke/
 *.tmp
+mlruns/
+mlartifacts/
+.dvc/tmp/
+.dvc/cache/
 
 # Infrastructure & Terraform
 .terraform/

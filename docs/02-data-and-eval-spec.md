@@ -10,8 +10,8 @@ To prevent out-of-memory failures and wasted Colab Pro Compute Units while deliv
 
 | Corpus | Primary Sources | Scale | Modality | Used In |
 | :--- | :--- | :--- | :--- | :--- |
-| **Corpus A: Multimodal Extraction & Retrieval Ablation** | `WuanHP/VietFinTab`, `ngnquan/ViFinTab`, `5CD-AI/Viet-OCR-VQA-flash2` (financial/invoice subset) + **30–50 public VN30/HOSE multi-page PDF annual reports** | **Train:** 2,000–4,000 pages/tables<br>**Val:** 300–500<br>**Golden Test:** 150–250 (stratified: simple vs nested/scanned)<br>**Retrieval Pool:** 1,000–3,000 real PDF/PNG pages (`IMAGE_DPI=150`) | **Real PDFs & PNG images** + structured ground-truth JSON / HTML tables | Phase 1 (Baseline Eval), Phase 2 (Pipeline A vs Pipeline B ColPali Ablation — Table 3), Phase 3 (SFT + DPO Training & Table 1) |
-| **Corpus B: Production Scale & Quantization Stress Test** | `tinixai/ocr_annual_financials` (~1,500 VN stock tickers, 2015–2025) | **100,000–150,000** table-aware text chunks | OCR text / Markdown tables + `ticker`, `fiscal_year` metadata | Phase 2 (Qdrant HNSW + Full vs Scalar INT8 vs Binary Quantization — Table 4A), Phase 4 (100K Gateway + Semantic Cache Load Test — Table 4B) |
+| **Corpus A: Multimodal Extraction & Retrieval Ablation** | `WuanHP/VietFinTab`, `ngnquan/ViFinTab`, `naver-clova-ix/cord-v2` (invoices) + **selective VN30/HOSE PDFs (~30–50 tickers) from `tinixai/ocr_annual_financials/pdf_files/`** *(see `ADR/002-dataset-selection.md`; NEVER bulk-download the ~194 GB repo)* | **Train:** 2,000–4,000 pages/tables<br>**Val:** 300–500<br>**Golden Test:** 150–250 (stratified: simple vs nested/scanned)<br>**Retrieval Pool:** 1,000–3,000 real PDF/PNG pages (`IMAGE_DPI=150`) | **Real PDFs & PNG images** + structured ground-truth JSON / HTML tables | Phase 1 (Baseline Eval), Phase 2 (Pipeline A vs Pipeline B ColPali Ablation — Table 3), Phase 3 (SFT + DPO Training & Table 1) |
+| **Corpus B: Production Scale & Quantization Stress Test** | `tinixai/ocr_annual_financials/ocr_results/` (~1,500 VN stock tickers, 2015–2025, selective `hf_hub_download` streaming) | **100,000–150,000** table-aware text chunks | OCR text / Markdown tables + `ticker`, `fiscal_year` metadata | Phase 2 (Qdrant HNSW + Full vs Scalar INT8 vs Binary Quantization — Table 4A), Phase 4 (100K Gateway + Semantic Cache Load Test — Table 4B) |
 
 **Why this separation is mandatory:**
 - `tinixai/ocr_annual_financials` provides OCR text rather than raw PDF page images.
@@ -24,7 +24,7 @@ To prevent out-of-memory failures and wasted Colab Pro Compute Units while deliv
 Random page-level or table-level `train_test_split` is **STRICTLY FORBIDDEN** because tables from the same financial statement share identical layouts, company names, and overlapping fiscal years.
 
 ### 2.1 Splitting Rules
-1. **Group Key:** Compute `group_id = company_ticker` (when known) else `document_id` (derived from source PDF filename / report hash).
+1. **Group Key:** Compute `group_id = canonical_company_ticker` (mapping historical aliases such as `MB -> MBB`, `VIN -> VIC`, `VTB -> CTG`) when known, else `document_id` (derived from source PDF filename / report hash). Deduplicate exact `image_sha256` matches BEFORE splitting.
 2. **Zero Group Overlap:** All pages/tables belonging to the same `group_id` MUST reside exclusively in `train`, `val`, OR `test`. Assert `set(train_groups) & set(test_groups) == set()` in unit tests (`tests/test_data_splits.py`).
 3. **Temporal Holdout (for Multi-Year VN30 PDFs):** When the same company spans multiple years in Corpus A retrieval/QA evaluation, reserve the latest available year (e.g., `2024` / `2025`) strictly for `test` when possible, or hold out entire tickers.
 4. **DVC Manifests:** Store deterministic split manifests at:
@@ -63,6 +63,9 @@ Before computing Field F1 or running `accounting_check`, ALL raw numeric strings
 2. **Constrained Field F1:**
    - Run model with structured decoding **ON** (`response_format={"type": "json_schema"}` via `to_strict_json_schema(FinancialExtraction)`).
    - Compute micro-F1 over extracted `(normalized_label_or_code, normalized_period, canonical_numeric_value)` triples, `ReportedTotals` fields (anchored strictly to `primary_period_label`), and top-level metadata fields (`company_ticker`, `fiscal_year`, `statement_type`, `currency_unit`).
+   - **Matching Rules (Fairness across Zero-Shot API & Fine-Tuned Models):**
+     - Line-item label matching MUST prioritize Unicode-NFC normalized `label_vi` (lowercase, collapsed whitespace) whenever both `code` strings are not present, falling back to `label_norm` ONLY when `label_vi` is empty (preventing English snake_case `label_norm` translations from masking exact `label_vi` matches).
+     - For `StatementType.INVOICE` (e.g., `cord-v2` single receipts lacking accounting period columns), empty `period_label` (`""`) and `"receipt"` are normalized as equivalent (`"invoice_receipt"`).
 3. **Table TEDS (Tree-Edit-Distance-based Similarity):**
    - Convert ground-truth and predicted `line_items` into canonical HTML `<table><tr><td>...</td></tr></table>` trees.
    - Compute PubTabNet-standard TEDS using `apted`:

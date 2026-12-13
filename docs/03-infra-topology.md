@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Tier 1: Local Host** | Windows 11/10 + WSL2 + Docker Desktop | `i7-11800H`, **16 GB RAM (15.7 GB usable)**, **RTX 3050 Laptop (4 GB VRAM)**, 477 GB SSD | FastAPI Gateway, Redis Stack, Qdrant (`on_disk_payload=True`), Celery/ARQ worker, Docling/PaddleOCR (small batch), unit/contract tests, k6/Locust load generator, `kind` K8s (when Docker Compose is stopped) | 3B/7B VLM training, vLLM serving, self-hosted Langfuse ClickHouse stack, running Docker Compose + `kind` simultaneously |
 | **Tier 2: Batch GPU** | **Google Colab Pro** | T4 (16 GB), **L4 (24 GB)**, A100 (40 GB); ephemeral `/content` SSD; Google Drive persistence | `BGE-M3` 100K batch embedding (T4), `ColPali` 1K–3K page indexing (L4), `Qwen2.5-VL-3B/7B` Unsloth QLoRA SFT+DPO (L4/A100), AWQ/FP8 quant, pure `localhost` vLLM benchmark (L4), temporary `cloudflared` vLLM tunnel for Phase 4 | Docker / Docker Compose, reading/writing thousands of loose PNGs directly on `/content/drive/MyDrive/` |
-| **Tier 3: Cloud Free Tier** | SaaS Managed | **Langfuse Cloud** (50K obs/mo), **DagsHub MLflow + DVC**, **Hugging Face Hub**, **Google Gemini API**, **Qdrant Cloud** (1 GB Free), **Redis Cloud** (30 MB Free, RediSearch enabled) | Online LLM trace/cost observability, MLflow experiment tracking & model registry, DVC remote, model hosting, Frontier baseline & fallback, 24/7 Public Live Demo vector DB & semantic cache (300–500 curated pages) | Uncapped paid API loops without `--dry-run` / `--max-budget-usd` / idempotent cache; pushing 100K chunks to 1 GB Free Qdrant; using Upstash Redis (lacks `FT.CREATE` RediSearch module) |
+| **Tier 3: Cloud Free Tier** | SaaS Managed | **Langfuse Cloud** (50K obs/mo), **DagsHub MLflow + DVC**, **Hugging Face Hub**, **Google Gemini API** (`gemini-3.5-flash-lite`), **Qdrant Cloud** (1 GB Free), **Redis Cloud** (30 MB Free, RediSearch enabled) | Online LLM trace/cost observability, MLflow experiment tracking & model registry, DVC remote, model hosting, Frontier baseline & fallback, 24/7 Public Live Demo vector DB & semantic cache (300–500 curated pages) | Uncapped paid API loops without `--dry-run` / `--max-budget-usd` / idempotent cache; pushing 100K chunks to 1 GB Free Qdrant; using Upstash Redis (lacks `FT.CREATE` RediSearch module) |
 | **Tier 4: Live Demo Hosting (Phase 5)** | **Modal** (Serverless CPU + GPU) + optional **Vercel / HF Spaces** | $30/mo free credit (`max_containers=1`, L4 scale-to-zero `scaledown_window=120`) | 24/7 Public HTTPS Live Demo: Modal CPU FastAPI Gateway (`gateway_app.py` + Swagger `/docs`) + Modal L4 vLLM (`vllm_app.py`) + optional lightweight UI on Vercel/HF Spaces | Idle 24/7 GPU pods; unauthenticated public `/v1/ingest` writes without `DEMO_ADMIN_KEY` |
 
 ---
@@ -124,8 +124,8 @@ DEMO_RATE_LIMIT_RPM=10
 
 # Frontier Baseline & Fallback (Google Gemini API)
 GEMINI_API_KEY=
-GEMINI_BASELINE_MODEL=gemini-2.5-flash
-GEMINI_FALLBACK_MODEL=gemini-2.5-flash
+GEMINI_BASELINE_MODEL=gemini-3.5-flash-lite
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
 MAX_API_BUDGET_USD=3.0
 
 # Cloud Free Tier Observability & MLOps

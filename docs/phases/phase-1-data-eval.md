@@ -1,11 +1,11 @@
 # Phase 1: Data Pipeline (DVC), Anti-Leakage Splits & Baseline Eval Harness
 
 ## 1. Objective
-Build the reproducible Dual-Corpus data ingestion & group-split pipeline managed by **DVC (DagsHub remote)**, implement the independent Evaluation Harness (`TEDS`, `Field F1`, Vietnamese number normalization, `Unconstrained JSON Validity %`, `Accounting Check Verified Rate`), and record **Baseline #0** on the Golden Test Set using **Google Gemini API** (`gemini-2.5-flash`) and Base `Qwen2.5-VL-3B` (Colab Pro) logged to **DagsHub MLflow**.
+Build the reproducible Dual-Corpus data ingestion & group-split pipeline managed by **DVC (DagsHub remote)**, implement the independent Evaluation Harness (`TEDS`, `Field F1`, Vietnamese number normalization, `Unconstrained JSON Validity %`, `Accounting Check Verified Rate`), and record **Baseline #0** on the Golden Test Set using **Google Gemini API** (`gemini-3.5-flash-lite`) and Base `Qwen2.5-VL-3B` (Colab Pro) logged to **DagsHub MLflow**.
 
 ## 2. Scope Boundary
 - **IN SCOPE:**
-  - Dataset download & canonicalization scripts for **Corpus A** (`WuanHP/VietFinTab`, `ngnquan/ViFinTab`, `5CD-AI/Viet-OCR-VQA-flash2` subset, + public VN30 PDF rendering at `IMAGE_DPI=150`) and **Corpus B** (`tinixai/ocr_annual_financials` manifest for 100K–150K chunks)
+  - Dataset download & canonicalization scripts for **Corpus A** (`WuanHP/VietFinTab`, `ngnquan/ViFinTab`, `naver-clova-ix/cord-v2` invoices, + selective VN30 PDF subset from `tinixai/ocr_annual_financials/pdf_files/` rendered at `IMAGE_DPI=150`, per `ADR/002-dataset-selection.md`) and **Corpus B** (`tinixai/ocr_annual_financials/ocr_results/` selective streaming manifest for 100K–150K chunks — NEVER bulk-downloading the ~194 GB repo)
   - Anti-leakage Group Split by `company_ticker` / `document_id` + DVC tracking (`dvc.yaml` / `.dvc`)
   - Independent `src/eval/` package: Vietnamese numeric normalizer, HTML table builder + `apted` TEDS scorer, Field F1 scorer, extraction evaluator CLI (`benchmarks/eval_extraction.py`)
   - Baseline #0 runs: `--mode smoke` locally (Gemini API with `--dry-run`, `--max-budget-usd`, idempotent cache) and `--mode full` (Gemini API + Base `Qwen2.5-VL-3B` via thin Colab launcher) logged to **DagsHub MLflow**
@@ -22,8 +22,8 @@ Build the reproducible Dual-Corpus data ingestion & group-split pipeline managed
 ## 4. Files to Create / Modify
 - `dvc.yaml` (Create — stages: `prepare_corpus_a`, `prepare_corpus_b`, `split_manifests`)
 - `src/data/__init__.py` (Create)
-- `src/data/prepare_corpus_a.py` (Create — downloads & normalizes `VietFinTab`/`ViFinTab`/`Viet-OCR-VQA` + renders PDFs at `IMAGE_DPI=150`, bounded to `VLM_MIN_PIXELS..VLM_MAX_PIXELS`)
-- `src/data/prepare_corpus_b.py` (Create — streams/samples 100K–150K table-aware chunks from `tinixai/ocr_annual_financials` with `ticker` & `fiscal_year`)
+- `src/data/prepare_corpus_a.py` (Create — selective download & normalization of `VietFinTab`/`ViFinTab`/`cord-v2` + targeted VN30 PDFs from `tinixai/ocr_annual_financials/pdf_files/` at `IMAGE_DPI=150`, bounded to `VLM_MIN_PIXELS..VLM_MAX_PIXELS`)
+- `src/data/prepare_corpus_b.py` (Create — selective `hf_hub_download` streaming of 100K–150K table-aware chunks from `tinixai/ocr_annual_financials/ocr_results/` with `ticker` & `fiscal_year`, never downloading full ~194 GB repo)
 - `src/data/group_split.py` (Create — strict zero-overlap split by `company_ticker` / `document_id`, writing `data/processed/splits/*.json`)
 - `src/eval/__init__.py` (Create)
 - `src/eval/vn_number_normalizer.py` (Create — handles `1.234.567,89`, `1,234,567.89`, `(123.456)`, `-`, unit scaling)
@@ -39,7 +39,7 @@ Build the reproducible Dual-Corpus data ingestion & group-split pipeline managed
 2. Implement `prepare_corpus_a.py`, `prepare_corpus_b.py`, and `group_split.py`; wire into `dvc.yaml` and configure DagsHub DVC remote (supports `--mode smoke --limit 50` for fast local test).
 3. Implement `benchmarks/eval_extraction.py` integrating `src/contracts/api_cache.py` (for Gemini API), deterministic `verify_accounting`, dual unconstrained/constrained evaluation, provenance header, and **DagsHub MLflow** run logging.
 4. Run `--mode smoke --limit 20 --dry-run` locally to verify estimated API cost before sending a single paid call.
-5. Run `--mode full` baseline for `gemini-2.5-flash` (local with idempotent cache) and Base `Qwen2.5-VL-3B` (Colab Pro L4 via thin notebook) and record Baseline #0 in `reports/full/phase1_baseline.md` + DagsHub MLflow.
+5. Run `--mode full` baseline for `gemini-3.5-flash-lite` (local with idempotent cache) and Base `Qwen2.5-VL-3B` (Colab Pro L4 via thin notebook) and record Baseline #0 in `reports/full/phase1_baseline.md` + DagsHub MLflow.
 
 ## 6. Verification Gate
 The Agent MUST run and paste verbatim outputs:
@@ -51,4 +51,5 @@ The Agent MUST run and paste verbatim outputs:
 
 ## 7. Failure & Escalation Policy
 - If a Hugging Face dataset repo is gated, renamed, or temporarily unavailable: STOP, report the exact HTTP/HF error, and propose an ADR before substituting an alternative dataset. NEVER generate fake financial tables to bypass a broken download.
-- If `GEMINI_API_KEY` or `MLFLOW_TRACKING_URI` is not configured in `.env`: run `--dry-run` and offline unit tests, then stop and instruct the user to configure `.env` rather than mocking API responses.
+- If `GEMINI_API_KEY` is not configured in `.env`: run `--dry-run` and offline unit tests, then stop and instruct the user to configure `.env` rather than mocking API responses.
+- If DagsHub `MLFLOW_TRACKING_URI` is not yet configured in `.env`: explicitly log a notice and fall back to local `./mlruns` (`ADR/002-dataset-selection.md`) until remote tracking is enabled.

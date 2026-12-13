@@ -1,0 +1,4977 @@
+{
+  "split": "val",
+  "mode": "smoke",
+  "seed": 42,
+  "group_count": 6,
+  "record_count": 22,
+  "labeled_count": 20,
+  "groups": [
+    "doc:CORD_INVOICE_0008",
+    "doc:CORD_INVOICE_0009",
+    "doc:CORD_INVOICE_0016",
+    "doc:CORD_INVOICE_0026",
+    "ticker:HPG",
+    "ticker:TPB"
+  ],
+  "manifest_sha256": "ff59d0fba1ffde4c8d9894d32249f8bd6c94851f4678004cfe62afa8f1c96226",
+  "records": [
+    {
+      "record_id": "cord_v2_0008",
+      "source": "naver-clova-ix/cord-v2",
+      "company_ticker": null,
+      "doc_id": "CORD_INVOICE_0008",
+      "fiscal_year": null,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\cord_v2\\cord_0008.png",
+      "image_sha256": "22efaa2052e8f35f319d389a1eb2b09b9803353a36e12a2c6a46b41a626366b7",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>Kimchi P</td><td>36000.0</td></tr><tr><td>Fre ice grentea</td><td></td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": null,
+        "company_name": null,
+        "fiscal_year": null,
+        "fiscal_period": "receipt",
+        "primary_period_label": "receipt",
+        "statement_type": "invoice",
+        "currency_unit": "unknown",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Kimchi P",
+            "label_norm": "kimchi p",
+            "period_label": "receipt",
+            "value": 36000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Fre ice grentea",
+            "label_norm": "fre ice grentea",
+            "period_label": "receipt",
+            "value": null,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": 36000.0
+        }
+      }
+    },
+    {
+      "record_id": "cord_v2_0009",
+      "source": "naver-clova-ix/cord-v2",
+      "company_ticker": null,
+      "doc_id": "CORD_INVOICE_0009",
+      "fiscal_year": null,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\cord_v2\\cord_0009.png",
+      "image_sha256": "77085357904f2e6385c41aad412d1700262187a8310d0a65ce2bfc2e3cbc0067",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>THAI ICED TEA</td><td>40000.0</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": null,
+        "company_name": null,
+        "fiscal_year": null,
+        "fiscal_period": "receipt",
+        "primary_period_label": "receipt",
+        "statement_type": "invoice",
+        "currency_unit": "unknown",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "THAI ICED TEA",
+            "label_norm": "thai iced tea",
+            "period_label": "receipt",
+            "value": 40000.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": 40000.0,
+          "invoice_tax": null,
+          "invoice_total": 40000.0
+        }
+      }
+    },
+    {
+      "record_id": "cord_v2_0016",
+      "source": "naver-clova-ix/cord-v2",
+      "company_ticker": null,
+      "doc_id": "CORD_INVOICE_0016",
+      "fiscal_year": null,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\cord_v2\\cord_0016.png",
+      "image_sha256": "e791972dbdf445032ad5632c83b66c470269cde2f2764e564a275e6a345c2337",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>- TICKET CP</td><td>30000.0</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": null,
+        "company_name": null,
+        "fiscal_year": null,
+        "fiscal_period": "receipt",
+        "primary_period_label": "receipt",
+        "statement_type": "invoice",
+        "currency_unit": "unknown",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "- TICKET CP",
+            "label_norm": "- ticket cp",
+            "period_label": "receipt",
+            "value": 30000.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": 30000.0,
+          "invoice_tax": null,
+          "invoice_total": 30000.0
+        }
+      }
+    },
+    {
+      "record_id": "cord_v2_0026",
+      "source": "naver-clova-ix/cord-v2",
+      "company_ticker": null,
+      "doc_id": "CORD_INVOICE_0026",
+      "fiscal_year": null,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\cord_v2\\cord_0026.png",
+      "image_sha256": "db9580e44f7b8b922391e6c90e9850ad646402e02e35c2e6489dd79971083f12",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>Pepenero Pastel</td><td>15000.0</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": null,
+        "company_name": null,
+        "fiscal_year": null,
+        "fiscal_period": "receipt",
+        "primary_period_label": "receipt",
+        "statement_type": "invoice",
+        "currency_unit": "unknown",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Pepenero Pastel",
+            "label_norm": "pepenero pastel",
+            "period_label": "receipt",
+            "value": 15000.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "pdf_HPG_Baocaotaichinh_2025_Kiemtoan_Congtyme_p0001",
+      "source": "tinixai/ocr_annual_financials/pdf_files",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_Baocaotaichinh_2025_Kiemtoan_Congtyme",
+      "fiscal_year": 2025,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\tinixai_pdfs\\HPG\\HPG_Baocaotaichinh_2025_Kiemtoan_Congtyme_p0001.png",
+      "image_sha256": "996a1fef3b477e649710048aee0af5c70e8175fc65db4e38b5a153fe7693db75",
+      "table_complexity": "nested_or_scanned",
+      "gt_html": null,
+      "gt_extraction": null
+    },
+    {
+      "record_id": "pdf_HPG_Baocaotaichinh_2025_Kiemtoan_Congtyme_p0002",
+      "source": "tinixai/ocr_annual_financials/pdf_files",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_Baocaotaichinh_2025_Kiemtoan_Congtyme",
+      "fiscal_year": 2025,
+      "page_num": 2,
+      "image_path": "data\\interim\\corpus_a_images\\tinixai_pdfs\\HPG\\HPG_Baocaotaichinh_2025_Kiemtoan_Congtyme_p0002.png",
+      "image_sha256": "0f36b856dad3d01af792a2009565298bc3ae1ca952107f208827fb26cbc9e2b2",
+      "table_complexity": "nested_or_scanned",
+      "gt_html": null,
+      "gt_extraction": null
+    },
+    {
+      "record_id": "vietfintab_HPG_CN_2023_10",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\HPG_CN_2023_10.png",
+      "image_sha256": "bc40cdf8a931801774a2e38d7488a9e69e079b7a4d7c278c60d6ae6579a30474",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>31/12/2023 VND</th><th>1/1/2023 VND</th></tr></thead><tbody><tr><td>WISDRI Engineering &amp; Research Incorporation Limited</td><td>0488.184.012.1680</td><td>1.471.610.192.280</td></tr><tr><td>Primetals Technologies Austria Gmbh</td><td>1386.869.900.326</td><td>0415.356.914.935</td></tr><tr><td>Huatai Yongchuang (Beijing) Tech. Co., Ltd.</td><td>330.623.673.917</td><td>294.999.988.500</td></tr><tr><td>Primetals Technologies Japan, Ltd.</td><td></td><td>835.873.879.418</td></tr><tr><td>Các nhà cung cấp khác</td><td>12.382.754.415.905</td><td>2.348.413.093.606</td></tr><tr><td></td><td>3.588.432.002.316</td><td>5.366.254.068.739</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "HPG",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 VND",
+        "statement_type": "financial_note",
+        "currency_unit": "VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "WISDRI Engineering & Research Incorporation Limited",
+            "label_norm": "wisdri engineering & research incorporation limited",
+            "period_label": "31/12/2023 VND",
+            "value": 4881840121680.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "WISDRI Engineering & Research Incorporation Limited",
+            "label_norm": "wisdri engineering & research incorporation limited",
+            "period_label": "1/1/2023 VND",
+            "value": 1471610192280.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Primetals Technologies Austria Gmbh",
+            "label_norm": "primetals technologies austria gmbh",
+            "period_label": "31/12/2023 VND",
+            "value": 1386869900326.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Primetals Technologies Austria Gmbh",
+            "label_norm": "primetals technologies austria gmbh",
+            "period_label": "1/1/2023 VND",
+            "value": 415356914935.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Huatai Yongchuang (Beijing) Tech. Co., Ltd.",
+            "label_norm": "huatai yongchuang (beijing) tech. co., ltd.",
+            "period_label": "31/12/2023 VND",
+            "value": 330623673917.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Huatai Yongchuang (Beijing) Tech. Co., Ltd.",
+            "label_norm": "huatai yongchuang (beijing) tech. co., ltd.",
+            "period_label": "1/1/2023 VND",
+            "value": 294999988500.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Primetals Technologies Japan, Ltd.",
+            "label_norm": "primetals technologies japan, ltd.",
+            "period_label": "31/12/2023 VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Primetals Technologies Japan, Ltd.",
+            "label_norm": "primetals technologies japan, ltd.",
+            "period_label": "1/1/2023 VND",
+            "value": 835873879418.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các nhà cung cấp khác",
+            "label_norm": "các nhà cung cấp khác",
+            "period_label": "31/12/2023 VND",
+            "value": 12382754415905.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các nhà cung cấp khác",
+            "label_norm": "các nhà cung cấp khác",
+            "period_label": "1/1/2023 VND",
+            "value": 2348413093606.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_HPG_CN_2023_13",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\HPG_CN_2023_13.png",
+      "image_sha256": "ccf750b9bdee44bc95938f47e4a7150c8ffeac8e65d8f0d2a4f8fcbe79f4313f",
+      "table_complexity": "nested_or_scanned",
+      "gt_html": "<table><thead><tr><th></th><th colspan=\"2\">31/12/2023</th><th colspan=\"2\">1/1/2023</th></tr><tr><th></th><th>Giá gốc VND</th><th>Dự phòng VND</th><th>Giá gốc VND</th><th>Dự phòng VND</th></tr></thead><tbody><tr><td>Hàng mua đang đi trên đường</td><td>4.990.397.929.773</td><td></td><td>1.346.127.360.014</td><td>(12.439.054.970)</td></tr><tr><td>Nguyên vật liệu</td><td>15.440.615.820.401</td><td>(8.114.279.314)</td><td>16.409.046.019.836</td><td>(368.537.012.356)</td></tr><tr><td>Công cụ và dụng cụ</td><td>2.207.960.043.082</td><td>(3.897.886.241)</td><td>2.008.076.820.620</td><td>(3.995.499.637)</td></tr><tr><td>Chi phí sản xuất kinh doanh dở dang (i)</td><td>13.356.842.753.839</td><td>(12.264.604.904)</td><td>13.371.506.019.747</td><td>(53.641.052.029)</td></tr><tr><td>Thành phẩm</td><td>7.845.693.017.557</td><td>(97.266.005.297)</td><td>11,242.583.143.982</td><td>(790.539.079.915)</td></tr><tr><td>Hàng hóa</td><td>0570.688.881.053</td><td>(2.337.662.933)</td><td>827.453.242.899</td><td>(5.655.575.121)</td></tr><tr><td>Hàng gửi đi bán</td><td>216.169.399.245</td><td></td><td>522.485.132.198</td><td>(1.359.369.145)</td></tr><tr><td></td><td>34.628.367.844.950</td><td>123.880.438.689)</td><td>35.727.277.739.296</td><td>(1.236.166.643.173)</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "HPG",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 Giá gốc VND",
+        "statement_type": "financial_note",
+        "currency_unit": "VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Hàng mua đang đi trên đường",
+            "label_norm": "hàng mua đang đi trên đường",
+            "period_label": "31/12/2023 Giá gốc VND",
+            "value": 4990397929773.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng mua đang đi trên đường",
+            "label_norm": "hàng mua đang đi trên đường",
+            "period_label": "Dự phòng VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng mua đang đi trên đường",
+            "label_norm": "hàng mua đang đi trên đường",
+            "period_label": "1/1/2023 Giá gốc VND",
+            "value": 1346127360014.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng mua đang đi trên đường",
+            "label_norm": "hàng mua đang đi trên đường",
+            "period_label": "Dự phòng VND",
+            "value": -12439054970.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Nguyên vật liệu",
+            "label_norm": "nguyên vật liệu",
+            "period_label": "31/12/2023 Giá gốc VND",
+            "value": 15440615820401.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Nguyên vật liệu",
+            "label_norm": "nguyên vật liệu",
+            "period_label": "Dự phòng VND",
+            "value": -8114279314.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Nguyên vật liệu",
+            "label_norm": "nguyên vật liệu",
+            "period_label": "1/1/2023 Giá gốc VND",
+            "value": 16409046019836.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Nguyên vật liệu",
+            "label_norm": "nguyên vật liệu",
+            "period_label": "Dự phòng VND",
+            "value": -368537012356.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Công cụ và dụng cụ",
+            "label_norm": "công cụ và dụng cụ",
+            "period_label": "31/12/2023 Giá gốc VND",
+            "value": 2207960043082.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Công cụ và dụng cụ",
+            "label_norm": "công cụ và dụng cụ",
+            "period_label": "Dự phòng VND",
+            "value": -3897886241.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Công cụ và dụng cụ",
+            "label_norm": "công cụ và dụng cụ",
+            "period_label": "1/1/2023 Giá gốc VND",
+            "value": 2008076820620.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Công cụ và dụng cụ",
+            "label_norm": "công cụ và dụng cụ",
+            "period_label": "Dự phòng VND",
+            "value": -3995499637.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí sản xuất kinh doanh dở dang (i)",
+            "label_norm": "chi phí sản xuất kinh doanh dở dang (i)",
+            "period_label": "31/12/2023 Giá gốc VND",
+            "value": 13356842753839.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí sản xuất kinh doanh dở dang (i)",
+            "label_norm": "chi phí sản xuất kinh doanh dở dang (i)",
+            "period_label": "Dự phòng VND",
+            "value": -12264604904.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí sản xuất kinh doanh dở dang (i)",
+            "label_norm": "chi phí sản xuất kinh doanh dở dang (i)",
+            "period_label": "1/1/2023 Giá gốc VND",
+            "value": 13371506019747.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí sản xuất kinh doanh dở dang (i)",
+            "label_norm": "chi phí sản xuất kinh doanh dở dang (i)",
+            "period_label": "Dự phòng VND",
+            "value": -53641052029.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thành phẩm",
+            "label_norm": "thành phẩm",
+            "period_label": "31/12/2023 Giá gốc VND",
+            "value": 7845693017557.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thành phẩm",
+            "label_norm": "thành phẩm",
+            "period_label": "Dự phòng VND",
+            "value": -97266005297.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thành phẩm",
+            "label_norm": "thành phẩm",
+            "period_label": "1/1/2023 Giá gốc VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thành phẩm",
+            "label_norm": "thành phẩm",
+            "period_label": "Dự phòng VND",
+            "value": -790539079915.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng hóa",
+            "label_norm": "hàng hóa",
+            "period_label": "31/12/2023 Giá gốc VND",
+            "value": 570688881053.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng hóa",
+            "label_norm": "hàng hóa",
+            "period_label": "Dự phòng VND",
+            "value": -2337662933.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng hóa",
+            "label_norm": "hàng hóa",
+            "period_label": "1/1/2023 Giá gốc VND",
+            "value": 827453242899.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng hóa",
+            "label_norm": "hàng hóa",
+            "period_label": "Dự phòng VND",
+            "value": -5655575121.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng gửi đi bán",
+            "label_norm": "hàng gửi đi bán",
+            "period_label": "31/12/2023 Giá gốc VND",
+            "value": 216169399245.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng gửi đi bán",
+            "label_norm": "hàng gửi đi bán",
+            "period_label": "Dự phòng VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng gửi đi bán",
+            "label_norm": "hàng gửi đi bán",
+            "period_label": "1/1/2023 Giá gốc VND",
+            "value": 522485132198.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hàng gửi đi bán",
+            "label_norm": "hàng gửi đi bán",
+            "period_label": "Dự phòng VND",
+            "value": -1359369145.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_HPG_CN_2023_16",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\HPG_CN_2023_16.png",
+      "image_sha256": "b23eb4233de91235c7766bd4f0289564273e48013a82ea21d9338088cddfc142",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>Mã số</th><th>Thuyết minh</th><th>31/12/2023 VND</th><th>1/1/2023 VND</th></tr></thead><tbody><tr><td>NGUỒN VỐN</td><td></td><td></td><td></td><td></td></tr><tr><td>NỢ PHẢI TRẢ (300 = 310 +330)</td><td>300</td><td></td><td>184.946.167.324.422</td><td>074.222.582.021.349</td></tr><tr><td>Nợ ngắn hạn</td><td>310</td><td></td><td>71.513.492.904.733</td><td>62.385.392.809.685</td></tr><tr><td>Phải trả người bán ngắn hạn</td><td>311</td><td>20</td><td>12.387.496.434.147</td><td>1911.107.162.924.326</td></tr><tr><td>Người mua trả tiền trước ngắn hạn</td><td>312</td><td>21</td><td>1741.733.890.580</td><td>0860.793.139.245</td></tr><tr><td>Thuế và các khoản phải nộp Nhà nước</td><td>313</td><td>22</td><td>945.404.457.633</td><td>648.407.591.981</td></tr><tr><td>Phải trả người lao động</td><td>314</td><td></td><td>403.391.467.732</td><td>306.208.839.467</td></tr><tr><td>Chi phí phải trả ngăn hạn</td><td>315</td><td>23.1</td><td>477.102.216.071</td><td>460.508.546.638</td></tr><tr><td>Doanh thu chưa thực hiện ngắn hạn</td><td>318</td><td></td><td>9.979.596.501</td><td>16.974.936.888</td></tr><tr><td>Phải trả ngắn hạn khác</td><td>319</td><td>24.1</td><td>182.970.590.524</td><td>418.512.269.668</td></tr><tr><td>Vay ngắn hạn</td><td>320</td><td>25.1</td><td>54.981.883.180.636</td><td>46.748.670.400.471</td></tr><tr><td>Dự phòng phải trả ngắn hạn</td><td>321</td><td>26</td><td>8.054.106.025</td><td>5.198.833.687</td></tr><tr><td>Quỹ khen thưởng, phúc lợi</td><td>322</td><td>27</td><td>1.375.476.964.884</td><td>1.812.955.327.314</td></tr><tr><td>Nợ dài hạn</td><td>330</td><td></td><td>13.432.674.419.689</td><td>11.837.189.211.664</td></tr><tr><td>Phải trả người bán dài hạng</td><td>331</td><td>20</td><td>2.324.285.289.468</td><td></td></tr><tr><td>Chỉ phí phải trả dài hạn</td><td>333</td><td>23.2</td><td>610.552.512.045</td><td>531.620.146.455</td></tr><tr><td>Doanh thu chưa thực hiện dài hạn</td><td>336</td><td></td><td>174.647.128</td><td>04.109.316.288</td></tr><tr><td>Phải trả dài hạn khác</td><td>337</td><td>24.2</td><td>13.361.520.783</td><td>61.033.120.562</td></tr><tr><td>Vay dài hạn</td><td>338</td><td>25.2</td><td>10.399.119.292.481</td><td>11.151.651.204.402</td></tr><tr><td>Thuế thu nhập hoãn lại phải trảba</td><td>341</td><td></td><td>30.012.518.415</td><td>31.207.164.756</td></tr><tr><td>Dự phòng phải trả dài hạn</td><td>342</td><td>26</td><td>55.168.639.369</td><td>57.568.259.201</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "HPG",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 VND",
+        "statement_type": "balance_sheet",
+        "currency_unit": "VND",
+        "is_partial_table": false,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "NGUỒN VỐN",
+            "label_norm": "nguồn vốn",
+            "period_label": "31/12/2023 VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "NGUỒN VỐN",
+            "label_norm": "nguồn vốn",
+            "period_label": "1/1/2023 VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": "300",
+            "label_vi": "NỢ PHẢI TRẢ (300 = 310 +330)",
+            "label_norm": "nợ phải trả (300 = 310 +330)",
+            "period_label": "31/12/2023 VND",
+            "value": 184946167324422.0,
+            "is_total_row": false
+          },
+          {
+            "code": "300",
+            "label_vi": "NỢ PHẢI TRẢ (300 = 310 +330)",
+            "label_norm": "nợ phải trả (300 = 310 +330)",
+            "period_label": "1/1/2023 VND",
+            "value": 74222582021349.0,
+            "is_total_row": false
+          },
+          {
+            "code": "310",
+            "label_vi": "Nợ ngắn hạn",
+            "label_norm": "nợ ngắn hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 71513492904733.0,
+            "is_total_row": false
+          },
+          {
+            "code": "310",
+            "label_vi": "Nợ ngắn hạn",
+            "label_norm": "nợ ngắn hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 62385392809685.0,
+            "is_total_row": false
+          },
+          {
+            "code": "311",
+            "label_vi": "Phải trả người bán ngắn hạn",
+            "label_norm": "phải trả người bán ngắn hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 12387496434147.0,
+            "is_total_row": false
+          },
+          {
+            "code": "311",
+            "label_vi": "Phải trả người bán ngắn hạn",
+            "label_norm": "phải trả người bán ngắn hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 1911107162924326.0,
+            "is_total_row": false
+          },
+          {
+            "code": "312",
+            "label_vi": "Người mua trả tiền trước ngắn hạn",
+            "label_norm": "người mua trả tiền trước ngắn hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 1741733890580.0,
+            "is_total_row": false
+          },
+          {
+            "code": "312",
+            "label_vi": "Người mua trả tiền trước ngắn hạn",
+            "label_norm": "người mua trả tiền trước ngắn hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 860793139245.0,
+            "is_total_row": false
+          },
+          {
+            "code": "313",
+            "label_vi": "Thuế và các khoản phải nộp Nhà nước",
+            "label_norm": "thuế và các khoản phải nộp nhà nước",
+            "period_label": "31/12/2023 VND",
+            "value": 945404457633.0,
+            "is_total_row": false
+          },
+          {
+            "code": "313",
+            "label_vi": "Thuế và các khoản phải nộp Nhà nước",
+            "label_norm": "thuế và các khoản phải nộp nhà nước",
+            "period_label": "1/1/2023 VND",
+            "value": 648407591981.0,
+            "is_total_row": false
+          },
+          {
+            "code": "314",
+            "label_vi": "Phải trả người lao động",
+            "label_norm": "phải trả người lao động",
+            "period_label": "31/12/2023 VND",
+            "value": 403391467732.0,
+            "is_total_row": false
+          },
+          {
+            "code": "314",
+            "label_vi": "Phải trả người lao động",
+            "label_norm": "phải trả người lao động",
+            "period_label": "1/1/2023 VND",
+            "value": 306208839467.0,
+            "is_total_row": false
+          },
+          {
+            "code": "315",
+            "label_vi": "Chi phí phải trả ngăn hạn",
+            "label_norm": "chi phí phải trả ngăn hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 477102216071.0,
+            "is_total_row": false
+          },
+          {
+            "code": "315",
+            "label_vi": "Chi phí phải trả ngăn hạn",
+            "label_norm": "chi phí phải trả ngăn hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 460508546638.0,
+            "is_total_row": false
+          },
+          {
+            "code": "318",
+            "label_vi": "Doanh thu chưa thực hiện ngắn hạn",
+            "label_norm": "doanh thu chưa thực hiện ngắn hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 9979596501.0,
+            "is_total_row": false
+          },
+          {
+            "code": "318",
+            "label_vi": "Doanh thu chưa thực hiện ngắn hạn",
+            "label_norm": "doanh thu chưa thực hiện ngắn hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 16974936888.0,
+            "is_total_row": false
+          },
+          {
+            "code": "319",
+            "label_vi": "Phải trả ngắn hạn khác",
+            "label_norm": "phải trả ngắn hạn khác",
+            "period_label": "31/12/2023 VND",
+            "value": 182970590524.0,
+            "is_total_row": false
+          },
+          {
+            "code": "319",
+            "label_vi": "Phải trả ngắn hạn khác",
+            "label_norm": "phải trả ngắn hạn khác",
+            "period_label": "1/1/2023 VND",
+            "value": 418512269668.0,
+            "is_total_row": false
+          },
+          {
+            "code": "320",
+            "label_vi": "Vay ngắn hạn",
+            "label_norm": "vay ngắn hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 54981883180636.0,
+            "is_total_row": false
+          },
+          {
+            "code": "320",
+            "label_vi": "Vay ngắn hạn",
+            "label_norm": "vay ngắn hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 46748670400471.0,
+            "is_total_row": false
+          },
+          {
+            "code": "321",
+            "label_vi": "Dự phòng phải trả ngắn hạn",
+            "label_norm": "dự phòng phải trả ngắn hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 8054106025.0,
+            "is_total_row": false
+          },
+          {
+            "code": "321",
+            "label_vi": "Dự phòng phải trả ngắn hạn",
+            "label_norm": "dự phòng phải trả ngắn hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 5198833687.0,
+            "is_total_row": false
+          },
+          {
+            "code": "322",
+            "label_vi": "Quỹ khen thưởng, phúc lợi",
+            "label_norm": "quỹ khen thưởng, phúc lợi",
+            "period_label": "31/12/2023 VND",
+            "value": 1375476964884.0,
+            "is_total_row": false
+          },
+          {
+            "code": "322",
+            "label_vi": "Quỹ khen thưởng, phúc lợi",
+            "label_norm": "quỹ khen thưởng, phúc lợi",
+            "period_label": "1/1/2023 VND",
+            "value": 1812955327314.0,
+            "is_total_row": false
+          },
+          {
+            "code": "330",
+            "label_vi": "Nợ dài hạn",
+            "label_norm": "nợ dài hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 13432674419689.0,
+            "is_total_row": false
+          },
+          {
+            "code": "330",
+            "label_vi": "Nợ dài hạn",
+            "label_norm": "nợ dài hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 11837189211664.0,
+            "is_total_row": false
+          },
+          {
+            "code": "331",
+            "label_vi": "Phải trả người bán dài hạng",
+            "label_norm": "phải trả người bán dài hạng",
+            "period_label": "31/12/2023 VND",
+            "value": 2324285289468.0,
+            "is_total_row": false
+          },
+          {
+            "code": "331",
+            "label_vi": "Phải trả người bán dài hạng",
+            "label_norm": "phải trả người bán dài hạng",
+            "period_label": "1/1/2023 VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": "333",
+            "label_vi": "Chỉ phí phải trả dài hạn",
+            "label_norm": "chỉ phí phải trả dài hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 610552512045.0,
+            "is_total_row": false
+          },
+          {
+            "code": "333",
+            "label_vi": "Chỉ phí phải trả dài hạn",
+            "label_norm": "chỉ phí phải trả dài hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 531620146455.0,
+            "is_total_row": false
+          },
+          {
+            "code": "336",
+            "label_vi": "Doanh thu chưa thực hiện dài hạn",
+            "label_norm": "doanh thu chưa thực hiện dài hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 174647128.0,
+            "is_total_row": false
+          },
+          {
+            "code": "336",
+            "label_vi": "Doanh thu chưa thực hiện dài hạn",
+            "label_norm": "doanh thu chưa thực hiện dài hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 4109316288.0,
+            "is_total_row": false
+          },
+          {
+            "code": "337",
+            "label_vi": "Phải trả dài hạn khác",
+            "label_norm": "phải trả dài hạn khác",
+            "period_label": "31/12/2023 VND",
+            "value": 13361520783.0,
+            "is_total_row": false
+          },
+          {
+            "code": "337",
+            "label_vi": "Phải trả dài hạn khác",
+            "label_norm": "phải trả dài hạn khác",
+            "period_label": "1/1/2023 VND",
+            "value": 61033120562.0,
+            "is_total_row": false
+          },
+          {
+            "code": "338",
+            "label_vi": "Vay dài hạn",
+            "label_norm": "vay dài hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 10399119292481.0,
+            "is_total_row": false
+          },
+          {
+            "code": "338",
+            "label_vi": "Vay dài hạn",
+            "label_norm": "vay dài hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 11151651204402.0,
+            "is_total_row": false
+          },
+          {
+            "code": "341",
+            "label_vi": "Thuế thu nhập hoãn lại phải trảba",
+            "label_norm": "thuế thu nhập hoãn lại phải trảba",
+            "period_label": "31/12/2023 VND",
+            "value": 30012518415.0,
+            "is_total_row": false
+          },
+          {
+            "code": "341",
+            "label_vi": "Thuế thu nhập hoãn lại phải trảba",
+            "label_norm": "thuế thu nhập hoãn lại phải trảba",
+            "period_label": "1/1/2023 VND",
+            "value": 31207164756.0,
+            "is_total_row": false
+          },
+          {
+            "code": "342",
+            "label_vi": "Dự phòng phải trả dài hạn",
+            "label_norm": "dự phòng phải trả dài hạn",
+            "period_label": "31/12/2023 VND",
+            "value": 55168639369.0,
+            "is_total_row": false
+          },
+          {
+            "code": "342",
+            "label_vi": "Dự phòng phải trả dài hạn",
+            "label_norm": "dự phòng phải trả dài hạn",
+            "period_label": "1/1/2023 VND",
+            "value": 57568259201.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": 184946167324422.0,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_HPG_CN_2023_23",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\HPG_CN_2023_23.png",
+      "image_sha256": "b2c83ab301194c5adbad0d1fa81dacf6eddcc026132c289e58b97cc74503d1e8",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND</th><th>Công ty CP Xây dựng Long Việt VND</th><th>Công ty TNH Đầu tư phát triển Thành phố mới VND</th><th>Tổng cộng VND</th></tr></thead><tbody><tr><td>Giá gốc</td><td></td><td></td><td></td><td></td></tr><tr><td>Số dư đầu năm</td><td>195.950.665</td><td>059.880.000.000</td><td>63.565.805.699</td><td>123.641.756.364</td></tr><tr><td>Biến động khác</td><td></td><td></td><td>(2.446.392.687)</td><td>(2.446.392.687)</td></tr><tr><td>Số dư cuối năm</td><td>195.950.665</td><td>59.880.000.000</td><td>61.119.413.012</td><td>121.195.363.677</td></tr><tr><td>Phân bổ lũy kế</td><td></td><td></td><td></td><td></td></tr><tr><td>Số dư đầu năm</td><td></td><td>28.942.000.000</td><td>6.690.796.368</td><td>35.632.796.368</td></tr><tr><td>Biến động trong năm</td><td></td><td>5.988.000.000</td><td>3.665.548.617</td><td>9.653.548.617</td></tr><tr><td>Số dư cuối năm</td><td></td><td>34.930.000.000</td><td>10.356.344.985</td><td>45.286.344.985</td></tr><tr><td>Giá trị ghi sổ</td><td></td><td></td><td></td><td></td></tr><tr><td>Số dư đầu năm</td><td>195.950.665</td><td>30.938.000.000</td><td>56.875.009.331</td><td>88.008.959.996</td></tr><tr><td>Số dư cuối năm</td><td>195.950.665</td><td>24.950.000.000</td><td>50.763.068.027</td><td>75.909.018.692</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "HPG",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+        "statement_type": "financial_note",
+        "currency_unit": "VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Giá gốc",
+            "label_norm": "giá gốc",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá gốc",
+            "label_norm": "giá gốc",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá gốc",
+            "label_norm": "giá gốc",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá gốc",
+            "label_norm": "giá gốc",
+            "period_label": "Tổng cộng VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": 195950665.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": 59880000000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": 63565805699.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Tổng cộng VND",
+            "value": 123641756364.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Biến động khác",
+            "label_norm": "biến động khác",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Biến động khác",
+            "label_norm": "biến động khác",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Biến động khác",
+            "label_norm": "biến động khác",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": -2446392687.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Biến động khác",
+            "label_norm": "biến động khác",
+            "period_label": "Tổng cộng VND",
+            "value": -2446392687.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": 195950665.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": 59880000000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": 61119413012.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Tổng cộng VND",
+            "value": 121195363677.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phân bổ lũy kế",
+            "label_norm": "phân bổ lũy kế",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phân bổ lũy kế",
+            "label_norm": "phân bổ lũy kế",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phân bổ lũy kế",
+            "label_norm": "phân bổ lũy kế",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phân bổ lũy kế",
+            "label_norm": "phân bổ lũy kế",
+            "period_label": "Tổng cộng VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": 28942000000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": 6690796368.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Tổng cộng VND",
+            "value": 35632796368.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Biến động trong năm",
+            "label_norm": "biến động trong năm",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Biến động trong năm",
+            "label_norm": "biến động trong năm",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": 5988000000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Biến động trong năm",
+            "label_norm": "biến động trong năm",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": 3665548617.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Biến động trong năm",
+            "label_norm": "biến động trong năm",
+            "period_label": "Tổng cộng VND",
+            "value": 9653548617.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": 34930000000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": 10356344985.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Tổng cộng VND",
+            "value": 45286344985.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị ghi sổ",
+            "label_norm": "giá trị ghi sổ",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị ghi sổ",
+            "label_norm": "giá trị ghi sổ",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị ghi sổ",
+            "label_norm": "giá trị ghi sổ",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị ghi sổ",
+            "label_norm": "giá trị ghi sổ",
+            "period_label": "Tổng cộng VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": 195950665.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": 30938000000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": 56875009331.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Tổng cộng VND",
+            "value": 88008959996.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty TNHH Thương mại Dịch vụ Nhơn Trạch VND",
+            "value": 195950665.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty CP Xây dựng Long Việt VND",
+            "value": 24950000000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Công ty TNH Đầu tư phát triển Thành phố mới VND",
+            "value": 50763068027.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Tổng cộng VND",
+            "value": 75909018692.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_HPG_CN_2023_28",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\HPG_CN_2023_28.png",
+      "image_sha256": "761a70e29cfbf6fe9304f22baccefe074f7d983991f61fc11b0fb09dd0a9a8c6",
+      "table_complexity": "nested_or_scanned",
+      "gt_html": "<table><thead><tr><th></th><th colspan=\"2\">1/1/2023</th><th rowspan=\"2\">Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND</th><th rowspan=\"2\">Số đã nộp trong năm VND</th><th rowspan=\"2\">Biến động khác VND</th><th rowspan=\"2\">Thanh lý công ty con VND</th><th colspan=\"2\">31/12/2023</th></tr><tr><th></th><th>Số phải thu VND</th><th>Số phải nộp VND</th><th>Số phải thu VND</th><th>Số phải nộp VND</th></tr></thead><tbody><tr><td>Thuế giá trị gia tăng</td><td>1425.650.100</td><td>189.078.699.212</td><td>953.749.054.868</td><td>(1.098.200.375.338)</td><td></td><td>(8.097.924)</td><td>425.650.100</td><td>44.619.280.818</td></tr><tr><td>Thuế giá trị gia tăng hàng nhập khẩu</td><td>478.701.807</td><td>1.672.802.467</td><td>6.379.599.691.122</td><td>(6.353.093.926.868)</td><td></td><td></td><td>478.701.807</td><td>28.178.566.721</td></tr><tr><td>Thuế tiêu thụ đặc biệt</td><td></td><td>895.394.065</td><td>144.947.106.440</td><td>(143.330.120.885)</td><td></td><td></td><td></td><td>2.512.379.620</td></tr><tr><td>Thuế xuất nhập khẩu</td><td>8.288.807</td><td></td><td>392.633.951.384</td><td>(393.048.354.576)</td><td></td><td></td><td>422.691.999</td><td></td></tr><tr><td>Thuế thu nhập doanh nghiệp</td><td>76.689.115.718</td><td>419.965.032.555</td><td>1.073.551.888.059</td><td>(559.992.514.733)</td><td>(21.937.271.877)</td><td>(3.930.711.619)</td><td>6.302.813.103</td><td>837.270.119.770</td></tr><tr><td>Thuế nhà thầu</td><td></td><td>21.485.150.077</td><td>177.372.385.284</td><td>(170.538.547.397)</td><td></td><td></td><td>26.084.559</td><td>28.345.072.523</td></tr><tr><td>Thuế thu nhập cá nhân</td><td>22.162.984.369</td><td>3.069.230.582</td><td>79.029.727.254</td><td>(59.362.812.210)</td><td></td><td>(209.949.809)</td><td>3.526.753.648</td><td>3.889.965.096</td></tr><tr><td>Thuế tài nguyên</td><td></td><td>10.163.002.000</td><td>69.217.418.116</td><td>(78.934.929.973)</td><td></td><td></td><td></td><td>445.490.143</td></tr><tr><td>Tiền thuê đất</td><td>396.427.662</td><td>5.606.700</td><td>102.616.845.607</td><td>(102.742.123.585)</td><td></td><td></td><td>516.098.940</td><td></td></tr><tr><td>Các loại thuế khác</td><td>9.068.480</td><td>2.072.674.323</td><td>114.254.368.264</td><td>(116.180.085.533)</td><td></td><td></td><td>5.694.368</td><td>143.582.942</td></tr><tr><td></td><td>100.170.236.943</td><td>648.407.591.981</td><td>9.486.972.436.398</td><td>(9.075.423.791.098)</td><td>(21.937.271.877)</td><td>(4.148.759.352)</td><td>11.704.488.524</td><td>945.404.457.633</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "HPG",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 Số phải thu VND",
+        "statement_type": "financial_note",
+        "currency_unit": "VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng",
+            "label_norm": "thuế giá trị gia tăng",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": 1425650100.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng",
+            "label_norm": "thuế giá trị gia tăng",
+            "period_label": "Số phải nộp VND",
+            "value": 189078699212.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng",
+            "label_norm": "thuế giá trị gia tăng",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 953749054868.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng",
+            "label_norm": "thuế giá trị gia tăng",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -1098200375338.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng",
+            "label_norm": "thuế giá trị gia tăng",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng",
+            "label_norm": "thuế giá trị gia tăng",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": -8097924.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng",
+            "label_norm": "thuế giá trị gia tăng",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": 425650100.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng",
+            "label_norm": "thuế giá trị gia tăng",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": 44619280818.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng hàng nhập khẩu",
+            "label_norm": "thuế giá trị gia tăng hàng nhập khẩu",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": 478701807.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng hàng nhập khẩu",
+            "label_norm": "thuế giá trị gia tăng hàng nhập khẩu",
+            "period_label": "Số phải nộp VND",
+            "value": 1672802467.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng hàng nhập khẩu",
+            "label_norm": "thuế giá trị gia tăng hàng nhập khẩu",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 6379599691122.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng hàng nhập khẩu",
+            "label_norm": "thuế giá trị gia tăng hàng nhập khẩu",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -6353093926868.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng hàng nhập khẩu",
+            "label_norm": "thuế giá trị gia tăng hàng nhập khẩu",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng hàng nhập khẩu",
+            "label_norm": "thuế giá trị gia tăng hàng nhập khẩu",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng hàng nhập khẩu",
+            "label_norm": "thuế giá trị gia tăng hàng nhập khẩu",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": 478701807.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế giá trị gia tăng hàng nhập khẩu",
+            "label_norm": "thuế giá trị gia tăng hàng nhập khẩu",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": 28178566721.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tiêu thụ đặc biệt",
+            "label_norm": "thuế tiêu thụ đặc biệt",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tiêu thụ đặc biệt",
+            "label_norm": "thuế tiêu thụ đặc biệt",
+            "period_label": "Số phải nộp VND",
+            "value": 895394065.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tiêu thụ đặc biệt",
+            "label_norm": "thuế tiêu thụ đặc biệt",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 144947106440.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tiêu thụ đặc biệt",
+            "label_norm": "thuế tiêu thụ đặc biệt",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -143330120885.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tiêu thụ đặc biệt",
+            "label_norm": "thuế tiêu thụ đặc biệt",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tiêu thụ đặc biệt",
+            "label_norm": "thuế tiêu thụ đặc biệt",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tiêu thụ đặc biệt",
+            "label_norm": "thuế tiêu thụ đặc biệt",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tiêu thụ đặc biệt",
+            "label_norm": "thuế tiêu thụ đặc biệt",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": 2512379620.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế xuất nhập khẩu",
+            "label_norm": "thuế xuất nhập khẩu",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": 8288807.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế xuất nhập khẩu",
+            "label_norm": "thuế xuất nhập khẩu",
+            "period_label": "Số phải nộp VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế xuất nhập khẩu",
+            "label_norm": "thuế xuất nhập khẩu",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 392633951384.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế xuất nhập khẩu",
+            "label_norm": "thuế xuất nhập khẩu",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -393048354576.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế xuất nhập khẩu",
+            "label_norm": "thuế xuất nhập khẩu",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế xuất nhập khẩu",
+            "label_norm": "thuế xuất nhập khẩu",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế xuất nhập khẩu",
+            "label_norm": "thuế xuất nhập khẩu",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": 422691999.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế xuất nhập khẩu",
+            "label_norm": "thuế xuất nhập khẩu",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập doanh nghiệp",
+            "label_norm": "thuế thu nhập doanh nghiệp",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": 76689115718.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập doanh nghiệp",
+            "label_norm": "thuế thu nhập doanh nghiệp",
+            "period_label": "Số phải nộp VND",
+            "value": 419965032555.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập doanh nghiệp",
+            "label_norm": "thuế thu nhập doanh nghiệp",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 1073551888059.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập doanh nghiệp",
+            "label_norm": "thuế thu nhập doanh nghiệp",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -559992514733.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập doanh nghiệp",
+            "label_norm": "thuế thu nhập doanh nghiệp",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": -21937271877.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập doanh nghiệp",
+            "label_norm": "thuế thu nhập doanh nghiệp",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": -3930711619.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập doanh nghiệp",
+            "label_norm": "thuế thu nhập doanh nghiệp",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": 6302813103.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập doanh nghiệp",
+            "label_norm": "thuế thu nhập doanh nghiệp",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": 837270119770.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế nhà thầu",
+            "label_norm": "thuế nhà thầu",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế nhà thầu",
+            "label_norm": "thuế nhà thầu",
+            "period_label": "Số phải nộp VND",
+            "value": 21485150077.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế nhà thầu",
+            "label_norm": "thuế nhà thầu",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 177372385284.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế nhà thầu",
+            "label_norm": "thuế nhà thầu",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -170538547397.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế nhà thầu",
+            "label_norm": "thuế nhà thầu",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế nhà thầu",
+            "label_norm": "thuế nhà thầu",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế nhà thầu",
+            "label_norm": "thuế nhà thầu",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": 26084559.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế nhà thầu",
+            "label_norm": "thuế nhà thầu",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": 28345072523.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập cá nhân",
+            "label_norm": "thuế thu nhập cá nhân",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": 22162984369.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập cá nhân",
+            "label_norm": "thuế thu nhập cá nhân",
+            "period_label": "Số phải nộp VND",
+            "value": 3069230582.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập cá nhân",
+            "label_norm": "thuế thu nhập cá nhân",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 79029727254.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập cá nhân",
+            "label_norm": "thuế thu nhập cá nhân",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -59362812210.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập cá nhân",
+            "label_norm": "thuế thu nhập cá nhân",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập cá nhân",
+            "label_norm": "thuế thu nhập cá nhân",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": -209949809.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập cá nhân",
+            "label_norm": "thuế thu nhập cá nhân",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": 3526753648.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế thu nhập cá nhân",
+            "label_norm": "thuế thu nhập cá nhân",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": 3889965096.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tài nguyên",
+            "label_norm": "thuế tài nguyên",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tài nguyên",
+            "label_norm": "thuế tài nguyên",
+            "period_label": "Số phải nộp VND",
+            "value": 10163002000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tài nguyên",
+            "label_norm": "thuế tài nguyên",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 69217418116.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tài nguyên",
+            "label_norm": "thuế tài nguyên",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -78934929973.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tài nguyên",
+            "label_norm": "thuế tài nguyên",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tài nguyên",
+            "label_norm": "thuế tài nguyên",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tài nguyên",
+            "label_norm": "thuế tài nguyên",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thuế tài nguyên",
+            "label_norm": "thuế tài nguyên",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": 445490143.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": 396427662.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "Số phải nộp VND",
+            "value": 5606700.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 102616845607.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -102742123585.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": 516098940.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các loại thuế khác",
+            "label_norm": "các loại thuế khác",
+            "period_label": "1/1/2023 Số phải thu VND",
+            "value": 9068480.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các loại thuế khác",
+            "label_norm": "các loại thuế khác",
+            "period_label": "Số phải nộp VND",
+            "value": 2072674323.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các loại thuế khác",
+            "label_norm": "các loại thuế khác",
+            "period_label": "Số phải nộp/bù trừ với thuế được khấu trừ trong năm VND khấu trừ trong năm VND",
+            "value": 114254368264.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các loại thuế khác",
+            "label_norm": "các loại thuế khác",
+            "period_label": "Số đã nộp trong năm VND Số đã nộp trong năm VND",
+            "value": -116180085533.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các loại thuế khác",
+            "label_norm": "các loại thuế khác",
+            "period_label": "Biến động khác VND Biến động khác VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các loại thuế khác",
+            "label_norm": "các loại thuế khác",
+            "period_label": "Thanh lý công ty con VND Thanh lý công ty con VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các loại thuế khác",
+            "label_norm": "các loại thuế khác",
+            "period_label": "31/12/2023 Số phải thu VND",
+            "value": 5694368.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các loại thuế khác",
+            "label_norm": "các loại thuế khác",
+            "period_label": "31/12/2023 Số phải nộp VND",
+            "value": 143582942.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_HPG_CN_2023_29",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\HPG_CN_2023_29.png",
+      "image_sha256": "d1eb6372b888ed9d68ab117d4b4be1c2642bad0caa2f0910d56ac68a47108411",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>31/12/2023 VND</th><th>1/1/2023 VND</th></tr></thead><tbody><tr><td>Chi phí lãi vay</td><td>196.446.870.699</td><td>252.454.295.802</td></tr><tr><td>Tiền điện</td><td>66.800.298.456</td><td>05.869.340.691</td></tr><tr><td>Chi phí khuyên mại</td><td>125.451.830.043</td><td>89.620.707.873</td></tr><tr><td>Chi phí phải trả cho nhà thầu</td><td>357.479.133</td><td>0354.033.193.903</td></tr><tr><td>Phí vận chuyển</td><td>12.047.385.133</td><td>10.376.602.030</td></tr><tr><td>Tiền thuê đất</td><td>21.279.571.439</td><td>1.395.395.367</td></tr><tr><td>Lương và thưởng</td><td>1.095.367.730</td><td>2.237.848.886</td></tr><tr><td>Chi phí phải trả khác</td><td>53.623.413.438</td><td>044.521.162.086</td></tr><tr><td></td><td>477.102.216.071</td><td>0460.508.546.638</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "HPG",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 VND",
+        "statement_type": "financial_note",
+        "currency_unit": "VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Chi phí lãi vay",
+            "label_norm": "chi phí lãi vay",
+            "period_label": "31/12/2023 VND",
+            "value": 196446870699.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí lãi vay",
+            "label_norm": "chi phí lãi vay",
+            "period_label": "1/1/2023 VND",
+            "value": 252454295802.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền điện",
+            "label_norm": "tiền điện",
+            "period_label": "31/12/2023 VND",
+            "value": 66800298456.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền điện",
+            "label_norm": "tiền điện",
+            "period_label": "1/1/2023 VND",
+            "value": 5869340691.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí khuyên mại",
+            "label_norm": "chi phí khuyên mại",
+            "period_label": "31/12/2023 VND",
+            "value": 125451830043.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí khuyên mại",
+            "label_norm": "chi phí khuyên mại",
+            "period_label": "1/1/2023 VND",
+            "value": 89620707873.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí phải trả cho nhà thầu",
+            "label_norm": "chi phí phải trả cho nhà thầu",
+            "period_label": "31/12/2023 VND",
+            "value": 357479133.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí phải trả cho nhà thầu",
+            "label_norm": "chi phí phải trả cho nhà thầu",
+            "period_label": "1/1/2023 VND",
+            "value": 354033193903.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phí vận chuyển",
+            "label_norm": "phí vận chuyển",
+            "period_label": "31/12/2023 VND",
+            "value": 12047385133.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phí vận chuyển",
+            "label_norm": "phí vận chuyển",
+            "period_label": "1/1/2023 VND",
+            "value": 10376602030.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "31/12/2023 VND",
+            "value": 21279571439.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền thuê đất",
+            "label_norm": "tiền thuê đất",
+            "period_label": "1/1/2023 VND",
+            "value": 1395395367.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lương và thưởng",
+            "label_norm": "lương và thưởng",
+            "period_label": "31/12/2023 VND",
+            "value": 1095367730.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lương và thưởng",
+            "label_norm": "lương và thưởng",
+            "period_label": "1/1/2023 VND",
+            "value": 2237848886.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí phải trả khác",
+            "label_norm": "chi phí phải trả khác",
+            "period_label": "31/12/2023 VND",
+            "value": 53623413438.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí phải trả khác",
+            "label_norm": "chi phí phải trả khác",
+            "period_label": "1/1/2023 VND",
+            "value": 44521162086.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_HPG_CN_2023_3",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\HPG_CN_2023_3.png",
+      "image_sha256": "18ee0ebb651b7dfab03303ad9d04b486f7cbf4c91f598c365f6bb7f6fa5be892",
+      "table_complexity": "nested_or_scanned",
+      "gt_html": "<table><thead><tr><th></th><th>Sản xuất và kinh doanh thép VND</th><th>Nông nghiệp VND</th><th>Bất động săn VND</th><th>Loại trừ VND</th><th>Hợp nhất VND</th></tr><tr><th>Cho năm kết thúc ngày 31 tháng 12 năm 2022</th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>Doanh thu thuần ra bên ngoài</td><td>134.011.067.013.727</td><td>6.757.321.041.790</td><td>640.886.405.115</td><td></td><td>141.409.274.460.632</td></tr><tr><td>Doanh thu thuần giữa các bộ phận</td><td>22.585.997.542.311</td><td>593.568.970</td><td>45.544.616.062</td><td>(22.632.135.727.343)</td><td></td></tr><tr><td>Tổng doanh thu của bộ phận</td><td>156.597.064.556.038</td><td>6.757.914.610.760</td><td>686.431.021.177</td><td>(22.632.135.727.343)</td><td>141.409.274.460.632</td></tr><tr><td>Lợi nhuận thuần từ hoạt động kinh doanh của bộ phận</td><td>13.063.886.618.755</td><td>60.112.060.947</td><td>435.689.913.123</td><td>(3.764.585.297.932)</td><td>9.795.103.294.893</td></tr><tr><td>Thu nhập khác</td><td>865.767.378.550</td><td>5.435.913.098</td><td>1895.777.220</td><td>(74.343.942)</td><td>872.024.724.926</td></tr><tr><td>Chi phí khác</td><td>(746.476.011.293)</td><td>(2.803.299.749)</td><td>(592.186.372)</td><td>6.757.272.463</td><td>(743.114.224.951)</td></tr><tr><td>Phần lãi/(lỗ) trong công ty liên kết</td><td>3.105.560</td><td>(1.072.667.584)</td><td></td><td>(3.105.560)</td><td>(1.072.667.584)</td></tr><tr><td>Chi phí thuế thu nhập doanh nghiệp hiện hành</td><td>(856.187.502.888)</td><td>(35.805.597.826)</td><td>(109.027.139.372)</td><td></td><td>(1.001.020.240.086)</td></tr><tr><td>Chi phí thuế thu nhập hoãn lại</td><td>(59.128.768.252)</td><td>(3.415.404.852)</td><td>(28.454.750.136)</td><td>(386.492.909.442)</td><td>(477.491.832.682)</td></tr><tr><td>Lợi nhuận thuần sau thuế</td><td>12.267.864.820.432</td><td>22.451.004.034</td><td>298.511.614.463</td><td>(4.144.398.384.413)</td><td>8.444.429.054.516</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "HPG",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "Sản xuất và kinh doanh thép VND",
+        "statement_type": "income_statement",
+        "currency_unit": "VND",
+        "is_partial_table": false,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần ra bên ngoài",
+            "label_norm": "doanh thu thuần ra bên ngoài",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": 134011067013727.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần ra bên ngoài",
+            "label_norm": "doanh thu thuần ra bên ngoài",
+            "period_label": "Nông nghiệp VND",
+            "value": 6757321041790.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần ra bên ngoài",
+            "label_norm": "doanh thu thuần ra bên ngoài",
+            "period_label": "Bất động săn VND",
+            "value": 640886405115.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần ra bên ngoài",
+            "label_norm": "doanh thu thuần ra bên ngoài",
+            "period_label": "Loại trừ VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần ra bên ngoài",
+            "label_norm": "doanh thu thuần ra bên ngoài",
+            "period_label": "Hợp nhất VND",
+            "value": 141409274460632.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần giữa các bộ phận",
+            "label_norm": "doanh thu thuần giữa các bộ phận",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": 22585997542311.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần giữa các bộ phận",
+            "label_norm": "doanh thu thuần giữa các bộ phận",
+            "period_label": "Nông nghiệp VND",
+            "value": 593568970.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần giữa các bộ phận",
+            "label_norm": "doanh thu thuần giữa các bộ phận",
+            "period_label": "Bất động săn VND",
+            "value": 45544616062.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần giữa các bộ phận",
+            "label_norm": "doanh thu thuần giữa các bộ phận",
+            "period_label": "Loại trừ VND",
+            "value": -22632135727343.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Doanh thu thuần giữa các bộ phận",
+            "label_norm": "doanh thu thuần giữa các bộ phận",
+            "period_label": "Hợp nhất VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tổng doanh thu của bộ phận",
+            "label_norm": "tổng doanh thu của bộ phận",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": 156597064556038.0,
+            "is_total_row": true
+          },
+          {
+            "code": null,
+            "label_vi": "Tổng doanh thu của bộ phận",
+            "label_norm": "tổng doanh thu của bộ phận",
+            "period_label": "Nông nghiệp VND",
+            "value": 6757914610760.0,
+            "is_total_row": true
+          },
+          {
+            "code": null,
+            "label_vi": "Tổng doanh thu của bộ phận",
+            "label_norm": "tổng doanh thu của bộ phận",
+            "period_label": "Bất động săn VND",
+            "value": 686431021177.0,
+            "is_total_row": true
+          },
+          {
+            "code": null,
+            "label_vi": "Tổng doanh thu của bộ phận",
+            "label_norm": "tổng doanh thu của bộ phận",
+            "period_label": "Loại trừ VND",
+            "value": -22632135727343.0,
+            "is_total_row": true
+          },
+          {
+            "code": null,
+            "label_vi": "Tổng doanh thu của bộ phận",
+            "label_norm": "tổng doanh thu của bộ phận",
+            "period_label": "Hợp nhất VND",
+            "value": 141409274460632.0,
+            "is_total_row": true
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "label_norm": "lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": 13063886618755.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "label_norm": "lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "period_label": "Nông nghiệp VND",
+            "value": 60112060947.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "label_norm": "lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "period_label": "Bất động săn VND",
+            "value": 435689913123.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "label_norm": "lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "period_label": "Loại trừ VND",
+            "value": -3764585297932.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "label_norm": "lợi nhuận thuần từ hoạt động kinh doanh của bộ phận",
+            "period_label": "Hợp nhất VND",
+            "value": 9795103294893.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thu nhập khác",
+            "label_norm": "thu nhập khác",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": 865767378550.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thu nhập khác",
+            "label_norm": "thu nhập khác",
+            "period_label": "Nông nghiệp VND",
+            "value": 5435913098.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thu nhập khác",
+            "label_norm": "thu nhập khác",
+            "period_label": "Bất động săn VND",
+            "value": 1895777220.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thu nhập khác",
+            "label_norm": "thu nhập khác",
+            "period_label": "Loại trừ VND",
+            "value": -74343942.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thu nhập khác",
+            "label_norm": "thu nhập khác",
+            "period_label": "Hợp nhất VND",
+            "value": 872024724926.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí khác",
+            "label_norm": "chi phí khác",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": -746476011293.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí khác",
+            "label_norm": "chi phí khác",
+            "period_label": "Nông nghiệp VND",
+            "value": -2803299749.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí khác",
+            "label_norm": "chi phí khác",
+            "period_label": "Bất động săn VND",
+            "value": -592186372.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí khác",
+            "label_norm": "chi phí khác",
+            "period_label": "Loại trừ VND",
+            "value": 6757272463.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí khác",
+            "label_norm": "chi phí khác",
+            "period_label": "Hợp nhất VND",
+            "value": -743114224951.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phần lãi/(lỗ) trong công ty liên kết",
+            "label_norm": "phần lãi/(lỗ) trong công ty liên kết",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": 3105560.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phần lãi/(lỗ) trong công ty liên kết",
+            "label_norm": "phần lãi/(lỗ) trong công ty liên kết",
+            "period_label": "Nông nghiệp VND",
+            "value": -1072667584.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phần lãi/(lỗ) trong công ty liên kết",
+            "label_norm": "phần lãi/(lỗ) trong công ty liên kết",
+            "period_label": "Bất động săn VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phần lãi/(lỗ) trong công ty liên kết",
+            "label_norm": "phần lãi/(lỗ) trong công ty liên kết",
+            "period_label": "Loại trừ VND",
+            "value": -3105560.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phần lãi/(lỗ) trong công ty liên kết",
+            "label_norm": "phần lãi/(lỗ) trong công ty liên kết",
+            "period_label": "Hợp nhất VND",
+            "value": -1072667584.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "label_norm": "chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": -856187502888.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "label_norm": "chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "period_label": "Nông nghiệp VND",
+            "value": -35805597826.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "label_norm": "chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "period_label": "Bất động săn VND",
+            "value": -109027139372.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "label_norm": "chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "period_label": "Loại trừ VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "label_norm": "chi phí thuế thu nhập doanh nghiệp hiện hành",
+            "period_label": "Hợp nhất VND",
+            "value": -1001020240086.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập hoãn lại",
+            "label_norm": "chi phí thuế thu nhập hoãn lại",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": -59128768252.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập hoãn lại",
+            "label_norm": "chi phí thuế thu nhập hoãn lại",
+            "period_label": "Nông nghiệp VND",
+            "value": -3415404852.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập hoãn lại",
+            "label_norm": "chi phí thuế thu nhập hoãn lại",
+            "period_label": "Bất động săn VND",
+            "value": -28454750136.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập hoãn lại",
+            "label_norm": "chi phí thuế thu nhập hoãn lại",
+            "period_label": "Loại trừ VND",
+            "value": -386492909442.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí thuế thu nhập hoãn lại",
+            "label_norm": "chi phí thuế thu nhập hoãn lại",
+            "period_label": "Hợp nhất VND",
+            "value": -477491832682.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần sau thuế",
+            "label_norm": "lợi nhuận thuần sau thuế",
+            "period_label": "Sản xuất và kinh doanh thép VND",
+            "value": 12267864820432.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần sau thuế",
+            "label_norm": "lợi nhuận thuần sau thuế",
+            "period_label": "Nông nghiệp VND",
+            "value": 22451004034.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần sau thuế",
+            "label_norm": "lợi nhuận thuần sau thuế",
+            "period_label": "Bất động săn VND",
+            "value": 298511614463.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần sau thuế",
+            "label_norm": "lợi nhuận thuần sau thuế",
+            "period_label": "Loại trừ VND",
+            "value": -4144398384413.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận thuần sau thuế",
+            "label_norm": "lợi nhuận thuần sau thuế",
+            "period_label": "Hợp nhất VND",
+            "value": 8444429054516.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": 134011067013727.0,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_HPG_CN_2023_32",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "HPG",
+      "doc_id": "HPG_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\HPG_CN_2023_32.png",
+      "image_sha256": "2947684b3b8cb240eefed519bc7047a72de27142820208466f5699fdb10c05f7",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>31/12/2023 VND</th><th>11/1/2023 VND</th></tr></thead><tbody><tr><td>Quỹ bảo trì căn hội</td><td></td><td>35.988.226.008</td></tr><tr><td>Cổ tức phải trải</td><td>1.900.354.286</td><td>932.539.334</td></tr><tr><td>Các khoản phải trả khác</td><td>11.461.166.497</td><td>24.112.355.220</td></tr><tr><td></td><td>13.361.520.783</td><td>061.033.120.562</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "HPG",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 VND",
+        "statement_type": "financial_note",
+        "currency_unit": "VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Quỹ bảo trì căn hội",
+            "label_norm": "quỹ bảo trì căn hội",
+            "period_label": "31/12/2023 VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Quỹ bảo trì căn hội",
+            "label_norm": "quỹ bảo trì căn hội",
+            "period_label": "11/1/2023 VND",
+            "value": 35988226008.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Cổ tức phải trải",
+            "label_norm": "cổ tức phải trải",
+            "period_label": "31/12/2023 VND",
+            "value": 1900354286.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Cổ tức phải trải",
+            "label_norm": "cổ tức phải trải",
+            "period_label": "11/1/2023 VND",
+            "value": 932539334.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải trả khác",
+            "label_norm": "các khoản phải trả khác",
+            "period_label": "31/12/2023 VND",
+            "value": 11461166497.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải trả khác",
+            "label_norm": "các khoản phải trả khác",
+            "period_label": "11/1/2023 VND",
+            "value": 24112355220.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_TPB_CN_2023_21",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "TPB",
+      "doc_id": "TPB_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\TPB_CN_2023_21.png",
+      "image_sha256": "a0fbe85dcdd4ee5108f4bd37c15a75e342d8994a6e229d3eb646518ac81d72b8",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>31/12/2023 Triệu VND</th><th>31/12/2022 Triệu VND</th></tr></thead><tbody><tr><td>Dự phòng rủi ro chứng khoán sẫn sàng để bán</td><td>91.172</td><td>188.394</td></tr><tr><td>Dự phòng rủi ro chứng khoán giữ đến ngày đáo hạn</td><td>9.275</td><td>335</td></tr><tr><td></td><td>100.447</td><td>188.729</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "TPB",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 Triệu VND",
+        "statement_type": "financial_note",
+        "currency_unit": "million_VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Dự phòng rủi ro chứng khoán sẫn sàng để bán",
+            "label_norm": "dự phòng rủi ro chứng khoán sẫn sàng để bán",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 91172.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Dự phòng rủi ro chứng khoán sẫn sàng để bán",
+            "label_norm": "dự phòng rủi ro chứng khoán sẫn sàng để bán",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 188394.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Dự phòng rủi ro chứng khoán giữ đến ngày đáo hạn",
+            "label_norm": "dự phòng rủi ro chứng khoán giữ đến ngày đáo hạn",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 9275.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Dự phòng rủi ro chứng khoán giữ đến ngày đáo hạn",
+            "label_norm": "dự phòng rủi ro chứng khoán giữ đến ngày đáo hạn",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 335.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_TPB_CN_2023_29",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "TPB",
+      "doc_id": "TPB_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\TPB_CN_2023_29.png",
+      "image_sha256": "d6bb4223adbb950253ca9740b048cc1b4c0eb1489ce8df34f93f5c3d35d91618",
+      "table_complexity": "nested_or_scanned",
+      "gt_html": "<table><thead><tr><th>Khoản mục</th><th>Máy móc, thiết bị</th><th>Phương tiện vận tải, truyền dẫn</th><th>Thiết bị, dụng cụ quản lý</th><th>Tài sản cố định khác</th><th>Cộng</th></tr><tr><th></th><th>Triệu VND</th><th>Triệu VND</th><th>Triệu VND</th><th>Triệu VND</th><th>Triệu VND</th></tr></thead><tbody><tr><td>Nguyên giá</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Số dư đầu năm</td><td>510.970</td><td>62.601</td><td>550.477</td><td>8.986</td><td>1.133.034</td></tr><tr><td>Số tăng trong năm</td><td>447.324</td><td>11.437</td><td>136.869</td><td>1.443</td><td>597.073</td></tr><tr><td>Số giảm trong năm</td><td>(534)</td><td>(2.371)</td><td>(1.407)</td><td></td><td>(4.312)</td></tr><tr><td>Số dư cuối năm</td><td>957.760</td><td>71.667</td><td>685.939</td><td>10.429</td><td>1.725.795</td></tr><tr><td>Giá trị hao mòn luỹ kế</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Số dư đầu năm</td><td>303.000</td><td>35.478</td><td>274.923</td><td>6.763</td><td>620.164</td></tr><tr><td>Khấu hao trong năm</td><td>105.530</td><td>7.353</td><td>92.821</td><td>826</td><td>206.530</td></tr><tr><td>Số giảm trong năm</td><td>(534)</td><td>(2.371)</td><td>(1.407)</td><td></td><td>(4.312)</td></tr><tr><td>Số dư cuối năm</td><td>407.996</td><td>40.460</td><td>366.337</td><td>7.589</td><td>822.382</td></tr><tr><td>Giá trị còn lại</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Tại ngày đầu năm</td><td>207.970</td><td>27.123</td><td>275.554</td><td>2.223</td><td>512.870</td></tr><tr><td>Tại ngày cuối năm</td><td>549.764</td><td>31.207</td><td>319.602</td><td>2.840</td><td>903.413</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "TPB",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "Máy móc, thiết bị Triệu VND",
+        "statement_type": "financial_note",
+        "currency_unit": "million_VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Nguyên giá",
+            "label_norm": "nguyên giá",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Nguyên giá",
+            "label_norm": "nguyên giá",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Nguyên giá",
+            "label_norm": "nguyên giá",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Nguyên giá",
+            "label_norm": "nguyên giá",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Nguyên giá",
+            "label_norm": "nguyên giá",
+            "period_label": "Cộng Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": 510970.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": 62601.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": 550477.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": 8986.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Cộng Triệu VND",
+            "value": 1133034.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số tăng trong năm",
+            "label_norm": "số tăng trong năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": 447324.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số tăng trong năm",
+            "label_norm": "số tăng trong năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": 11437.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số tăng trong năm",
+            "label_norm": "số tăng trong năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": 136869.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số tăng trong năm",
+            "label_norm": "số tăng trong năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": 1443.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số tăng trong năm",
+            "label_norm": "số tăng trong năm",
+            "period_label": "Cộng Triệu VND",
+            "value": 597073.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": -534.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": -2371.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": -1407.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Cộng Triệu VND",
+            "value": -4312.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": 957760.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": 71667.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": 685939.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": 10429.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Cộng Triệu VND",
+            "value": 1725795.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị hao mòn luỹ kế",
+            "label_norm": "giá trị hao mòn luỹ kế",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị hao mòn luỹ kế",
+            "label_norm": "giá trị hao mòn luỹ kế",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị hao mòn luỹ kế",
+            "label_norm": "giá trị hao mòn luỹ kế",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị hao mòn luỹ kế",
+            "label_norm": "giá trị hao mòn luỹ kế",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị hao mòn luỹ kế",
+            "label_norm": "giá trị hao mòn luỹ kế",
+            "period_label": "Cộng Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": 303000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": 35478.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": 274923.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": 6763.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư đầu năm",
+            "label_norm": "số dư đầu năm",
+            "period_label": "Cộng Triệu VND",
+            "value": 620164.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Khấu hao trong năm",
+            "label_norm": "khấu hao trong năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": 105530.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Khấu hao trong năm",
+            "label_norm": "khấu hao trong năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": 7353.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Khấu hao trong năm",
+            "label_norm": "khấu hao trong năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": 92821.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Khấu hao trong năm",
+            "label_norm": "khấu hao trong năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": 826.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Khấu hao trong năm",
+            "label_norm": "khấu hao trong năm",
+            "period_label": "Cộng Triệu VND",
+            "value": 206530.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": -534.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": -2371.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": -1407.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số giảm trong năm",
+            "label_norm": "số giảm trong năm",
+            "period_label": "Cộng Triệu VND",
+            "value": -4312.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": 407996.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": 40460.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": 366337.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": 7589.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư cuối năm",
+            "label_norm": "số dư cuối năm",
+            "period_label": "Cộng Triệu VND",
+            "value": 822382.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị còn lại",
+            "label_norm": "giá trị còn lại",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị còn lại",
+            "label_norm": "giá trị còn lại",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị còn lại",
+            "label_norm": "giá trị còn lại",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị còn lại",
+            "label_norm": "giá trị còn lại",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giá trị còn lại",
+            "label_norm": "giá trị còn lại",
+            "period_label": "Cộng Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày đầu năm",
+            "label_norm": "tại ngày đầu năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": 207970.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày đầu năm",
+            "label_norm": "tại ngày đầu năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": 27123.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày đầu năm",
+            "label_norm": "tại ngày đầu năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": 275554.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày đầu năm",
+            "label_norm": "tại ngày đầu năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": 2223.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày đầu năm",
+            "label_norm": "tại ngày đầu năm",
+            "period_label": "Cộng Triệu VND",
+            "value": 512870.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày cuối năm",
+            "label_norm": "tại ngày cuối năm",
+            "period_label": "Máy móc, thiết bị Triệu VND",
+            "value": 549764.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày cuối năm",
+            "label_norm": "tại ngày cuối năm",
+            "period_label": "Phương tiện vận tải, truyền dẫn Triệu VND",
+            "value": 31207.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày cuối năm",
+            "label_norm": "tại ngày cuối năm",
+            "period_label": "Thiết bị, dụng cụ quản lý Triệu VND",
+            "value": 319602.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày cuối năm",
+            "label_norm": "tại ngày cuối năm",
+            "period_label": "Tài sản cố định khác Triệu VND",
+            "value": 2840.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tại ngày cuối năm",
+            "label_norm": "tại ngày cuối năm",
+            "period_label": "Cộng Triệu VND",
+            "value": 903413.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_TPB_CN_2023_32",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "TPB",
+      "doc_id": "TPB_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\TPB_CN_2023_32.png",
+      "image_sha256": "2765b947f559511bda4a9c4e0772c79f64ae228992096341e5db89b2c26011b7",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>31/12/2023 Triệu VND</th><th>31/12/2022 Triệu VND</th></tr></thead><tbody><tr><td>Các khoản phải thu nội bộ</td><td>79.119</td><td>114.679</td></tr><tr><td>Tạm ứng để hoạt động nghiệp vụ</td><td>76.650</td><td>76.117</td></tr><tr><td>Phải thu nội bộ khác</td><td>2.469</td><td>38.562</td></tr><tr><td>Các khoản phải thu bên ngoài</td><td>15.116.968</td><td>17.431.046</td></tr><tr><td>Mua sắm tài sản cố định</td><td>482.374</td><td>195.657</td></tr><tr><td>Các khoản chờ Ngân sách Nhà nước thanh toán</td><td>35.496</td><td>2.888</td></tr><tr><td>Các khoản ký quỹ, thế chấp, cầm cố</td><td></td><td>24.742</td></tr><tr><td>Các khoản phải thu án phí</td><td>2.663</td><td>3.489</td></tr><tr><td>Các khoản phải thu bên ngoài khác</td><td>14.596.435</td><td>17.204.270</td></tr><tr><td>Trong đó:</td><td></td><td></td></tr><tr><td>Đặt cọc theo các hợp đồng kinh tế</td><td>416.627</td><td>410.127</td></tr><tr><td>Phải thu từ thư tin dụng trả chậm có thể thanh toán ngay (i)</td><td>13.692.212</td><td>14.532.073</td></tr><tr><td>Các khoản phải thu bên ngoài khác</td><td>487.596</td><td>2.262.070</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "TPB",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 Triệu VND",
+        "statement_type": "financial_note",
+        "currency_unit": "million_VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu nội bộ",
+            "label_norm": "các khoản phải thu nội bộ",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 79119.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu nội bộ",
+            "label_norm": "các khoản phải thu nội bộ",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 114679.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tạm ứng để hoạt động nghiệp vụ",
+            "label_norm": "tạm ứng để hoạt động nghiệp vụ",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 76650.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tạm ứng để hoạt động nghiệp vụ",
+            "label_norm": "tạm ứng để hoạt động nghiệp vụ",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 76117.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phải thu nội bộ khác",
+            "label_norm": "phải thu nội bộ khác",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 2469.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phải thu nội bộ khác",
+            "label_norm": "phải thu nội bộ khác",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 38562.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu bên ngoài",
+            "label_norm": "các khoản phải thu bên ngoài",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 15116968.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu bên ngoài",
+            "label_norm": "các khoản phải thu bên ngoài",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 17431046.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Mua sắm tài sản cố định",
+            "label_norm": "mua sắm tài sản cố định",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 482374.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Mua sắm tài sản cố định",
+            "label_norm": "mua sắm tài sản cố định",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 195657.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản chờ Ngân sách Nhà nước thanh toán",
+            "label_norm": "các khoản chờ ngân sách nhà nước thanh toán",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 35496.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản chờ Ngân sách Nhà nước thanh toán",
+            "label_norm": "các khoản chờ ngân sách nhà nước thanh toán",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 2888.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản ký quỹ, thế chấp, cầm cố",
+            "label_norm": "các khoản ký quỹ, thế chấp, cầm cố",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản ký quỹ, thế chấp, cầm cố",
+            "label_norm": "các khoản ký quỹ, thế chấp, cầm cố",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 24742.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu án phí",
+            "label_norm": "các khoản phải thu án phí",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 2663.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu án phí",
+            "label_norm": "các khoản phải thu án phí",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 3489.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu bên ngoài khác",
+            "label_norm": "các khoản phải thu bên ngoài khác",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 14596435.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu bên ngoài khác",
+            "label_norm": "các khoản phải thu bên ngoài khác",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 17204270.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trong đó:",
+            "label_norm": "trong đó:",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trong đó:",
+            "label_norm": "trong đó:",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Đặt cọc theo các hợp đồng kinh tế",
+            "label_norm": "đặt cọc theo các hợp đồng kinh tế",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 416627.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Đặt cọc theo các hợp đồng kinh tế",
+            "label_norm": "đặt cọc theo các hợp đồng kinh tế",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 410127.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phải thu từ thư tin dụng trả chậm có thể thanh toán ngay (i)",
+            "label_norm": "phải thu từ thư tin dụng trả chậm có thể thanh toán ngay (i)",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 13692212.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phải thu từ thư tin dụng trả chậm có thể thanh toán ngay (i)",
+            "label_norm": "phải thu từ thư tin dụng trả chậm có thể thanh toán ngay (i)",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 14532073.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu bên ngoài khác",
+            "label_norm": "các khoản phải thu bên ngoài khác",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 487596.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản phải thu bên ngoài khác",
+            "label_norm": "các khoản phải thu bên ngoài khác",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 2262070.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_TPB_CN_2023_42",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "TPB",
+      "doc_id": "TPB_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\TPB_CN_2023_42.png",
+      "image_sha256": "b4a18b09c1738e73c9e0f161e7e96cb9f4bcd5d3f99201a6684a3384a4d14aa1",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>31/12/2023 Triệu VND</th><th>31/12/2022 Triệu VND</th></tr></thead><tbody><tr><td>Tiền gửi không kỳ hạn</td><td>44.038.415</td><td>32.525.186</td></tr><tr><td>- Tiền gửi không kỳ hạn bằng VND</td><td>38.829.393</td><td>28.473.340</td></tr><tr><td>- Tiền gửi không kỳ hạn bằng vàng, ngoại tệ</td><td>15.209.022</td><td>4.051.846</td></tr><tr><td>Tiền gửi có kỳ hạn</td><td>161.027.834</td><td>159.778.007</td></tr><tr><td>- Tiền gửi có kỳ hạn bằng VND</td><td>158.800.197</td><td>157.552.075</td></tr><tr><td>- Tiền gửi có kỳ hạn bằng vàng, ngoại tệ</td><td>2.227.637</td><td>2.225.932</td></tr><tr><td>Tiền gửi vốn chuyên dùng</td><td>14.269</td><td>42.889</td></tr><tr><td>Tiền gửi ký quỹ</td><td>3.181.042</td><td>2.613.839</td></tr><tr><td></td><td>208.261.560</td><td>194.959.921</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "TPB",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 Triệu VND",
+        "statement_type": "financial_note",
+        "currency_unit": "million_VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Tiền gửi không kỳ hạn",
+            "label_norm": "tiền gửi không kỳ hạn",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 44038415.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền gửi không kỳ hạn",
+            "label_norm": "tiền gửi không kỳ hạn",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 32525186.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Tiền gửi không kỳ hạn bằng VND",
+            "label_norm": "- tiền gửi không kỳ hạn bằng vnd",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 38829393.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Tiền gửi không kỳ hạn bằng VND",
+            "label_norm": "- tiền gửi không kỳ hạn bằng vnd",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 28473340.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Tiền gửi không kỳ hạn bằng vàng, ngoại tệ",
+            "label_norm": "- tiền gửi không kỳ hạn bằng vàng, ngoại tệ",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 15209022.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Tiền gửi không kỳ hạn bằng vàng, ngoại tệ",
+            "label_norm": "- tiền gửi không kỳ hạn bằng vàng, ngoại tệ",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 4051846.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền gửi có kỳ hạn",
+            "label_norm": "tiền gửi có kỳ hạn",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 161027834.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền gửi có kỳ hạn",
+            "label_norm": "tiền gửi có kỳ hạn",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 159778007.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Tiền gửi có kỳ hạn bằng VND",
+            "label_norm": "- tiền gửi có kỳ hạn bằng vnd",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 158800197.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Tiền gửi có kỳ hạn bằng VND",
+            "label_norm": "- tiền gửi có kỳ hạn bằng vnd",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 157552075.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Tiền gửi có kỳ hạn bằng vàng, ngoại tệ",
+            "label_norm": "- tiền gửi có kỳ hạn bằng vàng, ngoại tệ",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 2227637.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Tiền gửi có kỳ hạn bằng vàng, ngoại tệ",
+            "label_norm": "- tiền gửi có kỳ hạn bằng vàng, ngoại tệ",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 2225932.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền gửi vốn chuyên dùng",
+            "label_norm": "tiền gửi vốn chuyên dùng",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 14269.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền gửi vốn chuyên dùng",
+            "label_norm": "tiền gửi vốn chuyên dùng",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 42889.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền gửi ký quỹ",
+            "label_norm": "tiền gửi ký quỹ",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 3181042.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Tiền gửi ký quỹ",
+            "label_norm": "tiền gửi ký quỹ",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 2613839.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_TPB_CN_2023_52",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "TPB",
+      "doc_id": "TPB_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\TPB_CN_2023_52.png",
+      "image_sha256": "98a70ef19baf3bd1ff7ab89fb9ff33c7ca7c4cade1b39120e7f46c20266f2ee2",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>31/12/2023 Triệu VND</th><th>31/12/2022 Triệu VND</th></tr></thead><tbody><tr><td>Các khoản lãi và phí phải trả</td><td></td><td></td></tr><tr><td>Lãi phải trả cho tiền gửi của khách hàng và các TCTD khác</td><td>3.905.094</td><td>3.019.509</td></tr><tr><td>Lãi phải trả cho tiền vay của các TCTD khác</td><td>473.751</td><td>380.817</td></tr><tr><td>Lãi phải trả cho phát hành giấy tờ có giá</td><td>331.543</td><td>415.211</td></tr><tr><td>Lãi phải trả cho tiền vay từ vốn tài trợ, ủy thác đầu tư</td><td>56</td><td>132</td></tr><tr><td>Lãi phải trả cho công cụ tài chính phái sinh</td><td>268.290</td><td>309.750</td></tr><tr><td></td><td>4.978.734</td><td>4.125.419</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "TPB",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "31/12/2023 Triệu VND",
+        "statement_type": "financial_note",
+        "currency_unit": "million_VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Các khoản lãi và phí phải trả",
+            "label_norm": "các khoản lãi và phí phải trả",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Các khoản lãi và phí phải trả",
+            "label_norm": "các khoản lãi và phí phải trả",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho tiền gửi của khách hàng và các TCTD khác",
+            "label_norm": "lãi phải trả cho tiền gửi của khách hàng và các tctd khác",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 3905094.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho tiền gửi của khách hàng và các TCTD khác",
+            "label_norm": "lãi phải trả cho tiền gửi của khách hàng và các tctd khác",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 3019509.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho tiền vay của các TCTD khác",
+            "label_norm": "lãi phải trả cho tiền vay của các tctd khác",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 473751.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho tiền vay của các TCTD khác",
+            "label_norm": "lãi phải trả cho tiền vay của các tctd khác",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 380817.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho phát hành giấy tờ có giá",
+            "label_norm": "lãi phải trả cho phát hành giấy tờ có giá",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 331543.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho phát hành giấy tờ có giá",
+            "label_norm": "lãi phải trả cho phát hành giấy tờ có giá",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 415211.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho tiền vay từ vốn tài trợ, ủy thác đầu tư",
+            "label_norm": "lãi phải trả cho tiền vay từ vốn tài trợ, ủy thác đầu tư",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 56.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho tiền vay từ vốn tài trợ, ủy thác đầu tư",
+            "label_norm": "lãi phải trả cho tiền vay từ vốn tài trợ, ủy thác đầu tư",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 132.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho công cụ tài chính phái sinh",
+            "label_norm": "lãi phải trả cho công cụ tài chính phái sinh",
+            "period_label": "31/12/2023 Triệu VND",
+            "value": 268290.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi phải trả cho công cụ tài chính phái sinh",
+            "label_norm": "lãi phải trả cho công cụ tài chính phái sinh",
+            "period_label": "31/12/2022 Triệu VND",
+            "value": 309750.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_TPB_CN_2023_54",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "TPB",
+      "doc_id": "TPB_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\TPB_CN_2023_54.png",
+      "image_sha256": "09a8b427fd8295536c9399cfd104f0f2f8f2f65800fbd60877c2c8c5f3f18b6e",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>Vốn điều lệ Triệu VND</th><th>Thặng dư vốn cổ phần Triệu VND</th><th>Quỹ dự phòng tài chính Triệu VND</th><th>Quỹ dự trữ bổ sung vốn điều lệ Triệu VND</th><th>Lợi nhuận chưa phân phối Triệu VND</th><th>Tổng cộng Triệu VND</th></tr></thead><tbody><tr><td>Số dư tại ngày 1 tháng 1 năm 2023</td><td>15.817.555</td><td>2.560.965</td><td>1.533.454</td><td>579.801</td><td>11.747.206</td><td>32.238.981</td></tr><tr><td>Lợi nhuận trong năm</td><td></td><td></td><td></td><td></td><td>4.463.325</td><td>4.463.325</td></tr><tr><td>Trích quỹ trong năm (*)</td><td></td><td></td><td>626.075</td><td>313.037</td><td>(939.112)</td><td></td></tr><tr><td>Trích quỹ khen thưởng phúc lợi (*)</td><td></td><td></td><td></td><td></td><td>(5.000)</td><td>(5.000)</td></tr><tr><td>Phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)</td><td>6.198.795</td><td>(2.560.965)</td><td></td><td></td><td>(3.637.830)</td><td></td></tr><tr><td>Trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)</td><td></td><td></td><td></td><td></td><td>(3.954.389)</td><td>(3.954.389)</td></tr><tr><td>Số dư tại ngày 31 tháng 12 năm 2023</td><td>22.016.350</td><td></td><td>2.159.529</td><td>892.838</td><td>7.674.200</td><td>32.742.917</td></tr><tr><td>Số dư tại ngày 1 tháng 1 năm 2022</td><td>15.817.555</td><td>2.560.965</td><td>1.050.536</td><td>338.343</td><td>6.219.671</td><td>25.987.070</td></tr><tr><td>Lợi nhuận trong năm</td><td></td><td></td><td></td><td></td><td>6.260.744</td><td>6.260.744</td></tr><tr><td>Trích quỹ trong năm</td><td></td><td></td><td>482.918</td><td>241.458</td><td>(724.376)</td><td></td></tr><tr><td>Trích quỹ khen thưởng phúc lợi</td><td></td><td></td><td></td><td></td><td>(5.000)</td><td>(5.000)</td></tr><tr><td>Giảm khác</td><td></td><td></td><td></td><td></td><td>(3.833)</td><td>(3.833)</td></tr><tr><td>Số dư tại ngày 31 tháng 12 năm 2022</td><td>15.817.555</td><td>2.560.965</td><td>1.533.454</td><td>579.801</td><td>11.747.206</td><td>32.238.981</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "TPB",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "Vốn điều lệ Triệu VND",
+        "statement_type": "balance_sheet",
+        "currency_unit": "million_VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2023",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2023",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": 15817555.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2023",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2023",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": 2560965.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2023",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2023",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": 1533454.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2023",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2023",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": 579801.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2023",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2023",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": 11747206.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2023",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2023",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": 32238981.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": 4463325.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": 4463325.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm (*)",
+            "label_norm": "trích quỹ trong năm (*)",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm (*)",
+            "label_norm": "trích quỹ trong năm (*)",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm (*)",
+            "label_norm": "trích quỹ trong năm (*)",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": 626075.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm (*)",
+            "label_norm": "trích quỹ trong năm (*)",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": 313037.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm (*)",
+            "label_norm": "trích quỹ trong năm (*)",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": -939112.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm (*)",
+            "label_norm": "trích quỹ trong năm (*)",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi (*)",
+            "label_norm": "trích quỹ khen thưởng phúc lợi (*)",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi (*)",
+            "label_norm": "trích quỹ khen thưởng phúc lợi (*)",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi (*)",
+            "label_norm": "trích quỹ khen thưởng phúc lợi (*)",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi (*)",
+            "label_norm": "trích quỹ khen thưởng phúc lợi (*)",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi (*)",
+            "label_norm": "trích quỹ khen thưởng phúc lợi (*)",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": -5000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi (*)",
+            "label_norm": "trích quỹ khen thưởng phúc lợi (*)",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": -5000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "label_norm": "phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": 6198795.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "label_norm": "phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": -2560965.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "label_norm": "phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "label_norm": "phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "label_norm": "phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": -3637830.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "label_norm": "phát hành cổ phiếu để trả cổ tức từ nguồn vốn chủ sở hữu (*)",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "label_norm": "trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "label_norm": "trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "label_norm": "trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "label_norm": "trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "label_norm": "trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": -3954389.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "label_norm": "trả cổ tức bằng tiền mặt từ nguồn lợi nhuận để lại (**)",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": -3954389.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2023",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2023",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": 22016350.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2023",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2023",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2023",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2023",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": 2159529.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2023",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2023",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": 892838.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2023",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2023",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": 7674200.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2023",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2023",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": 32742917.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2022",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2022",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": 15817555.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2022",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2022",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": 2560965.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2022",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2022",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": 1050536.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2022",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2022",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": 338343.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2022",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2022",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": 6219671.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 1 tháng 1 năm 2022",
+            "label_norm": "số dư tại ngày 1 tháng 1 năm 2022",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": 25987070.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": 6260744.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lợi nhuận trong năm",
+            "label_norm": "lợi nhuận trong năm",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": 6260744.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm",
+            "label_norm": "trích quỹ trong năm",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm",
+            "label_norm": "trích quỹ trong năm",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm",
+            "label_norm": "trích quỹ trong năm",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": 482918.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm",
+            "label_norm": "trích quỹ trong năm",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": 241458.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm",
+            "label_norm": "trích quỹ trong năm",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": -724376.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ trong năm",
+            "label_norm": "trích quỹ trong năm",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi",
+            "label_norm": "trích quỹ khen thưởng phúc lợi",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi",
+            "label_norm": "trích quỹ khen thưởng phúc lợi",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi",
+            "label_norm": "trích quỹ khen thưởng phúc lợi",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi",
+            "label_norm": "trích quỹ khen thưởng phúc lợi",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi",
+            "label_norm": "trích quỹ khen thưởng phúc lợi",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": -5000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích quỹ khen thưởng phúc lợi",
+            "label_norm": "trích quỹ khen thưởng phúc lợi",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": -5000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giảm khác",
+            "label_norm": "giảm khác",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giảm khác",
+            "label_norm": "giảm khác",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giảm khác",
+            "label_norm": "giảm khác",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giảm khác",
+            "label_norm": "giảm khác",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giảm khác",
+            "label_norm": "giảm khác",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": -3833.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Giảm khác",
+            "label_norm": "giảm khác",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": -3833.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2022",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2022",
+            "period_label": "Vốn điều lệ Triệu VND",
+            "value": 15817555.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2022",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2022",
+            "period_label": "Thặng dư vốn cổ phần Triệu VND",
+            "value": 2560965.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2022",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2022",
+            "period_label": "Quỹ dự phòng tài chính Triệu VND",
+            "value": 1533454.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2022",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2022",
+            "period_label": "Quỹ dự trữ bổ sung vốn điều lệ Triệu VND",
+            "value": 579801.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2022",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2022",
+            "period_label": "Lợi nhuận chưa phân phối Triệu VND",
+            "value": 11747206.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Số dư tại ngày 31 tháng 12 năm 2022",
+            "label_norm": "số dư tại ngày 31 tháng 12 năm 2022",
+            "period_label": "Tổng cộng Triệu VND",
+            "value": 32238981.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_TPB_CN_2023_58",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "TPB",
+      "doc_id": "TPB_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\TPB_CN_2023_58.png",
+      "image_sha256": "b6d69279ba595c365b69d36bcd1ad2f730927c2030e578e3710a8c602ac7788a",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>Năm 2023 Triệu VND</th><th>Năm 2022 Triệu VND</th></tr></thead><tbody><tr><td>Thu nhập phí dịch vụ</td><td>3.178.465</td><td>3.596.301</td></tr><tr><td>- Hoạt động thanh toán</td><td>1.364.618</td><td>1.829.389</td></tr><tr><td>- Hoạt động ngân quỹ</td><td>9.442</td><td>6.307</td></tr><tr><td>- Dịch vụ kinh doanh, dịch vụ bảo hiểm và tư vấn</td><td>377.011</td><td>876.552</td></tr><tr><td>- Thu phí dịch vụ khác</td><td>1.427.394</td><td>884.053</td></tr><tr><td>Chi phí dịch vụ liên quan</td><td>(899.217)</td><td>(904.321)</td></tr><tr><td>- Cước phí bưu điện về mạng viễn thông</td><td>(161.225)</td><td>(158.980)</td></tr><tr><td>- Hoạt động thanh toán</td><td>(516.740)</td><td>(411.466)</td></tr><tr><td>- Hoạt động ngân quỹ</td><td>(17.700)</td><td>(17.350)</td></tr><tr><td>- Dịch vụ tư vấn, ủy thác và đại lý</td><td>(5.242)</td><td>(2.340)</td></tr><tr><td>- Chi phí dịch vụ khác</td><td>(198.310)</td><td>(314.185)</td></tr><tr><td>Lãi thuần từ hoạt động dịch vụ</td><td>2.279.248</td><td>2.691.980</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "TPB",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "Năm 2023 Triệu VND",
+        "statement_type": "financial_note",
+        "currency_unit": "million_VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Thu nhập phí dịch vụ",
+            "label_norm": "thu nhập phí dịch vụ",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 3178465.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Thu nhập phí dịch vụ",
+            "label_norm": "thu nhập phí dịch vụ",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": 3596301.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Hoạt động thanh toán",
+            "label_norm": "- hoạt động thanh toán",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 1364618.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Hoạt động thanh toán",
+            "label_norm": "- hoạt động thanh toán",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": 1829389.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Hoạt động ngân quỹ",
+            "label_norm": "- hoạt động ngân quỹ",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 9442.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Hoạt động ngân quỹ",
+            "label_norm": "- hoạt động ngân quỹ",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": 6307.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Dịch vụ kinh doanh, dịch vụ bảo hiểm và tư vấn",
+            "label_norm": "- dịch vụ kinh doanh, dịch vụ bảo hiểm và tư vấn",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 377011.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Dịch vụ kinh doanh, dịch vụ bảo hiểm và tư vấn",
+            "label_norm": "- dịch vụ kinh doanh, dịch vụ bảo hiểm và tư vấn",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": 876552.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Thu phí dịch vụ khác",
+            "label_norm": "- thu phí dịch vụ khác",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 1427394.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Thu phí dịch vụ khác",
+            "label_norm": "- thu phí dịch vụ khác",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": 884053.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí dịch vụ liên quan",
+            "label_norm": "chi phí dịch vụ liên quan",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": -899217.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Chi phí dịch vụ liên quan",
+            "label_norm": "chi phí dịch vụ liên quan",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": -904321.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Cước phí bưu điện về mạng viễn thông",
+            "label_norm": "- cước phí bưu điện về mạng viễn thông",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": -161225.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Cước phí bưu điện về mạng viễn thông",
+            "label_norm": "- cước phí bưu điện về mạng viễn thông",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": -158980.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Hoạt động thanh toán",
+            "label_norm": "- hoạt động thanh toán",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": -516740.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Hoạt động thanh toán",
+            "label_norm": "- hoạt động thanh toán",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": -411466.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Hoạt động ngân quỹ",
+            "label_norm": "- hoạt động ngân quỹ",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": -17700.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Hoạt động ngân quỹ",
+            "label_norm": "- hoạt động ngân quỹ",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": -17350.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Dịch vụ tư vấn, ủy thác và đại lý",
+            "label_norm": "- dịch vụ tư vấn, ủy thác và đại lý",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": -5242.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Dịch vụ tư vấn, ủy thác và đại lý",
+            "label_norm": "- dịch vụ tư vấn, ủy thác và đại lý",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": -2340.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Chi phí dịch vụ khác",
+            "label_norm": "- chi phí dịch vụ khác",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": -198310.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "- Chi phí dịch vụ khác",
+            "label_norm": "- chi phí dịch vụ khác",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": -314185.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi thuần từ hoạt động dịch vụ",
+            "label_norm": "lãi thuần từ hoạt động dịch vụ",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 2279248.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Lãi thuần từ hoạt động dịch vụ",
+            "label_norm": "lãi thuần từ hoạt động dịch vụ",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": 2691980.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    },
+    {
+      "record_id": "vietfintab_TPB_CN_2023_64",
+      "source": "WuanHP/VietFinTab",
+      "company_ticker": "TPB",
+      "doc_id": "TPB_2023_CN",
+      "fiscal_year": 2023,
+      "page_num": 1,
+      "image_path": "data\\interim\\corpus_a_images\\vietfintab\\TPB_CN_2023_64.png",
+      "image_sha256": "a6d1b6f89867f6f7e29b34527a71c1e3cfa6af477af0a31a53e30106a4d5e626",
+      "table_complexity": "simple",
+      "gt_html": "<table><thead><tr><th></th><th>Năm 2023 Triệu VND</th><th>Năm 2022 Triệu VND</th></tr></thead><tbody><tr><td>Trích lập dự phòng chung cho vay khách hàng</td><td>318.651</td><td>145.911</td></tr><tr><td>Trích lập dự phòng cụ thể cho vay khách hàng</td><td>3.538.284</td><td>1.703.625</td></tr><tr><td>Trích lập dự phòng phải thu khó đòi khác</td><td>90.000</td><td></td></tr><tr><td>Hoàn nhập dự phòng chung cho hoạt động mua nợ</td><td>(670)</td><td>(5.892)</td></tr><tr><td></td><td>3.946.265</td><td>11.843.644</td></tr></tbody></table>",
+      "gt_extraction": {
+        "company_ticker": "TPB",
+        "company_name": null,
+        "fiscal_year": 2023,
+        "fiscal_period": "FY",
+        "primary_period_label": "Năm 2023 Triệu VND",
+        "statement_type": "financial_note",
+        "currency_unit": "million_VND",
+        "is_partial_table": true,
+        "line_items": [
+          {
+            "code": null,
+            "label_vi": "Trích lập dự phòng chung cho vay khách hàng",
+            "label_norm": "trích lập dự phòng chung cho vay khách hàng",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 318651.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích lập dự phòng chung cho vay khách hàng",
+            "label_norm": "trích lập dự phòng chung cho vay khách hàng",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": 145911.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích lập dự phòng cụ thể cho vay khách hàng",
+            "label_norm": "trích lập dự phòng cụ thể cho vay khách hàng",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 3538284.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích lập dự phòng cụ thể cho vay khách hàng",
+            "label_norm": "trích lập dự phòng cụ thể cho vay khách hàng",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": 1703625.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích lập dự phòng phải thu khó đòi khác",
+            "label_norm": "trích lập dự phòng phải thu khó đòi khác",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": 90000.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Trích lập dự phòng phải thu khó đòi khác",
+            "label_norm": "trích lập dự phòng phải thu khó đòi khác",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": null,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hoàn nhập dự phòng chung cho hoạt động mua nợ",
+            "label_norm": "hoàn nhập dự phòng chung cho hoạt động mua nợ",
+            "period_label": "Năm 2023 Triệu VND",
+            "value": -670.0,
+            "is_total_row": false
+          },
+          {
+            "code": null,
+            "label_vi": "Hoàn nhập dự phòng chung cho hoạt động mua nợ",
+            "label_norm": "hoàn nhập dự phòng chung cho hoạt động mua nợ",
+            "period_label": "Năm 2022 Triệu VND",
+            "value": -5892.0,
+            "is_total_row": false
+          }
+        ],
+        "reported_totals": {
+          "total_assets": null,
+          "total_liabilities_and_equity": null,
+          "total_current_assets": null,
+          "total_non_current_assets": null,
+          "total_liabilities": null,
+          "total_equity": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "beginning_cash": null,
+          "net_cash_change": null,
+          "ending_cash": null,
+          "invoice_subtotal": null,
+          "invoice_tax": null,
+          "invoice_total": null
+        }
+      }
+    }
+  ]
+}

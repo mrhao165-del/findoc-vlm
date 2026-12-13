@@ -32,7 +32,7 @@ flowchart TD
 
         VLLM --> Verify["Deterministic Python Verifier<br/>accounting_check: verified | mismatch | not_applicable"]
         Verify -- "verified / not_applicable" --> StoreCache["Write Redis Semantic Cache"] --> Resp
-        Verify -- "mismatch OR schema/runtime error" --> Gemini["Fallback: Google Gemini API<br/>(gemini-2.5-flash / pro)"] --> Resp
+        Verify -- "mismatch OR schema/runtime error" --> Gemini["Fallback: Google Gemini API<br/>(gemini-3.5-flash-lite / pro)"] --> Resp
     end
 
     subgraph AsyncIngestion["Async Ingestion Path"]
@@ -154,7 +154,7 @@ Every script in `benchmarks/` MUST emit machine-readable JSON + Markdown matchin
 | Base `Qwen2.5-VL-7B-Instruct` | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
 | Fine-tuned `Qwen2.5-VL-7B` (SFT only) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
 | Fine-tuned `Qwen2.5-VL-7B` (SFT + DPO, AWQ/FP8) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| Frontier API (`gemini-2.5-flash`) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
+| Frontier API (`gemini-3.5-flash-lite`) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
 | Frontier API (`gemini-2.5-pro`) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
 
 ### Table 2 — Pure vLLM GPU Serving Concurrency Benchmark (Phase 3)
