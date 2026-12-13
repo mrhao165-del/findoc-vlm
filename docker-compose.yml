@@ -1,0 +1,53 @@
+# 16 GB Windows/WSL2-safe Docker Compose stack.
+# ALWAYS start with explicit profiles:
+#   docker compose --profile core up -d
+# ALWAYS stop completely BEFORE starting `kind` Kubernetes in Phase 5:
+#   docker compose --profile core --profile ingest --profile loadtest down
+#
+# Phase 0 provisions `qdrant` and `redis-stack` under `--profile core`.
+# Phase 4 appends `gateway` (`--profile core`), `celery-worker` (`--profile ingest`),
+# and `k6` (`--profile loadtest`).
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    container_name: findoc-qdrant
+    profiles: ["core"]
+    mem_limit: 1536m
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    environment:
+      QDRANT__STORAGE__ON_DISK_PAYLOAD: "true"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  redis-stack:
+    image: redis/redis-stack-server:7.4.0-v3
+    container_name: findoc-redis-stack
+    profiles: ["core"]
+    mem_limit: 768m
+    ports:
+      - "6379:6379"
+    environment:
+      REDIS_ARGS: "--maxmemory 512mb --maxmemory-policy allkeys-lru --save 60 1000"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  qdrant_storage:
+  redis_data:

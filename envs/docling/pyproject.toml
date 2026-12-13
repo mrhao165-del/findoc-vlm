@@ -1,0 +1,23 @@
+[project]
+name = "findoc-vlm-docling"
+version = "0.1.0"
+description = "Isolated environment for Pipeline A OCR ingestion (Docling/PaddleOCR + BGE-M3) and Celery async worker."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pydantic>=2.9.0,<3.0.0",
+    "docling>=2.15.0,<3.0.0",
+    "pypdfium2>=4.30.0,<5.0.0",
+    "pillow>=10.4.0,<12.0.0",
+    "celery[redis]>=5.4.0,<6.0.0",
+    "redis>=5.2.0,<6.0.0",
+    "qdrant-client>=1.12.0,<2.0.0",
+    "sentence-transformers>=3.3.0,<5.0.0",
+    "onnxruntime>=1.20.0,<2.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+]
+
+[project.optional-dependencies]
+paddle = [
+    "paddleocr>=2.9.0,<3.0.0",
+]
