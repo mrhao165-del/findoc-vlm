@@ -10,6 +10,7 @@ import shutil
 import time
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -45,7 +46,7 @@ def embed_corpus_b_to_npy(
     meta_path: Path,
     mode: str = "full",
     limit: int | None = None,
-    batch_size: int = 128,
+    batch_size: int = 64,
     encoder_mode: str = "torch_fp16",
     sync_dir: Path | None = None,
 ) -> dict[str, object]:
@@ -64,25 +65,30 @@ def embed_corpus_b_to_npy(
     )
 
     t0 = time.perf_counter()
+    # Buffer larger super-batches so SentenceTransformer length-sorts internally per GPU micro-batch
+    super_batch = max(batch_size * 32, batch_size)
     batch_texts: list[str] = []
     write_idx = 0
+
+    def _flush_batch(target: Any) -> None:
+        nonlocal write_idx
+        if not batch_texts:
+            return
+        vecs = np.asarray(encoder.encode(batch_texts, batch_size=batch_size), dtype=np.float16)
+        target[write_idx : write_idx + len(vecs)] = vecs
+        write_idx += len(vecs)
+        batch_texts.clear()
+        print(
+            f"[Embed Corpus B] {write_idx}/{total} ({time.perf_counter() - t0:.1f}s)",
+            flush=True,
+        )
+
     for row in iter_corpus_b_jsonl(chunks_path, limit=limit):
         batch_texts.append(str(row.get("text_markdown") or ""))
-        if len(batch_texts) >= batch_size:
-            vecs = np.asarray(encoder.encode(batch_texts, batch_size=batch_size), dtype=np.float16)
-            mmap[write_idx : write_idx + len(vecs)] = vecs
-            write_idx += len(vecs)
-            batch_texts.clear()
-            if write_idx % (batch_size * 25) == 0 or write_idx == total:
-                print(
-                    f"[Embed Corpus B] {write_idx}/{total} ({time.perf_counter() - t0:.1f}s)",
-                    flush=True,
-                )
+        if len(batch_texts) >= super_batch:
+            _flush_batch(mmap)
 
-    if batch_texts:
-        vecs = np.asarray(encoder.encode(batch_texts, batch_size=batch_size), dtype=np.float16)
-        mmap[write_idx : write_idx + len(vecs)] = vecs
-        write_idx += len(vecs)
+    _flush_batch(mmap)
 
     mmap.flush()
     del mmap
@@ -96,6 +102,8 @@ def embed_corpus_b_to_npy(
         "num_vectors": write_idx,
         "dim": BGE_M3_EMBEDDING_DIM,
         "dtype": "float16",
+        "max_seq_length": int(getattr(encoder, "max_length", 512)),
+        "batch_size": batch_size,
         "encoder_mode": encoder_mode,
         "elapsed_s": round(elapsed_s, 2),
     }
@@ -124,7 +132,7 @@ def main() -> None:
     parser.add_argument(
         "--meta-path", type=Path, default=Path("data/processed/corpus_b_embed_meta.json")
     )
-    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument(
         "--encoder",
         choices=["auto", "onnx_int8", "torch_fp16"],

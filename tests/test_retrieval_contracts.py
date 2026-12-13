@@ -292,3 +292,55 @@ def test_parse_proc_status_vmrss_mb_and_lazy_eval_init() -> None:
     assert hasattr(norm_mod, "normalize_vn_number")
     assert "src.eval.teds" not in sys.modules
     assert "apted" not in sys.modules
+
+
+def test_embed_corpus_b_to_npy_preserves_order_and_syncs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import gzip
+    import json
+    from collections.abc import Sequence
+
+    import src.ingestion.embed_corpus_b as embed_mod
+
+    class _DummyEncoder:
+        max_length = 512
+
+        def encode(self, texts: Sequence[str], *, batch_size: int = 64) -> np.ndarray:
+            arr = np.zeros((len(texts), BGE_M3_EMBEDDING_DIM), dtype=np.float32)
+            for row_i, txt in enumerate(texts):
+                arr[row_i, 0] = float(txt.split("_")[-1])
+            return arr
+
+    monkeypatch.setattr(embed_mod, "build_dense_encoder", lambda _mode: _DummyEncoder())
+
+    chunks_gz = tmp_path / "corpus_b_chunks.jsonl.gz"
+    with gzip.open(chunks_gz, "wt", encoding="utf-8") as fh:
+        for i in range(10):
+            fh.write(json.dumps({"text_markdown": f"chunk_{i}"}) + "\n")
+
+    out_npy = tmp_path / "corpus_b_embeddings_fp16.npy"
+    meta_json = tmp_path / "corpus_b_embed_meta.json"
+    sync_dir = tmp_path / "drive_sync"
+
+    meta = embed_mod.embed_corpus_b_to_npy(
+        chunks_path=chunks_gz,
+        output_npy=out_npy,
+        meta_path=meta_json,
+        mode="smoke",
+        batch_size=2,
+        encoder_mode="torch_fp16",
+        sync_dir=sync_dir,
+    )
+    assert meta["num_vectors"] == 10
+    assert meta["max_seq_length"] == 512
+    assert meta["batch_size"] == 2
+
+    loaded = np.load(out_npy)
+    assert loaded.shape == (10, BGE_M3_EMBEDDING_DIM)
+    assert loaded.dtype == np.float16
+    assert np.allclose(loaded[:, 0], np.arange(10, dtype=np.float16))
+
+    assert (sync_dir / out_npy.name).exists()
+    assert (sync_dir / meta_json.name).exists()
+    assert (sync_dir / chunks_gz.name).exists()

@@ -27,10 +27,12 @@ class DenseTextEncoder(Protocol):
 class TorchBgeM3Encoder:
     """Lazy PyTorch GPU/CPU `BAAI/bge-m3` encoder for Colab T4/L4 (`float16`/`bfloat16`)."""
 
-    def __init__(self, model_name: str = "BAAI/bge-m3") -> None:
+    def __init__(self, model_name: str = "BAAI/bge-m3", *, max_length: int = 512) -> None:
         import torch  # type: ignore[import-not-found]
+        import transformers  # type: ignore[import-not-found]
         from sentence_transformers import SentenceTransformer  # type: ignore[import-not-found]
 
+        self.max_length = max_length
         if torch.cuda.is_available():
             major, _ = torch.cuda.get_device_capability(0)
             dtype = torch.float16 if major < 8 else torch.bfloat16
@@ -43,11 +45,18 @@ class TorchBgeM3Encoder:
             torch.cuda.reset_peak_memory_stats()
         self.device = device
         self.dtype_name = str(dtype)
+
+        ver_parts = tuple(
+            int(p) for p in str(transformers.__version__).split(".")[:2] if p.isdigit()
+        )
+        dtype_key = "dtype" if ver_parts >= (4, 56) else "torch_dtype"
         self.model = SentenceTransformer(
             model_name,
             device=device,
-            model_kwargs={"torch_dtype": dtype},
+            model_kwargs={dtype_key: dtype},
         )
+        # Match BgeM3OnnxEncoder 512-token cap so long Markdown tables never OOM Colab T4/L4
+        self.model.max_seq_length = max_length
 
     def peak_vram_gib(self) -> float:
         """Return peak CUDA VRAM allocated (GiB) by this encoder, or 0.0 on CPU."""
