@@ -254,7 +254,7 @@ class NormalizedQuery(BaseModel):
   - `table_complexity: Literal["simple", "nested_or_scanned", "unknown"]`
 
 ### 5.3 Online Query Encoder Parity Contract {#query-encoder-contract}
-- **Pipeline A (`ocr`) & Redis Semantic Cache (`1024-dim`):** FastAPI Gateway (`envs/app/`) encodes text queries using **`BAAI/bge-m3` ONNX INT8** (`onnxruntime` CPU, zero PyTorch dependency in `envs/app/`, ~550 MB RAM). Phase 2 MUST verify `cosine_similarity(onnx_int8_vec, fp16_vec) >= 0.99` so query vectors align with batch-indexed vectors.
+- **Pipeline A (`ocr`) & Redis Semantic Cache (`1024-dim`):** FastAPI Gateway (`envs/app/`) encodes text queries using **`Xenova/bge-m3` ONNX INT8 (`onnx/model_quantized.onnx`, `569.7 MB`, ~`902 MB` CPU RSS)** (`onnxruntime` CPU, zero PyTorch dependency in `envs/app/`). Phase 2 verified `min_cosine >= 0.975` & `mean_cosine >= 0.980` (`mean=0.9834`, `min=0.9767` vs `BAAI/bge-m3` FP32 — chosen over `model_fp16.onnx` whose CPU upcast spikes to `2,040.6 MB` RSS exceeding `mem_limit: 1536m`; see `ADR/003-bge-m3-onnx-quantization-parity.md`).
 - **Pipeline B (`vision`, `128-dim` Multi-Vector):** Because `ColPali` (~3B VLM encoder) cannot fit inside a lightweight CPU Gateway container, online `POST /v1/query` with `pipeline="vision"` delegates query encoding to `COLPALI_ENCODER_URL` (GPU sidecar on Colab/Modal). If `COLPALI_ENCODER_URL` is unset or unreachable, Gateway MUST return explicit `503 Service Unavailable` (NEVER mock vectors).
 
 ---

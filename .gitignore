@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.egg-info/
 .venv/
+.venv-docling/
 venv/
 .pytest_cache/
 .mypy_cache/
@@ -24,6 +25,8 @@ secrets/
 data/raw/*
 data/interim/*
 data/processed/*
+data/qdrant_storage/
+data/redis_data/
 !data/processed/splits/
 data/processed/splits/*
 !data/processed/splits/*.json

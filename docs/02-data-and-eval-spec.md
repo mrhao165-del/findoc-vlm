@@ -56,6 +56,8 @@ Before computing Field F1 or running `accounting_check`, ALL raw numeric strings
 ## 4. Evaluation Metrics & Formulas (`src/eval/`)
 
 ### 4.1 Extraction Metrics (Table 1 — Phase 1 & Phase 3)
+> **Canonical Table 1 Golden Test Manifest Lock:** Every Table 1 row (`gemini-3.5-flash-lite`, `Base 3B`, `SFT+DPO 3B`, `Base 7B`, `SFT 7B`, `SFT+DPO 7B`) MUST be evaluated on the exact held-out **`data/processed/splits/test_manifest.json` (`210` labeled samples, `manifest_sha256: e103ec7e4d4460ee...`)** for 100% apples-to-apples comparison. `benchmarks/eval_extraction.py` MUST normalize Windows/Linux `image_path` separators (`\\` -> `/`) and run vLLM variants in a single consolidated Colab L4 session using bounded `--concurrency` continuous batching (Phase 3 Step 0).
+
 1. **Unconstrained JSON Validity (%):**
    - Run model with structured decoding **OFF** (`response_format=None`).
    - Percentage of test samples whose raw output parses cleanly as JSON AND validates against `FinancialExtraction` Pydantic v2 schema.

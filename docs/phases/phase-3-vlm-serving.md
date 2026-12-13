@@ -22,6 +22,8 @@ Build the controlled Synthetic DPO pair mining pipeline, fine-tune `Qwen2.5-VL-3
 - **CRITICAL BENCHMARK RULE:** Run `benchmarks/bench_vllm.py` (Table 2) strictly against `http://127.0.0.1:8000/v1` inside the same Colab L4 VM so tunnel/internet latency never contaminates vLLM TTFT/TPOT numbers.
 
 ## 4. Files to Create / Modify
+- `benchmarks/eval_extraction.py` (Modify — **Step 0 Prerequisite:** normalize cross-platform POSIX `image_path` separators `\\` -> `/` so Windows manifests execute on Linux Colab + add bounded `--concurrency` for vLLM continuous batching 5–8x speedup)
+- `src/data/prepare_corpus_a.py` (Modify — **Step 0 Prerequisite:** emit `.as_posix()` paths cleanly)
 - `src/data/mine_dpo_pairs.py` (Create — mines Base VLM failures + verified chosen pairs strictly from `train_manifest.json`)
 - `src/training/__init__.py` (Create)
 - `src/training/common.py` (Create — GPU capability detector forcing `float16` on T4 vs `bfloat16` on L4/A100, image resize enforcing `VLM_MIN_PIXELS..VLM_MAX_PIXELS`, DagsHub MLflow logger)
@@ -34,12 +36,16 @@ Build the controlled Synthetic DPO pair mining pipeline, fine-tune `Qwen2.5-VL-3
 - `tests/test_training_configs.py` (Create — local CPU unit tests verifying pixel constants, T4 dtype guardrail, DPO pair schema & zero test-set leakage, and MLflow/provenance serialization)
 
 ## 5. Implementation Steps
+0. **Mandatory Pre-Colab Cross-Platform & Batching Patch (Table 1 Prerequisites):**
+   - Patch `benchmarks/eval_extraction.py` to normalize `image_path` across Windows/Linux (`Path(str(rec["image_path"]).replace("\\", "/"))`) and add `--concurrency` for `--provider vllm` continuous batching (5–8x faster on L4, minimizing Compute Unit burn).
+   - Patch `src/data/prepare_corpus_a.py` to serialize `image_path` via `.as_posix()`.
+   - *(Note on Phase 1 Diagnostic Run: A 97-sample Colab L4 test previously verified `vllm serve` + XGrammar `json_schema` works on L4 without OOM: `0.0%` unconstrained raw JSON validity, `+0.1958` TEDS-Struct gain with constrained decoding (`0.4935 -> 0.6893`), and `69.6%` (`16/23`) accounting verified rate, motivating SFT+DPO. It was archived to `reports/smoke/phase1_baseline_vllm_97samples.{json,md}` because it ran on a 97-sample subset.)*
 1. Implement `src/training/common.py` with unit-tested GPU capability guard (`cc < 8.0` -> `float16`, reject `FP8`/`BF16`) and shared pixel-bound preprocessing.
 2. Implement `src/data/mine_dpo_pairs.py` asserting 100% of mined pairs come strictly from `train_manifest.json` (`set(dpo_groups) & set(test_groups) == set()`).
 3. Implement `train_sft.py`, `train_dpo.py`, `merge_and_quantize.py`, `benchmarks/bench_vllm.py`, and thin Colab launchers `notebooks/02_*.ipynb` and `notebooks/03_*.ipynb`.
 4. **Colab Smoke Validation (Cheap T4/L4, <= 10 min):** Run `train_sft.py --mode smoke --model-size 3b --max-steps 10` and `train_dpo.py --mode smoke --model-size 3b --limit 20 --max-steps 5` to verify end-to-end multimodal collator compatibility, Drive checkpoint resume, and DagsHub MLflow logging before committing full Compute Units.
 5. **MVP 3B Full Run -> Flagship 7B Full Run (Colab L4 24GB):** Train SFT -> DPO, merge & quantize AWQ/FP8, push to Hugging Face Hub, register version in DagsHub MLflow (`Staging` alias).
-6. **Serve & Benchmark (Colab L4 `localhost:8000`):** Run `benchmarks/bench_vllm.py --mode full --concurrency 1,8,32` (Table 2) and `benchmarks/eval_extraction.py --provider vllm --mode full` (both `--unconstrained` and `--constrained`, completing **Table 1**).
+6. **Consolidated Single-Session L4 Serve & Benchmark (`localhost:8000`):** Run `benchmarks/bench_vllm.py --mode full --concurrency 1,8,32` (**Table 2**) AND evaluate **ALL 5 local VLM variants** (`Base 3B`, `SFT+DPO 3B`, `Base 7B`, `SFT 7B`, `SFT+DPO 7B`) in a **single consolidated Colab L4 session** strictly against the locked **210-sample `data/processed/splits/test_manifest.json` (`SHA e103ec7e4d4460ee`)** with `--concurrency 8` (both `unconstrained` and `constrained`), ensuring 100% apples-to-apples **Table 1** parity with `gemini-3.5-flash-lite`.
 
 ## 6. Verification Gate
 The Agent MUST run and paste verbatim outputs:

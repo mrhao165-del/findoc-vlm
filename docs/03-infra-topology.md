@@ -49,7 +49,7 @@
 | :--- | :--- | :--- | :---: | :--- |
 | Batch `BGE-M3` 100K chunks (Phase 2) | **T4 (16 GB)** | `float16` (Turing: NO BF16/FP8) | ~15–25 min | Parquet/Qdrant snapshot -> Google Drive + DagsHub |
 | `ColPali` 1K–3K PDF pages (Phase 2) | **L4 (24 GB)** | `bfloat16` | ~10–20 min | Qdrant snapshot + embeddings `.tar` -> Google Drive |
-| Baseline Eval `Qwen2.5-VL-3B/7B` (Phase 1) | **L4 (24 GB)** | `bfloat16` / `AWQ` | ~15–25 min | `reports/full/phase1_baseline.json` -> Git + DagsHub MLflow |
+| Baseline & Table 1 Consolidated Eval (`Qwen2.5-VL-3B/7B` Base vs SFT/DPO) (Phase 3 Step 0+6) | **L4 (24 GB)** | `bfloat16` / `AWQ` + `--concurrency 8` | ~15–25 min (all 5 variants on 210 samples) | `reports/full/phase3_table1_extraction.json` -> Git + DagsHub MLflow |
 | MVP Training `Qwen2.5-VL-3B` SFT+DPO (Phase 3) | **T4** or **L4** | `float16` (T4) / `bfloat16` (L4) + 4-bit QLoRA | ~30–45 min | LoRA checkpoints -> Drive; metrics -> DagsHub MLflow |
 | Flagship `Qwen2.5-VL-7B` SFT+DPO + AWQ/FP8 (Phase 3) | **L4 (24 GB)** (A100 only if merge OOM) | `bfloat16` + 4-bit QLoRA -> AWQ/FP8 | ~1.5–2.5 hr | LoRA -> Drive; Merged + AWQ/FP8 -> **Hugging Face Hub**; Registry -> **DagsHub MLflow** |
 | Pure vLLM Benchmark (`concurrency=1,8,32`) (Phase 3) | **L4 (24 GB)** | AWQ / FP8 | ~15 min | `reports/full/phase3_table2_vllm_serving.{json,md}` -> Git |

@@ -33,7 +33,7 @@ from src.contracts.financial import (
     to_strict_json_schema,
     vllm_response_format,
 )
-from src.contracts.provenance import BenchmarkReport, build_provenance
+from src.contracts.provenance import BenchmarkReport, build_provenance, resolve_mlflow_tracking_uri
 from src.eval.metrics import (
     AggregateEvalMetrics,
     SampleEvalResult,
@@ -85,23 +85,6 @@ EXTRACTION_PROMPT = (
     "4. Set `is_partial_table=true` if the page is a continuation or lacks total lines.\n"
     "5. Output ONLY raw JSON (no markdown fences or commentary)."
 )
-
-
-def resolve_mlflow_tracking_uri(repo_root: Path) -> tuple[str, bool]:
-    """Return `(tracking_uri, used_local_fallback)` respecting DagsHub or `./mlruns`."""
-    raw = os.environ.get("MLFLOW_TRACKING_URI", "").strip()
-    is_placeholder = not raw or "<username>" in raw
-    if "dagshub.com" in raw and not (
-        os.environ.get("MLFLOW_TRACKING_USERNAME", "").strip()
-        and os.environ.get("MLFLOW_TRACKING_PASSWORD", "").strip()
-    ):
-        is_placeholder = True
-
-    if is_placeholder:
-        local_dir = (repo_root / "mlruns").resolve()
-        local_dir.mkdir(parents=True, exist_ok=True)
-        return local_dir.as_uri(), True
-    return raw, False
 
 
 def _estimate_gemini_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) -> float:

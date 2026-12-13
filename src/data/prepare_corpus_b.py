@@ -3,19 +3,22 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import re
-import time
 from collections.abc import Iterable, Iterator
 from pathlib import Path
+from typing import TextIO
 
-from huggingface_hub import HfApi, hf_hub_download
-from huggingface_hub.errors import HfHubHTTPError
+from huggingface_hub import HfApi
+
+from src.data.hf_utils import retry_hf_download, retry_list_repo_tree
+from src.ingestion.table_chunker import chunk_markdown_table_aware, detect_statement_type
 
 _PAGE_SPLIT_RE = re.compile(r"(?m)^=+\s*PAGE\s+(\d+)\s*=+\s*$")
-_TABLE_BLOCK_RE = re.compile(r"(<table>.*?</table>)", re.IGNORECASE | re.DOTALL)
 _DEFAULT_MAX_CHARS = 2400
+_DEFAULT_OCR_LOCAL_DIR = Path("data/interim/hf_ocr_txt")
 
 
 def parse_extracted_pages(raw_text: str) -> Iterator[tuple[int, str]]:
@@ -42,70 +45,11 @@ def table_aware_chunk_page(
     *,
     max_chars: int = _DEFAULT_MAX_CHARS,
 ) -> list[tuple[str, bool]]:
-    """Split a page into `(chunk_text, has_table)` WITHOUT severing `<table>...</table>` blocks."""
-    parts = _TABLE_BLOCK_RE.split(page_text)
-    segments: list[tuple[str, bool]] = []
-    for part in parts:
-        cleaned = part.strip()
-        if not cleaned:
-            continue
-        is_table = cleaned.lower().startswith("<table>") and cleaned.lower().endswith("</table>")
-        segments.append((cleaned, is_table))
-
-    chunks: list[tuple[str, bool]] = []
-    buf: list[str] = []
-    buf_len = 0
-    buf_has_table = False
-
-    def flush() -> None:
-        nonlocal buf, buf_len, buf_has_table
-        if buf:
-            chunks.append(("\n\n".join(buf), buf_has_table))
-            buf = []
-            buf_len = 0
-            buf_has_table = False
-
-    for seg_text, is_table in segments:
-        if is_table:
-            # Attach short preceding heading (<= 250 chars) with the intact table
-            if buf and buf_len <= 250 and not buf_has_table:
-                buf.append(seg_text)
-                buf_has_table = True
-                flush()
-            else:
-                flush()
-                chunks.append((seg_text, True))
-            continue
-
-        # Prose segment: split by paragraphs if needed
-        for para in (p.strip() for p in seg_text.split("\n\n") if p.strip()):
-            if buf and buf_len + len(para) + 2 > max_chars:
-                flush()
-            if len(para) > max_chars:
-                flush()
-                for offset in range(0, len(para), max_chars):
-                    chunks.append((para[offset : offset + max_chars], False))
-            else:
-                buf.append(para)
-                buf_len += len(para) + 2
-
-    flush()
-    return chunks
-
-
-def _download_with_retry(repo_id: str, filename: str) -> Path:
-    delay = 1.5
-    last_err: Exception | None = None
-    for attempt in range(4):
-        try:
-            return Path(hf_hub_download(repo_id=repo_id, filename=filename, repo_type="dataset"))
-        except (HfHubHTTPError, OSError) as exc:
-            last_err = exc
-            if attempt == 3:
-                break
-            time.sleep(delay)
-            delay *= 2.0
-    raise RuntimeError(f"Failed downloading {repo_id}/{filename}: {last_err}")
+    """Split a page into `(chunk_text, has_table)` WITHOUT severing `<table>` or Markdown tables."""
+    return [
+        (blk.text, blk.has_table)
+        for blk in chunk_markdown_table_aware(page_text, max_chars=max_chars)
+    ]
 
 
 def iter_ocr_files_selectively(
@@ -116,10 +60,10 @@ def iter_ocr_files_selectively(
     """Enumerate `(ticker, fiscal_year, doc_id, repo_file_path)` without full repo download."""
     api = HfApi()
     if tickers is None:
-        ticker_entries = api.list_repo_tree(
+        ticker_entries = retry_list_repo_tree(
+            api,
             repo_id=repo_id,
             path_in_repo="ocr_results",
-            repo_type="dataset",
             recursive=False,
         )
         ticker_names = sorted(
@@ -132,13 +76,13 @@ def iter_ocr_files_selectively(
 
     for ticker in ticker_names:
         try:
-            files = api.list_repo_tree(
+            files = retry_list_repo_tree(
+                api,
                 repo_id=repo_id,
                 path_in_repo=f"ocr_results/{ticker}",
-                repo_type="dataset",
                 recursive=True,
             )
-        except Exception:
+        except Exception:  # noqa: BLE001
             continue
         txt_paths = sorted(
             e.path
@@ -152,6 +96,12 @@ def iter_ocr_files_selectively(
             yield ticker, year_val, doc_id, path_str
 
 
+def _open_chunk_writer(output_path: Path, use_gzip: bool) -> TextIO:
+    if use_gzip or output_path.suffix == ".gz":
+        return gzip.open(output_path, "wt", encoding="utf-8")
+    return output_path.open("w", encoding="utf-8")
+
+
 def prepare_corpus_b(
     *,
     mode: str,
@@ -159,9 +109,14 @@ def prepare_corpus_b(
     output_path: Path,
     manifest_path: Path,
     tickers: Iterable[str] | None = None,
+    use_gzip: bool = False,
+    local_txt_dir: Path = _DEFAULT_OCR_LOCAL_DIR,
 ) -> dict[str, int | str]:
-    """Stream Corpus B chunks in constant O(1) RAM to JSONL + manifest."""
+    """Stream Corpus B chunks in constant O(1) RAM to JSONL(.gz) + manifest."""
     target_chunks = limit if limit is not None else (500 if mode == "smoke" else 120_000)
+    if use_gzip and output_path.suffix != ".gz":
+        output_path = output_path.with_name(output_path.name + ".gz")
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -171,11 +126,15 @@ def prepare_corpus_b(
     tickers_seen: set[str] = set()
     hasher = hashlib.sha256()
 
-    with output_path.open("w", encoding="utf-8") as out_fh:
+    with _open_chunk_writer(output_path, use_gzip) as out_fh:
         for ticker, fiscal_year, doc_id, repo_file in iter_ocr_files_selectively(tickers=tickers):
             if written >= target_chunks:
                 break
-            local_txt = _download_with_retry("tinixai/ocr_annual_financials", repo_file)
+            local_txt = retry_hf_download(
+                "tinixai/ocr_annual_financials",
+                repo_file,
+                local_dir=local_txt_dir,
+            )
             docs_processed += 1
             tickers_seen.add(ticker)
 
@@ -183,11 +142,14 @@ def prepare_corpus_b(
             for page_num, page_text in parse_extracted_pages(raw_text):
                 if written >= target_chunks:
                     break
+                page_stmt = detect_statement_type(page_text)
                 for chunk_idx, (chunk_text, has_table) in enumerate(
                     table_aware_chunk_page(page_text)
                 ):
                     if written >= target_chunks:
                         break
+                    chunk_stmt = detect_statement_type(chunk_text)
+                    stmt = chunk_stmt if chunk_stmt != "other" else page_stmt
                     rec = {
                         "chunk_id": f"{doc_id}_p{page_num}_c{chunk_idx}",
                         "doc_id": doc_id,
@@ -197,7 +159,7 @@ def prepare_corpus_b(
                         "chunk_index": chunk_idx,
                         "pipeline_type": "ocr",
                         "has_table": has_table,
-                        "statement_type": "other",
+                        "statement_type": stmt,
                         "text_markdown": chunk_text,
                     }
                     line = json.dumps(rec, ensure_ascii=False) + "\n"
@@ -206,6 +168,12 @@ def prepare_corpus_b(
                     written += 1
                     if has_table:
                         tables_count += 1
+                    if written % 10_000 == 0:
+                        print(
+                            f"[Corpus B] {written}/{target_chunks} chunks "
+                            f"({docs_processed} docs, {len(tickers_seen)} tickers)",
+                            flush=True,
+                        )
 
     manifest = {
         "mode": mode,
@@ -247,6 +215,7 @@ def main() -> None:
     parser.add_argument(
         "--tickers", type=str, default=None, help="Optional comma-separated tickers"
     )
+    parser.add_argument("--gzip", action="store_true", help="Write gzip-compressed JSONL")
     args = parser.parse_args()
 
     tickers = [t.strip() for t in args.tickers.split(",") if t.strip()] if args.tickers else None
@@ -256,6 +225,7 @@ def main() -> None:
         output_path=args.output,
         manifest_path=args.manifest,
         tickers=tickers,
+        use_gzip=args.gzip,
     )
     print(f"Prepared Corpus B ({args.mode}): {stats}")
 

@@ -12,8 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from datasets import load_dataset  # type: ignore[import-untyped]
-from huggingface_hub import HfApi, hf_hub_download
-from huggingface_hub.errors import HfHubHTTPError, LocalEntryNotFoundError
+from huggingface_hub import HfApi
 from PIL import Image
 
 from src.contracts.api_cache import compute_file_sha256
@@ -25,9 +24,13 @@ from src.contracts.financial import (
     ReportedTotals,
     StatementType,
 )
+from src.data.hf_utils import retry_hf_download, retry_list_repo_tree
 from src.data.image_utils import render_pdf_pages, smart_resize_for_vlm, valid_cached_png_dims
 from src.data.vietfintab_parser import canonicalize_ticker, reconstruct_vietfintab_sample
 from src.eval.vn_number_normalizer import normalize_vi_text, normalize_vn_number
+
+_retry_hf_download = retry_hf_download
+_retry_list_repo_tree = retry_list_repo_tree
 
 DEFAULT_VN30_PDF_TICKERS: tuple[str, ...] = (
     "VNM",
@@ -61,111 +64,6 @@ DEFAULT_VN30_PDF_TICKERS: tuple[str, ...] = (
     "SHB",
     "HDB",
 )
-
-
-def _is_permanent_hf_http_error(exc: Exception) -> bool:
-    return (
-        isinstance(exc, HfHubHTTPError)
-        and exc.response is not None
-        and exc.response.status_code in (400, 401, 403, 404)
-    )
-
-
-def _compute_backoff_seconds(exc: Exception, attempt: int) -> float:
-    scale = float(1 << attempt)
-    if (
-        isinstance(exc, HfHubHTTPError)
-        and exc.response is not None
-        and exc.response.status_code == 429
-    ):
-        retry_after = exc.response.headers.get("Retry-After")
-        if retry_after:
-            try:
-                parsed = float(retry_after)
-                return max(5.0, min(120.0, parsed))
-            except ValueError:
-                pass
-        return min(60.0, 10.0 * scale)
-    if "429" in str(exc):
-        return min(60.0, 10.0 * scale)
-    return min(30.0, 1.5 * scale)
-
-
-def _retry_hf_download(
-    repo_id: str,
-    filename: str,
-    *,
-    repo_type: str = "dataset",
-    prefer_local_cache: bool = True,
-    local_dir: Path | None = None,
-) -> Path:
-    if prefer_local_cache:
-        if local_dir is not None:
-            candidate = local_dir / filename
-            if candidate.exists() and candidate.stat().st_size > 0:
-                return candidate
-        try:
-            local = hf_hub_download(
-                repo_id=repo_id,
-                filename=filename,
-                repo_type=repo_type,
-                local_files_only=True,
-            )
-            return Path(local)
-        except (LocalEntryNotFoundError, FileNotFoundError, OSError):
-            pass
-
-    last_err: Exception | None = None
-    for attempt in range(7):
-        try:
-            kwargs: dict[str, Any] = {
-                "repo_id": repo_id,
-                "filename": filename,
-                "repo_type": repo_type,
-            }
-            if local_dir is not None:
-                local_dir.mkdir(parents=True, exist_ok=True)
-                kwargs["local_dir"] = local_dir
-            local = hf_hub_download(**kwargs)
-            return Path(local)
-        except Exception as exc:  # noqa: BLE001
-            # Fail fast on permanent 4xx or Windows MAX_PATH (WinError 3 / 206)
-            win_err = getattr(exc, "winerror", None)
-            if _is_permanent_hf_http_error(exc) or win_err in (3, 206):
-                raise
-            last_err = exc
-            if attempt == 6:
-                break
-            time.sleep(_compute_backoff_seconds(exc, attempt))
-    raise RuntimeError(f"Failed downloading {repo_id}/{filename}: {last_err}")
-
-
-def _retry_list_repo_tree(
-    api: HfApi,
-    *,
-    repo_id: str,
-    path_in_repo: str,
-    recursive: bool,
-) -> list[Any]:
-    last_err: Exception | None = None
-    for attempt in range(7):
-        try:
-            return list(
-                api.list_repo_tree(
-                    repo_id=repo_id,
-                    path_in_repo=path_in_repo,
-                    repo_type="dataset",
-                    recursive=recursive,
-                )
-            )
-        except Exception as exc:  # noqa: BLE001
-            if _is_permanent_hf_http_error(exc):
-                raise
-            last_err = exc
-            if attempt == 6:
-                break
-            time.sleep(_compute_backoff_seconds(exc, attempt))
-    raise RuntimeError(f"Failed listing {repo_id}/{path_in_repo}: {last_err}")
 
 
 def _save_resized_image(src_img: Image.Image, dest_path: Path) -> str:

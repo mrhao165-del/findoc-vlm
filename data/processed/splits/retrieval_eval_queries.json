@@ -1,0 +1,1983 @@
+{
+  "seed": 42,
+  "held_out_only": true,
+  "simple_count": 80,
+  "nested_or_scanned_count": 80,
+  "total_queries": 160,
+  "queries": [
+    {
+      "query_id": "rq_0001",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của Khoan Và Dịch Vụ Khoan Dầu Khí, giá trị chỉ tiêu Giàn khoan PV Drilling VIII tại kỳ Số cuối kỳ là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_71",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_71",
+        "vietfintab_PVD_Q3_2025_77"
+      ]
+    },
+    {
+      "query_id": "rq_0002",
+      "query_text": "Cho biết số liệu Các công ty thành viên thuộc Tập đoàn dầu khí trên thuyết minh báo cáo tài chính năm 2024 của PVD (kỳ Cuối kỳ).",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q4_2024_71",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2024_64",
+        "vietfintab_PVD_Q3_2024_71",
+        "vietfintab_PVD_Q4_2024_71"
+      ]
+    },
+    {
+      "query_id": "rq_0003",
+      "query_text": "Tra cứu khoản mục Short term borrowings trong thuyết minh báo cáo tài chính năm 2025 của doanh nghiệp SSI.",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2025_118",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2025_118",
+        "vietfintab_SSI_Q2_2025_89"
+      ]
+    },
+    {
+      "query_id": "rq_0004",
+      "query_text": "TPB ghi nhận chỉ tiêu Nợ ngắn hạn ở kỳ 30/06/2025 Triệu VND trên thuyết minh báo cáo tài chính năm 2025 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2025_4",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2025_4"
+      ]
+    },
+    {
+      "query_id": "rq_0005",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của Tien Phong Bank, giá trị chỉ tiêu Số lượng cổ phiếu đăng ký phát hành tại kỳ 30/06/2025 cổ phiếu là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2025_29",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2025_29"
+      ]
+    },
+    {
+      "query_id": "rq_0006",
+      "query_text": "Cho biết số liệu Lợi nhuận đã thực hiện trên thuyết minh báo cáo tài chính năm 2025 của CTCP Chứng Khoán SSI (kỳ Ngày 30 tháng 6 năm 2025).",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2025_57",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2025_57"
+      ]
+    },
+    {
+      "query_id": "rq_0007",
+      "query_text": "Tra cứu khoản mục Bồi thường, khoản phạt vi phạm hợp đồng trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp Khoan Và Dịch Vụ Khoan Dầu Khí.",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2024_45",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2024_45"
+      ]
+    },
+    {
+      "query_id": "rq_0008",
+      "query_text": "CTCP Chứng Khoán SSI ghi nhận chỉ tiêu NỢ PHẢI TRẢ ở kỳ Ngày 30 tháng 6 năm 2023 trên bảng cân đối kế toán năm 2023 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_SSI_Q2_2023_10",
+      "relevant_record_ids": [
+        "vietfintab_SSI_CN_2023_4",
+        "vietfintab_SSI_Q2_2023_10"
+      ]
+    },
+    {
+      "query_id": "rq_0009",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của CTCP Chứng Khoán SSI, giá trị chỉ tiêu Chênh lệch lỗ tỷ giá hối đoái đã và chưa thực tại kỳ Quý 3 năm 2025 VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q3_2025_46",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q3_2025_46"
+      ]
+    },
+    {
+      "query_id": "rq_0010",
+      "query_text": "Cho biết số liệu Tiền gửi các TCTD khác trên thuyết minh báo cáo tài chính năm 2024 của TPB (kỳ 30/06/2024 Triệu VND).",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2024_28",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2024_28"
+      ]
+    },
+    {
+      "query_id": "rq_0011",
+      "query_text": "Tra cứu khoản mục Số dư đầu năm trước trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp PV Drilling.",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2023_92",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_92"
+      ]
+    },
+    {
+      "query_id": "rq_0012",
+      "query_text": "PV Drilling ghi nhận chỉ tiêu Tiền và các khoản tương đương tiền ở kỳ Dưới 1 năm trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q3_2024_30",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_55",
+        "vietfintab_PVD_Q3_2024_30"
+      ]
+    },
+    {
+      "query_id": "rq_0013",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của TPB, giá trị chỉ tiêu Dự phòng rủi ro chứng khoán sẫn sàng để bán tại kỳ 31/12/2023 Triệu VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_CN_2023_21",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2023_21"
+      ]
+    },
+    {
+      "query_id": "rq_0014",
+      "query_text": "Cho biết số liệu Từ tài sản tài chính FVTPL trên thuyết minh báo cáo tài chính năm 2024 của SSI (kỳ Quý 3 năm 2024 VND).",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q3_2024_35",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q3_2024_35"
+      ]
+    },
+    {
+      "query_id": "rq_0015",
+      "query_text": "Tra cứu khoản mục Công ty Cổ phần Trường Sơn Plaza trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Vietjet.",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_CN_2023_57",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2023_57",
+        "vietfintab_VJC_Q1_2023_52"
+      ]
+    },
+    {
+      "query_id": "rq_0016",
+      "query_text": "Ngân Hàng Tiên Phong ghi nhận chỉ tiêu Các khoản nợ Chính phủ và NHNNVN ở kỳ 31/12/2024 Triệu VND trên bảng cân đối kế toán năm 2024 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_TPB_CN_2024_23",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2024_23",
+        "vietfintab_TPB_Q2_2024_10",
+        "vietfintab_TPB_Q2_2024_74"
+      ]
+    },
+    {
+      "query_id": "rq_0017",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của VJC, giá trị chỉ tiêu Công cụ và dụng cụ tại kỳ 2023 VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_CN_2023_3",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2023_3"
+      ]
+    },
+    {
+      "query_id": "rq_0018",
+      "query_text": "Cho biết số liệu Chênh lệch tỷ giá do chuyển đổi BCTC lập bằng trên thuyết minh báo cáo tài chính năm 2025 của PVD (kỳ Năm nay).",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q1_2025_15",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2025_15"
+      ]
+    },
+    {
+      "query_id": "rq_0019",
+      "query_text": "Tra cứu khoản mục Chi phí lãi tiền gửi trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp Ngân Hàng TMCP Tiên Phong.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2024_45",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2024_45"
+      ]
+    },
+    {
+      "query_id": "rq_0020",
+      "query_text": "SSI ghi nhận chỉ tiêu Phát hành cổ phiếu tăng vốn ESOP 2024 theo ở kỳ Vốn góp của chủ sở hữu VND trên báo cáo kết quả kinh doanh năm 2025 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_SSI_Q3_2025_33",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q3_2025_33"
+      ]
+    },
+    {
+      "query_id": "rq_0021",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của Vietjet, giá trị chỉ tiêu Chi phí hoa hồng và bán hàng tại kỳ Quý III.2023 VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q3_2023_47",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q3_2023_47"
+      ]
+    },
+    {
+      "query_id": "rq_0022",
+      "query_text": "Cho biết số liệu Doanh thu gộp trên báo cáo kết quả kinh doanh năm 2023 của PVD (kỳ Việt Nam).",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_PVD_Q2_2023_112",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2023_112"
+      ]
+    },
+    {
+      "query_id": "rq_0023",
+      "query_text": "Tra cứu khoản mục Tiền mặt và các khoản tương đương tiền tại quỹ trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Tien Phong Bank.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q4_2023_40",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q4_2023_40"
+      ]
+    },
+    {
+      "query_id": "rq_0024",
+      "query_text": "SSI ghi nhận chỉ tiêu Quỹ khen thưởng và phúc lợi cho nhân viên ở kỳ Ngày 30 tháng 6 năm 2025 trên thuyết minh báo cáo tài chính năm 2025 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2025_55",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2025_55"
+      ]
+    },
+    {
+      "query_id": "rq_0025",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của CTCP Chứng Khoán SSI, giá trị chỉ tiêu Tài sản tài chính giao dịch tự do chuyển nhượng tại kỳ Ngày 30 tháng 6 năm 2024 là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2024_40",
+      "relevant_record_ids": [
+        "vietfintab_SSI_CN_2024_18",
+        "vietfintab_SSI_Q2_2024_40"
+      ]
+    },
+    {
+      "query_id": "rq_0026",
+      "query_text": "Cho biết số liệu Các khoản vay dài hạn trên thuyết minh báo cáo tài chính năm 2025 của Khoan Và Dịch Vụ Khoan Dầu Khí (kỳ Số cuối kỳ).",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_86",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_86"
+      ]
+    },
+    {
+      "query_id": "rq_0027",
+      "query_text": "Tra cứu khoản mục Thu nhập từ lãi tiền gửi trong thuyết minh báo cáo tài chính năm 2025 của doanh nghiệp Ngân Hàng TMCP Tiên Phong.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2025_30",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2025_30"
+      ]
+    },
+    {
+      "query_id": "rq_0028",
+      "query_text": "SSI ghi nhận chỉ tiêu Administrative employees' expenses ở kỳ Current period trên thuyết minh báo cáo tài chính năm 2025 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2025_7",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2025_7"
+      ]
+    },
+    {
+      "query_id": "rq_0029",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của Tien Phong Bank, giá trị chỉ tiêu Số dư đầu kỳ tại kỳ Máy móc, thiết bị là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q3_2024_18",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2024_18",
+        "vietfintab_TPB_Q3_2024_18"
+      ]
+    },
+    {
+      "query_id": "rq_0030",
+      "query_text": "Cho biết số liệu 1 Chênh lệch lãi tỷ giá hối đoái đã và chưa trên báo cáo kết quả kinh doanh năm 2023 của Chứng Khoán SSI (kỳ Cho giai đoạn tài chính sáu tháng kết thúc ngày 30 tháng 6 năm 2023).",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_SSI_Q2_2023_62",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2023_62"
+      ]
+    },
+    {
+      "query_id": "rq_0031",
+      "query_text": "Tra cứu khoản mục Tiền gửi của Kho bạc Nhà nước trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp TPB.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q4_2024_21",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q4_2024_21"
+      ]
+    },
+    {
+      "query_id": "rq_0032",
+      "query_text": "SSI ghi nhận chỉ tiêu Tăng trong kỳ ở kỳ Máy móc thiết bị VND trên thuyết minh báo cáo tài chính năm 2025 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q3_2025_15",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q3_2025_15"
+      ]
+    },
+    {
+      "query_id": "rq_0033",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của Tpbank, giá trị chỉ tiêu Thu nhập phí dịch vụ tại kỳ Năm 2023 Triệu VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_CN_2023_58",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2023_58"
+      ]
+    },
+    {
+      "query_id": "rq_0034",
+      "query_text": "Cho biết số liệu Cho vay bằng VND trên thuyết minh báo cáo tài chính năm 2023 của TPB (kỳ 30/06/2023 Triệu VND).",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2023_7",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2023_7"
+      ]
+    },
+    {
+      "query_id": "rq_0035",
+      "query_text": "Tra cứu khoản mục Giá trị còn lại TSCĐ và chi phí thanh lý trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp PVD.",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q1_2023_22",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2023_22"
+      ]
+    },
+    {
+      "query_id": "rq_0036",
+      "query_text": "SSI ghi nhận chỉ tiêu Công ty Cổ phần Tập đoàn PAN ở kỳ Vốn điều lệ (VND) trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2023_4",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2023_4"
+      ]
+    },
+    {
+      "query_id": "rq_0037",
+      "query_text": "Trong báo cáo lưu chuyển tiền tệ năm 2023 của SSI, giá trị chỉ tiêu 1 Lợi nhuận trước thuế TNDN tại kỳ Cho giai đoạn tài chính sáu tháng kết thúc ngày 30 tháng 6 năm 2023 là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "cash_flow",
+      "target_record_id": "vietfintab_SSI_Q2_2023_63",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2023_63"
+      ]
+    },
+    {
+      "query_id": "rq_0038",
+      "query_text": "Cho biết số liệu Lợi nhuận/ trong năm trên thuyết minh báo cáo tài chính năm 2023 của Khoan Và Dịch Vụ Khoan Dầu Khí (kỳ Kỳ này).",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2023_102",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2023_102"
+      ]
+    },
+    {
+      "query_id": "rq_0039",
+      "query_text": "Tra cứu khoản mục Tiền mặt và vàng trong bảng cân đối kế toán năm 2023 của doanh nghiệp Tien Phong Bank.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_TPB_CN_2023_93",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2023_93",
+        "vietfintab_TPB_CN_2023_96"
+      ]
+    },
+    {
+      "query_id": "rq_0040",
+      "query_text": "CTCP Chứng Khoán SSI ghi nhận chỉ tiêu HPG/12M/SSI/C/EU/Cash 17 ở kỳ Giá trị phát hành theo sổ kế toán VND trên thuyết minh báo cáo tài chính năm 2025 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q3_2025_39",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q3_2025_39"
+      ]
+    },
+    {
+      "query_id": "rq_0041",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của SSI, giá trị chỉ tiêu Trên 1 5 năm tại kỳ Số cuối năm là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_CN_2024_41",
+      "relevant_record_ids": [
+        "vietfintab_SSI_CN_2024_41"
+      ]
+    },
+    {
+      "query_id": "rq_0042",
+      "query_text": "Cho biết số liệu Tên nhà đầu tư nước ngoài có liên quan thực trên thuyết minh báo cáo tài chính năm 2024 của Khoan Và Dịch Vụ Khoan Dầu Khí (kỳ Số lượng cổ phần).",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2024_96",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2024_96"
+      ]
+    },
+    {
+      "query_id": "rq_0043",
+      "query_text": "Tra cứu khoản mục Tiền và các khoản tương đương tiền cuối năm trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp SSI.",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_CN_2023_35",
+      "relevant_record_ids": [
+        "vietfintab_SSI_CN_2023_13",
+        "vietfintab_SSI_CN_2023_35"
+      ]
+    },
+    {
+      "query_id": "rq_0044",
+      "query_text": "Ngân Hàng TMCP Tiên Phong ghi nhận chỉ tiêu Trích lập dự phòng chung cho vay khách hàng ở kỳ Năm 2023 Triệu VND trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_CN_2023_64",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2023_64"
+      ]
+    },
+    {
+      "query_id": "rq_0045",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của Khoan Và Dịch Vụ Khoan Dầu Khí, giá trị chỉ tiêu Đồng Việt Nam tại kỳ Số cuối kỳ là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_32",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_32"
+      ]
+    },
+    {
+      "query_id": "rq_0046",
+      "query_text": "Cho biết số liệu Đặt cọc mua tàu bay nhận trong 12 tháng tiếp trên thuyết minh báo cáo tài chính năm 2023 của VJC (kỳ 31.03.2023 VND).",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q1_2023_4",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q1_2023_4"
+      ]
+    },
+    {
+      "query_id": "rq_0047",
+      "query_text": "Tra cứu khoản mục Thu nhập từ hoạt động khác trong báo cáo lưu chuyển tiền tệ năm 2024 của doanh nghiệp Tien Phong Bank.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "cash_flow",
+      "target_record_id": "vietfintab_TPB_Q4_2024_39",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q4_2024_39"
+      ]
+    },
+    {
+      "query_id": "rq_0048",
+      "query_text": "CTCP Chứng Khoán SSI ghi nhận chỉ tiêu Dự phòng phải thu bán các tài sản tài chính ở kỳ Giá trị phải thu khó đòi cuối kỳ VND trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q4_2024_21",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q4_2024_21"
+      ]
+    },
+    {
+      "query_id": "rq_0049",
+      "query_text": "Trong báo cáo lưu chuyển tiền tệ năm 2023 của Tien Phong Bank, giá trị chỉ tiêu Thuật Thu nhập lãi và các khoản thu nhập tại kỳ Từ 01/01/2023 đến 31/03/2023 Triệu VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "cash_flow",
+      "target_record_id": "vietfintab_TPB_Q1_2023_45",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q1_2023_45"
+      ]
+    },
+    {
+      "query_id": "rq_0050",
+      "query_text": "Cho biết số liệu Vay ngân hàng trên thuyết minh báo cáo tài chính năm 2024 của Vietjet Air (kỳ 01/01/2024 VND).",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_CN_2024_25",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2024_25",
+        "vietfintab_VJC_Q2_2024_26"
+      ]
+    },
+    {
+      "query_id": "rq_0051",
+      "query_text": "Tra cứu khoản mục Lợi nhuận phải trả các bên trong hợp đồng trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Khoan Và Dịch Vụ Khoan Dầu Khí.",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2023_98",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_98"
+      ]
+    },
+    {
+      "query_id": "rq_0052",
+      "query_text": "PV Drilling ghi nhận chỉ tiêu Thanh lý, nhượng bán TSCĐ ở kỳ Quý 3/2024 trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q3_2024_62",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q3_2024_62",
+        "vietfintab_PVD_Q4_2024_62"
+      ]
+    },
+    {
+      "query_id": "rq_0053",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của Vietjet, giá trị chỉ tiêu Tài sản thuế thu nhập hoãn lại được thu hồi tại kỳ 30/06/2025 VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2025_34",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2025_34"
+      ]
+    },
+    {
+      "query_id": "rq_0054",
+      "query_text": "Cho biết số liệu Chi phí thuế thu nhập doanh nghiệp hoãn lại trên thuyết minh báo cáo tài chính năm 2023 của PVD (kỳ Quý 4/2023).",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q4_2023_62",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2023_66",
+        "vietfintab_PVD_Q4_2023_62"
+      ]
+    },
+    {
+      "query_id": "rq_0055",
+      "query_text": "Tra cứu khoản mục Bảo lãnh vay vốn trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Ngân Hàng TMCP Tiên Phong.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2023_65",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q1_2023_43",
+        "vietfintab_TPB_Q2_2023_65"
+      ]
+    },
+    {
+      "query_id": "rq_0056",
+      "query_text": "Khoan Và Dịch Vụ Khoan Dầu Khí ghi nhận chỉ tiêu Phần vốn góp của Petrovietnam ở kỳ Tỷ lệ góp % trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2024_105",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2024_105"
+      ]
+    },
+    {
+      "query_id": "rq_0057",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của SSI, giá trị chỉ tiêu Chi phí hoạt động quản lý quỹ tại kỳ Quý 1/2023 VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q1_2023_45",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q1_2023_45"
+      ]
+    },
+    {
+      "query_id": "rq_0058",
+      "query_text": "Cho biết số liệu Thành viên hội đồng quản trị trên thuyết minh báo cáo tài chính năm 2023 của VJC (kỳ Quý II.2023 VND).",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2023_40",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2023_40"
+      ]
+    },
+    {
+      "query_id": "rq_0059",
+      "query_text": "Tra cứu khoản mục TÀI SẢN NGẮN HẠN trong bảng cân đối kế toán năm 2023 của doanh nghiệp PV Drilling.",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_PVD_Q2_2023_63",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_73",
+        "vietfintab_PVD_Q2_2023_63"
+      ]
+    },
+    {
+      "query_id": "rq_0060",
+      "query_text": "Chứng Khoán SSI ghi nhận chỉ tiêu Tiền nộp ban đầu ở kỳ Số cuối kỳ VND trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q4_2023_24",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q4_2023_24"
+      ]
+    },
+    {
+      "query_id": "rq_0061",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của Tpbank, giá trị chỉ tiêu Vốn nhận của các tổ chức, cá nhân trong nước tại kỳ 31/12/2024 Triệu VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q4_2024_26",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q4_2024_26"
+      ]
+    },
+    {
+      "query_id": "rq_0062",
+      "query_text": "Cho biết số liệu FPT/15M/SSI/C/EU/Cash 15 trên thuyết minh báo cáo tài chính năm 2024 của SSI (kỳ Giá trị phát hành theo sổ kế toán VND).",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q3_2024_34",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2024_21",
+        "vietfintab_SSI_Q3_2024_34"
+      ]
+    },
+    {
+      "query_id": "rq_0063",
+      "query_text": "Tra cứu khoản mục Chi phí phát triển phần mềm trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp Chứng Khoán SSI.",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q1_2024_20",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q1_2024_20"
+      ]
+    },
+    {
+      "query_id": "rq_0064",
+      "query_text": "Vietjet Air ghi nhận chỉ tiêu Tại ngày 1 tháng 1 năm 2023 và tại ngày 31 ở kỳ Số cổ phiếu trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2024_48",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2024_48"
+      ]
+    },
+    {
+      "query_id": "rq_0065",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của TPB, giá trị chỉ tiêu Lãi từ mua bán chứng khoán đầu tư tại kỳ Kỳ sáu tháng kết thúc ngày 30/06/2023 Triệu VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2023_58",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2023_58"
+      ]
+    },
+    {
+      "query_id": "rq_0066",
+      "query_text": "Cho biết số liệu TÀI SẢN NGĂN HẠN trên bảng cân đối kế toán năm 2024 của VJC (kỳ 31/12/2024 VND).",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_VJC_CN_2024_1",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2024_1"
+      ]
+    },
+    {
+      "query_id": "rq_0067",
+      "query_text": "Tra cứu khoản mục Tổng lợi nhuận trước thuế trong báo cáo kết quả kinh doanh năm 2024 của doanh nghiệp Tpbank.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_TPB_CN_2024_87",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2024_87"
+      ]
+    },
+    {
+      "query_id": "rq_0068",
+      "query_text": "Khoan Và Dịch Vụ Khoan Dầu Khí ghi nhận chỉ tiêu Tiền gửi ngân hàng không kỳ hạn ở kỳ Cuối kỳ trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q3_2023_66",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q3_2023_66"
+      ]
+    },
+    {
+      "query_id": "rq_0069",
+      "query_text": "Trong báo cáo kết quả kinh doanh năm 2024 của CTCP Hàng Không Vietjet, giá trị chỉ tiêu Doanh thu bán hàng và cung cấp dịch vụ tại kỳ Năm 2024 VND là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_VJC_CN_2024_52",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2024_52"
+      ]
+    },
+    {
+      "query_id": "rq_0070",
+      "query_text": "Cho biết số liệu Beginning balance Issuance of shares to trên thuyết minh báo cáo tài chính năm 2025 của SSI (kỳ Share capital).",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2025_130",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2025_130"
+      ]
+    },
+    {
+      "query_id": "rq_0071",
+      "query_text": "Tra cứu khoản mục Số dư tại ngày 1 tháng 1 năm 2023 trong bảng cân đối kế toán năm 2023 của doanh nghiệp Tpbank.",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_TPB_CN_2023_54",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2023_54"
+      ]
+    },
+    {
+      "query_id": "rq_0072",
+      "query_text": "PVD ghi nhận chỉ tiêu PVD Tubulars ở kỳ Tại ngày đầu kỳ trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_73",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_73"
+      ]
+    },
+    {
+      "query_id": "rq_0073",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của PVD, giá trị chỉ tiêu Chi phí Thuế thu nhập doanh nghiệp tính trên tại kỳ Quý 1/2023 là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q1_2023_25",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2023_25"
+      ]
+    },
+    {
+      "query_id": "rq_0074",
+      "query_text": "Cho biết số liệu Cho vay các tổ chức kinh tế, cá nhân trong nước trên thuyết minh báo cáo tài chính năm 2024 của TPB (kỳ 31/12/2024 Triệu VND).",
+      "difficulty": "simple",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_CN_2024_3",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2024_3"
+      ]
+    },
+    {
+      "query_id": "rq_0075",
+      "query_text": "Tra cứu khoản mục Dưới 1 năm trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp VJC.",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2024_71",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2024_71"
+      ]
+    },
+    {
+      "query_id": "rq_0076",
+      "query_text": "PV Drilling ghi nhận chỉ tiêu Phải trả cho các đối tượng khác ở kỳ Cuối kỳ trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q4_2023_47",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q4_2023_47"
+      ]
+    },
+    {
+      "query_id": "rq_0077",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của PVD, giá trị chỉ tiêu Chi phí quản lý tại kỳ Kỳ này là bao nhiêu?",
+      "difficulty": "simple",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_101",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_101",
+        "vietfintab_PVD_Q2_2024_34"
+      ]
+    },
+    {
+      "query_id": "rq_0078",
+      "query_text": "Cho biết số liệu Lợi nhuận đã thưc hiện chưa phân phối trên thuyết minh báo cáo tài chính năm 2023 của CTCP Chứng Khoán SSI (kỳ Số cuối kỳ VND).",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q1_2023_33",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q1_2023_33"
+      ]
+    },
+    {
+      "query_id": "rq_0079",
+      "query_text": "Tra cứu khoản mục Công ty Cổ phần Angelica Aviation Capital trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp VJC.",
+      "difficulty": "simple",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_CN_2024_16",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2024_16"
+      ]
+    },
+    {
+      "query_id": "rq_0080",
+      "query_text": "Chứng Khoán SSI ghi nhận chỉ tiêu Phải trả thuế thu nhập hoãn lại Số đầu năm ở kỳ 9 tháng năm 2025 VND trên thuyết minh báo cáo tài chính năm 2025 ở mức nào?",
+      "difficulty": "simple",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q3_2025_51",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q3_2025_51"
+      ]
+    },
+    {
+      "query_id": "rq_0081",
+      "query_text": "Trong bảng cân đối kế toán năm 2024 của PV Drilling, giá trị chỉ tiêu Tài sản bộ phận tại kỳ Dịch vụ khoan VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_PVD_Q2_2024_37",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_37"
+      ]
+    },
+    {
+      "query_id": "rq_0082",
+      "query_text": "Cho biết số liệu Petrovietnam trên thuyết minh báo cáo tài chính năm 2024 của PV Drilling (kỳ Số cuối kỳ VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_33",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_101",
+        "vietfintab_PVD_Q2_2024_33",
+        "vietfintab_PVD_Q2_2024_34"
+      ]
+    },
+    {
+      "query_id": "rq_0083",
+      "query_text": "Tra cứu khoản mục Vay ngắn hạn trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Khoan Và Dịch Vụ Khoan Dầu Khí.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q4_2023_44",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q3_2023_41",
+        "vietfintab_PVD_Q4_2023_44"
+      ]
+    },
+    {
+      "query_id": "rq_0084",
+      "query_text": "VJC ghi nhận chỉ tiêu Mua TSCĐ thông qua nghiệp vụ thuế tài chinh ở kỳ 30.6.2023 VND trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2024_62",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2024_62"
+      ]
+    },
+    {
+      "query_id": "rq_0085",
+      "query_text": "Trong báo cáo lưu chuyển tiền tệ năm 2023 của PVD, giá trị chỉ tiêu Tiền thu từ đi vay tại kỳ LŨY KẾ NĂM NAY là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "cash_flow",
+      "target_record_id": "vietfintab_PVD_Q1_2023_36",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2023_36"
+      ]
+    },
+    {
+      "query_id": "rq_0086",
+      "query_text": "Cho biết số liệu của cổ đông không kiểm soát trên thuyết minh báo cáo tài chính năm 2023 của PVD (kỳ Số cuối năm VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2023_41",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_41"
+      ]
+    },
+    {
+      "query_id": "rq_0087",
+      "query_text": "Tra cứu khoản mục Chi phí nhân công trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp PV Drilling.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2024_121",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2024_121",
+        "vietfintab_PVD_Q1_2024_16",
+        "vietfintab_PVD_Q1_2024_17",
+        "vietfintab_PVD_Q2_2024_111",
+        "vietfintab_PVD_Q3_2024_22"
+      ]
+    },
+    {
+      "query_id": "rq_0088",
+      "query_text": "PVD ghi nhận chỉ tiêu Doanh thu bán hàng và cung cấp dịch vụ ở kỳ QUÝ 01 NĂM NAY trên báo cáo kết quả kinh doanh năm 2024 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_PVD_Q1_2024_24",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2024_24",
+        "vietfintab_PVD_Q3_2024_29"
+      ]
+    },
+    {
+      "query_id": "rq_0089",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của PV Drilling, giá trị chỉ tiêu Phải thu lãi tiền gửi cho vay tại kỳ Cuối kỳ là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q1_2024_69",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2024_69",
+        "vietfintab_PVD_Q4_2024_76"
+      ]
+    },
+    {
+      "query_id": "rq_0090",
+      "query_text": "Cho biết số liệu Tiền gửi có kỳ hạn trên thuyết minh báo cáo tài chính năm 2024 của VJC (kỳ 31/12/2024 Giá gốc VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_CN_2024_35",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2024_35"
+      ]
+    },
+    {
+      "query_id": "rq_0091",
+      "query_text": "Tra cứu khoản mục Các công ty thành viên thuộc Petrovietnam trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Khoan Và Dịch Vụ Khoan Dầu Khí.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2023_61",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2023_61"
+      ]
+    },
+    {
+      "query_id": "rq_0092",
+      "query_text": "PV Drilling ghi nhận chỉ tiêu Số dư đầu năm ở kỳ Dự phòng sửa chữa lớn tài sản cố định VND trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2023_25",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_25"
+      ]
+    },
+    {
+      "query_id": "rq_0093",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của PV Drilling, giá trị chỉ tiêu Tiền gửi ngân hàng không kỳ hạn tại kỳ Số cuối kỳ VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_62",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_62"
+      ]
+    },
+    {
+      "query_id": "rq_0094",
+      "query_text": "Cho biết số liệu FPT/15M/SSI/C/EU/Cash 15 trên thuyết minh báo cáo tài chính năm 2024 của SSI (kỳ Ngày 30 tháng 6 năm 2024).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2024_21",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2024_21",
+        "vietfintab_SSI_Q3_2024_34"
+      ]
+    },
+    {
+      "query_id": "rq_0095",
+      "query_text": "Tra cứu khoản mục Lợi nhuận phải trả các bên trong hợp đồng hợp trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp Khoan Và Dịch Vụ Khoan Dầu Khí.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_14",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_14"
+      ]
+    },
+    {
+      "query_id": "rq_0096",
+      "query_text": "SSI ghi nhận chỉ tiêu Thu nhập khác ở kỳ Quý 3 Năm nay VND trên báo cáo kết quả kinh doanh năm 2023 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_SSI_Q3_2023_56",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2023_62",
+        "vietfintab_SSI_Q3_2023_56"
+      ]
+    },
+    {
+      "query_id": "rq_0097",
+      "query_text": "Trong bảng cân đối kế toán năm 2023 của VJC, giá trị chỉ tiêu NỢ PHẢI TRẢ tại kỳ Tại ngày 31.03.2023 VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_VJC_Q1_2023_42",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q1_2023_42"
+      ]
+    },
+    {
+      "query_id": "rq_0098",
+      "query_text": "Cho biết số liệu Quỹ Đầu tư công nghệ số và Y tế Việt Nam trên bảng cân đối kế toán năm 2024 của CTCP Chứng Khoán SSI (kỳ Phải thu/(phải trả) Ngày 01 tháng 01 năm 2024).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_SSI_Q2_2024_53",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2024_53"
+      ]
+    },
+    {
+      "query_id": "rq_0099",
+      "query_text": "Tra cứu khoản mục Số lượng cổ phiếu đăng ký trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp Vietjet Air.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2024_45",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2024_45"
+      ]
+    },
+    {
+      "query_id": "rq_0100",
+      "query_text": "TPB ghi nhận chỉ tiêu Số dư đầu năm ở kỳ Máy móc, thiết bị Triệu VND trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_CN_2023_29",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2023_29",
+        "vietfintab_TPB_Q1_2023_15"
+      ]
+    },
+    {
+      "query_id": "rq_0101",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của Khoan Và Dịch Vụ Khoan Dầu Khí, giá trị chỉ tiêu Lợi nhuận phân bổ cho cổ đông của Công ty mẹ tại kỳ Kỳ này VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_46",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_46"
+      ]
+    },
+    {
+      "query_id": "rq_0102",
+      "query_text": "Cho biết số liệu Số dư đầu năm trước trên thuyết minh báo cáo tài chính năm 2024 của PVD (kỳ Khả dụng).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2024_93",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2024_93",
+        "vietfintab_PVD_Q2_2024_22",
+        "vietfintab_PVD_Q2_2024_9"
+      ]
+    },
+    {
+      "query_id": "rq_0103",
+      "query_text": "Tra cứu khoản mục Dưới 1 năm trong thuyết minh báo cáo tài chính năm 2025 của doanh nghiệp CTCP Hàng Không Vietjet.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q1_2025_27",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q1_2025_27"
+      ]
+    },
+    {
+      "query_id": "rq_0104",
+      "query_text": "PV Drilling ghi nhận chỉ tiêu Lợi nhuận trước thuế ở kỳ LŨY KẾ NĂM NAY trên bảng cân đối kế toán năm 2025 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_PVD_Q3_2025_34",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q3_2025_34"
+      ]
+    },
+    {
+      "query_id": "rq_0105",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của PVD, giá trị chỉ tiêu Tổng giá trị các khoản phải thu, cho vay quá tại kỳ Cuối kỳ là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q1_2025_79",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2025_79"
+      ]
+    },
+    {
+      "query_id": "rq_0106",
+      "query_text": "Cho biết số liệu The Pan Group trên thuyết minh báo cáo tài chính năm 2025 của CTCP Chứng Khoán SSI (kỳ Charter capital (VND)).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2025_101",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2025_101"
+      ]
+    },
+    {
+      "query_id": "rq_0107",
+      "query_text": "Tra cứu khoản mục Doanh thu thuần hoạt động kinh doanh chứng khoán trong bảng cân đối kế toán năm 2023 của doanh nghiệp Chứng Khoán SSI.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_SSI_Q1_2023_53",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q1_2023_53",
+        "vietfintab_SSI_Q4_2023_57"
+      ]
+    },
+    {
+      "query_id": "rq_0108",
+      "query_text": "Vietjet ghi nhận chỉ tiêu Trái phiếu phát hành theo mệnh giá, đáo hạn ở kỳ Năm đáo hạn trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q4_2023_25",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q4_2023_25"
+      ]
+    },
+    {
+      "query_id": "rq_0109",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của PV Drilling, giá trị chỉ tiêu Hàng đang đi trên đường tại kỳ Cuối kỳ là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q4_2024_42",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q4_2024_42"
+      ]
+    },
+    {
+      "query_id": "rq_0110",
+      "query_text": "Cho biết số liệu Nông nghiệp, lâm nghiệp và thủy sản trên báo cáo lưu chuyển tiền tệ năm 2023 của Ngân Hàng TMCP Tiên Phong (kỳ 31/12/2023 Triệu VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "cash_flow",
+      "target_record_id": "vietfintab_TPB_Q4_2023_5",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q4_2023_5"
+      ]
+    },
+    {
+      "query_id": "rq_0111",
+      "query_text": "Tra cứu khoản mục Tiền mặt, vàng bạc, đá quý trong bảng cân đối kế toán năm 2024 của doanh nghiệp Ngân Hàng TMCP Tiên Phong.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_TPB_Q4_2024_52",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q4_2024_52"
+      ]
+    },
+    {
+      "query_id": "rq_0112",
+      "query_text": "SSI ghi nhận chỉ tiêu Cho vay hoạt động ký quỹ ở kỳ Số cuối kỳ Giá trị ghi sổ VND trên thuyết minh báo cáo tài chính năm 2023 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q1_2023_8",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q1_2023_8"
+      ]
+    },
+    {
+      "query_id": "rq_0113",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của CTCP Hàng Không Vietjet, giá trị chỉ tiêu Công ty TNHH Victoria Academy tại kỳ 2023 VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_CN_2023_48",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2023_48"
+      ]
+    },
+    {
+      "query_id": "rq_0114",
+      "query_text": "Cho biết số liệu SSI International Corporation trên thuyết minh báo cáo tài chính năm 2025 của CTCP Chứng Khoán SSI (kỳ Charter capital).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2025_100",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2025_100"
+      ]
+    },
+    {
+      "query_id": "rq_0115",
+      "query_text": "Tra cứu khoản mục Chi phí lãi tiền gửi trong thuyết minh báo cáo tài chính năm 2025 của doanh nghiệp TPB.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "TPB",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q2_2025_48",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q2_2025_48"
+      ]
+    },
+    {
+      "query_id": "rq_0116",
+      "query_text": "PVD ghi nhận chỉ tiêu Doanh thu gộp ở kỳ Dịch vụ khoan VND trên báo cáo kết quả kinh doanh năm 2024 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_PVD_Q2_2024_38",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_38"
+      ]
+    },
+    {
+      "query_id": "rq_0117",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của Vietjet Air, giá trị chỉ tiêu Ngân hàng HDBank tại kỳ Từ ngày 01/01 đến 30/06 Năm 2025 VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2025_54",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2025_54"
+      ]
+    },
+    {
+      "query_id": "rq_0118",
+      "query_text": "Cho biết số liệu Brunei Shell Petroleum Company Sdn Bhd trên thuyết minh báo cáo tài chính năm 2024 của Khoan Và Dịch Vụ Khoan Dầu Khí (kỳ Số cuối kỳ VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_126",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_126",
+        "vietfintab_PVD_Q4_2024_38"
+      ]
+    },
+    {
+      "query_id": "rq_0119",
+      "query_text": "Tra cứu khoản mục Đồng Việt Nam trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp PV Drilling.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_125",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_125"
+      ]
+    },
+    {
+      "query_id": "rq_0120",
+      "query_text": "PV Drilling ghi nhận chỉ tiêu Baker Hughes Energy Technology UK Ltd ở kỳ Số cuối năm Giá trị trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2024_80",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2024_80"
+      ]
+    },
+    {
+      "query_id": "rq_0121",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2025 của PVD, giá trị chỉ tiêu Tổng tài sản tại kỳ Số cuối kỳ VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_29",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_29"
+      ]
+    },
+    {
+      "query_id": "rq_0122",
+      "query_text": "Cho biết số liệu 1 Tiền thu bán chứng khoán môi giới cho khách trên thuyết minh báo cáo tài chính năm 2024 của CTCP Chứng Khoán SSI (kỳ Lũy kế từ đầu năm đến cuối quý này Năm nay VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q1_2024_3",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q1_2024_3"
+      ]
+    },
+    {
+      "query_id": "rq_0123",
+      "query_text": "Tra cứu khoản mục Các khoản vay trong bảng cân đối kế toán năm 2023 của doanh nghiệp PVD.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_PVD_CN_2023_66",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_144",
+        "vietfintab_PVD_CN_2023_66"
+      ]
+    },
+    {
+      "query_id": "rq_0124",
+      "query_text": "PV Drilling ghi nhận chỉ tiêu Tiền và các khoản tương đương tiền ở kỳ Số cuối kỳ VND trên thuyết minh báo cáo tài chính năm 2025 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_49",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2025_26",
+        "vietfintab_PVD_Q2_2025_49",
+        "vietfintab_PVD_Q3_2025_69"
+      ]
+    },
+    {
+      "query_id": "rq_0125",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của SSI, giá trị chỉ tiêu Ngày 31 tháng 12 năm 2023 tại kỳ Tổng cộng là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2024_59",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2024_59"
+      ]
+    },
+    {
+      "query_id": "rq_0126",
+      "query_text": "Cho biết số liệu Liên doanh Việt Nga trên thuyết minh báo cáo tài chính năm 2023 của Khoan Và Dịch Vụ Khoan Dầu Khí (kỳ Số cuối năm VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2023_125",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_125",
+        "vietfintab_PVD_Q2_2023_61"
+      ]
+    },
+    {
+      "query_id": "rq_0127",
+      "query_text": "Tra cứu khoản mục Chi phí nguyên liệu, vật liệu trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp PVD.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2023_55",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_55"
+      ]
+    },
+    {
+      "query_id": "rq_0128",
+      "query_text": "Tien Phong Bank ghi nhận chỉ tiêu VND giảm giá 5,0% so với USD ở kỳ Mức độ ảnh hưởng tới lợi nhuận trước thuế - tăng/(giảm) lợi nhuận Triệu VND trên bảng cân đối kế toán năm 2024 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "TPB",
+      "fiscal_year": 2024,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_TPB_CN_2024_94",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2024_94"
+      ]
+    },
+    {
+      "query_id": "rq_0129",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của PVD, giá trị chỉ tiêu Các bên liên quan tại kỳ Số cuối kỳ Giá trị là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2023_6",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2023_6"
+      ]
+    },
+    {
+      "query_id": "rq_0130",
+      "query_text": "Cho biết số liệu Lãi tiền gửi trên thuyết minh báo cáo tài chính năm 2023 của PVD (kỳ Kỳ này VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2023_43",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2023_43"
+      ]
+    },
+    {
+      "query_id": "rq_0131",
+      "query_text": "Tra cứu khoản mục Công ty TNHH MTV do Nhà nước sở hữu 100% vốn trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Tien Phong Bank.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_Q4_2023_4",
+      "relevant_record_ids": [
+        "vietfintab_TPB_Q4_2023_4"
+      ]
+    },
+    {
+      "query_id": "rq_0132",
+      "query_text": "Vietjet Air ghi nhận chỉ tiêu TÀI SẢN DÀI HẠN ở kỳ Tại ngày 31.03.2025 VND trên bảng cân đối kế toán năm 2025 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2025,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_VJC_Q1_2025_16",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q1_2025_16"
+      ]
+    },
+    {
+      "query_id": "rq_0133",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của Khoan Và Dịch Vụ Khoan Dầu Khí, giá trị chỉ tiêu Chi phí quản lý tại kỳ Kỳ này VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_34",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_101",
+        "vietfintab_PVD_Q2_2024_34"
+      ]
+    },
+    {
+      "query_id": "rq_0134",
+      "query_text": "Cho biết số liệu Trong vòng một năm trên thuyết minh báo cáo tài chính năm 2025 của PVD (kỳ Số cuối kỳ VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_18",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_18"
+      ]
+    },
+    {
+      "query_id": "rq_0135",
+      "query_text": "Tra cứu khoản mục Đầu tư vào công ty con trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp PVD.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q3_2023_67",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q3_2023_67"
+      ]
+    },
+    {
+      "query_id": "rq_0136",
+      "query_text": "VJC ghi nhận chỉ tiêu TÀI SẢN NGẮN HẠN ở kỳ Tại ngày 30.6.2023 VND trên bảng cân đối kế toán năm 2023 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_VJC_Q2_2023_1",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2023_1"
+      ]
+    },
+    {
+      "query_id": "rq_0137",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của Chứng Khoán SSI, giá trị chỉ tiêu STB/6M/SSI/C/EU/Cash 14 tại kỳ Số cuối năm là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_CN_2023_17",
+      "relevant_record_ids": [
+        "vietfintab_SSI_CN_2023_17"
+      ]
+    },
+    {
+      "query_id": "rq_0138",
+      "query_text": "Cho biết số liệu Bồi thường, khoản phạt vi phạm hợp đồng trên thuyết minh báo cáo tài chính năm 2023 của PVD (kỳ Năm nay VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2023_60",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_60"
+      ]
+    },
+    {
+      "query_id": "rq_0139",
+      "query_text": "Tra cứu khoản mục Lợi nhuận kể toán trước thuế trong báo cáo lưu chuyển tiền tệ năm 2024 của doanh nghiệp Vietjet.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "cash_flow",
+      "target_record_id": "vietfintab_VJC_Q2_2024_77",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2024_77"
+      ]
+    },
+    {
+      "query_id": "rq_0140",
+      "query_text": "Vietjet Air ghi nhận chỉ tiêu Cổ đông trong nước ở kỳ Tại ngày 30.6.2024 trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2024_47",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2024_47"
+      ]
+    },
+    {
+      "query_id": "rq_0141",
+      "query_text": "Trong bảng cân đối kế toán năm 2024 của Khoan Và Dịch Vụ Khoan Dầu Khí, giá trị chỉ tiêu Tổng tài sản hợp nhất tại kỳ Tổng VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_PVD_Q2_2024_37",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_37"
+      ]
+    },
+    {
+      "query_id": "rq_0142",
+      "query_text": "Cho biết số liệu Chênh lệch tỷ giá do chuyển đổi báo cáo tài trên thuyết minh báo cáo tài chính năm 2024 của PVD (kỳ Số cuối kỳ VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_33",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_33",
+        "vietfintab_PVD_Q2_2024_9"
+      ]
+    },
+    {
+      "query_id": "rq_0143",
+      "query_text": "Tra cứu khoản mục Nợ dài hạn đến hạn trả trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Khoan Và Dịch Vụ Khoan Dầu Khí.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q4_2023_44",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q3_2023_41",
+        "vietfintab_PVD_Q4_2023_44"
+      ]
+    },
+    {
+      "query_id": "rq_0144",
+      "query_text": "Khoan Và Dịch Vụ Khoan Dầu Khí ghi nhận chỉ tiêu Tiền trả nợ gốc vay ở kỳ LŨY KẾ NĂM NAY trên báo cáo lưu chuyển tiền tệ năm 2023 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "cash_flow",
+      "target_record_id": "vietfintab_PVD_Q1_2023_36",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2023_36"
+      ]
+    },
+    {
+      "query_id": "rq_0145",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của PV Drilling, giá trị chỉ tiêu Chi phí khấu hao tài sản cố định tại kỳ Năm nay VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2024_121",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2024_121",
+        "vietfintab_PVD_Q1_2024_17",
+        "vietfintab_PVD_Q2_2024_111",
+        "vietfintab_PVD_Q3_2024_22"
+      ]
+    },
+    {
+      "query_id": "rq_0146",
+      "query_text": "Cho biết số liệu Doanh thu thuần về bán hàng và cung cấp dịch vụ trên báo cáo kết quả kinh doanh năm 2024 của PV Drilling (kỳ QUÝ 01 NĂM NAY).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_PVD_Q1_2024_24",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2024_24",
+        "vietfintab_PVD_Q3_2024_29"
+      ]
+    },
+    {
+      "query_id": "rq_0147",
+      "query_text": "Tra cứu khoản mục Phải thu người lao động trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp Khoan Và Dịch Vụ Khoan Dầu Khí.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q1_2024_69",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q1_2024_69",
+        "vietfintab_PVD_Q4_2024_76"
+      ]
+    },
+    {
+      "query_id": "rq_0148",
+      "query_text": "Vietjet Air ghi nhận chỉ tiêu Trái phiếu ở kỳ 31/12/2024 Giá gốc VND trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_CN_2024_35",
+      "relevant_record_ids": [
+        "vietfintab_VJC_CN_2024_35"
+      ]
+    },
+    {
+      "query_id": "rq_0149",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2023 của PVD, giá trị chỉ tiêu Công ty TNHH MTV Dịch vụ cơ khí Hàng hải PTSC tại kỳ Số đầu kỳ VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2023_61",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2023_61"
+      ]
+    },
+    {
+      "query_id": "rq_0150",
+      "query_text": "Cho biết số liệu Trích lập dự phòng trong năm trên thuyết minh báo cáo tài chính năm 2023 của PVD (kỳ Dự phòng sửa chữa lớn tài sản cố định VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_CN_2023_25",
+      "relevant_record_ids": [
+        "vietfintab_PVD_CN_2023_25"
+      ]
+    },
+    {
+      "query_id": "rq_0151",
+      "query_text": "Tra cứu khoản mục Các khoản tương đương tiền trong thuyết minh báo cáo tài chính năm 2025 của doanh nghiệp Khoan Và Dịch Vụ Khoan Dầu Khí.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_62",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_62"
+      ]
+    },
+    {
+      "query_id": "rq_0152",
+      "query_text": "SSI ghi nhận chỉ tiêu HPG/12M/SSI/C/EU/Cash 15 ở kỳ Ngày 30 tháng 6 năm 2024 trên thuyết minh báo cáo tài chính năm 2024 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_SSI_Q2_2024_21",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2024_21",
+        "vietfintab_SSI_Q3_2024_34"
+      ]
+    },
+    {
+      "query_id": "rq_0153",
+      "query_text": "Trong thuyết minh báo cáo tài chính năm 2024 của PV Drilling, giá trị chỉ tiêu Lãi phạt chậm thanh toán khoản vay tại kỳ Số cuối kỳ VND là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2024_14",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2024_14"
+      ]
+    },
+    {
+      "query_id": "rq_0154",
+      "query_text": "Cho biết số liệu Chi phí khác trên báo cáo kết quả kinh doanh năm 2023 của CTCP Chứng Khoán SSI (kỳ Quý 3 Năm nay VND).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2023,
+      "statement_type": "income_statement",
+      "target_record_id": "vietfintab_SSI_Q3_2023_56",
+      "relevant_record_ids": [
+        "vietfintab_SSI_CN_2023_53",
+        "vietfintab_SSI_Q1_2023_45",
+        "vietfintab_SSI_Q1_2023_47",
+        "vietfintab_SSI_Q2_2023_62",
+        "vietfintab_SSI_Q3_2023_56"
+      ]
+    },
+    {
+      "query_id": "rq_0155",
+      "query_text": "Tra cứu khoản mục Phải thu về cổ tức và lợi nhuận được chia trong thuyết minh báo cáo tài chính năm 2024 của doanh nghiệp PVD.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q4_2024_76",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q4_2024_76"
+      ]
+    },
+    {
+      "query_id": "rq_0156",
+      "query_text": "VJC ghi nhận chỉ tiêu Nợ ngắn hạn ở kỳ Tại ngày 31.03.2023 VND trên bảng cân đối kế toán năm 2023 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2023,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_VJC_Q1_2023_42",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q1_2023_42"
+      ]
+    },
+    {
+      "query_id": "rq_0157",
+      "query_text": "Trong bảng cân đối kế toán năm 2024 của Chứng Khoán SSI, giá trị chỉ tiêu Công ty Cổ phần Tập đoàn PAN và các công ty con tại kỳ Phải thu/(phải trả) Ngày 01 tháng 01 năm 2024 là bao nhiêu?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "SSI",
+      "fiscal_year": 2024,
+      "statement_type": "balance_sheet",
+      "target_record_id": "vietfintab_SSI_Q2_2024_53",
+      "relevant_record_ids": [
+        "vietfintab_SSI_Q2_2024_53"
+      ]
+    },
+    {
+      "query_id": "rq_0158",
+      "query_text": "Cho biết số liệu Số lượng cổ phiếu đã phát hành trên thuyết minh báo cáo tài chính năm 2024 của Vietjet (kỳ Tại ngày 30.6.2024.).",
+      "difficulty": "nested_or_scanned",
+      "ticker": "VJC",
+      "fiscal_year": 2024,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_VJC_Q2_2024_45",
+      "relevant_record_ids": [
+        "vietfintab_VJC_Q2_2024_45",
+        "vietfintab_VJC_Q2_2024_47"
+      ]
+    },
+    {
+      "query_id": "rq_0159",
+      "query_text": "Tra cứu khoản mục Số tăng trong năm trong thuyết minh báo cáo tài chính năm 2023 của doanh nghiệp Ngân Hàng Tiên Phong.",
+      "difficulty": "nested_or_scanned",
+      "ticker": "TPB",
+      "fiscal_year": 2023,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_TPB_CN_2023_29",
+      "relevant_record_ids": [
+        "vietfintab_TPB_CN_2023_29"
+      ]
+    },
+    {
+      "query_id": "rq_0160",
+      "query_text": "PV Drilling ghi nhận chỉ tiêu Phân phối cho quỹ khen thưởng và phúc lợi ở kỳ Kỳ này VND trên thuyết minh báo cáo tài chính năm 2025 ở mức nào?",
+      "difficulty": "nested_or_scanned",
+      "ticker": "PVD",
+      "fiscal_year": 2025,
+      "statement_type": "financial_note",
+      "target_record_id": "vietfintab_PVD_Q2_2025_46",
+      "relevant_record_ids": [
+        "vietfintab_PVD_Q2_2025_46"
+      ]
+    }
+  ]
+}

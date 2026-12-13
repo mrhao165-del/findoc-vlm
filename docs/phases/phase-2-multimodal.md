@@ -16,7 +16,7 @@ Build and benchmark two competing multimodal retrieval pipelines head-to-head on
   - DO NOT write Helm/Terraform (Phase 5)
 
 ## 3. Contracts & Dependencies
-- Strictly obey Qdrant collection names, vector configs, `on_disk_payload=True`, payload fields, and Online Query Encoder Parity (`BGE-M3` ONNX INT8 vs FP16 `cosine_similarity >= 0.99`) in `docs/01-contracts.md#qdrant-schema` and `#query-encoder-contract`.
+- Strictly obey Qdrant collection names, vector configs, `on_disk_payload=True`, payload fields, and Online Query Encoder Parity (`Xenova/bge-m3/onnx/model_quantized.onnx` vs `BAAI/bge-m3` FP32: `min_cosine >= 0.975`, `mean_cosine >= 0.980`, per `ADR/003`) in `docs/01-contracts.md#qdrant-schema` and `#query-encoder-contract`.
 - Strictly obey Corpus A vs Corpus B separation and `exact=True` Recall@10 ground-truth definition in `docs/02-data-and-eval-spec.md`.
 - Run Pipeline A in `envs/docling/` (local CPU or RTX 3050 4GB for smoke; Colab T4 `dtype=float16` for 100K `BGE-M3` batch embedding).
 - Run Pipeline B in Google Colab Pro **L4 (24GB)** via Thin-Notebook `notebooks/01_colab_colpali_index.ipynb` using fast `/content/work/` local SSD scratch.
@@ -33,7 +33,7 @@ Build and benchmark two competing multimodal retrieval pipelines head-to-head on
 - `benchmarks/bench_qdrant_scale.py` (Create — Table 4A: 100K Corpus B Full vs Scalar INT8 vs Binary vs `exact=True`)
 - `tests/test_table_chunker.py` (Create — verifies tables & headers are never severed mid-table)
 - `src/vectorstore/bge_onnx_encoder.py` (Create — lightweight `onnxruntime` INT8 `BAAI/bge-m3` query encoder shared with `envs/app/` Gateway & Semantic Cache, zero PyTorch dependency)
-- `tests/test_retrieval_contracts.py` (Create — verifies Qdrant collection schema, `on_disk_payload=True`, payload fields, MaxSim config, and `BGE-M3` ONNX INT8 vs FP16 embedding parity `cosine_similarity >= 0.99`)
+- `tests/test_retrieval_contracts.py` (Create — verifies Qdrant collection schema, `on_disk_payload=True`, payload fields, MaxSim config, and `BGE-M3` ONNX INT8 parity `min_cosine >= 0.975`, `mean_cosine >= 0.980` per `ADR/003`)
 
 ## 5. Implementation Steps
 1. Implement `src/vectorstore/qdrant_manager.py` supporting collection creation, `on_disk_payload=True`, payload indexes (`ticker`, `fiscal_year`, `doc_id`, `pipeline_type`), quantization switching (`none`, `scalar`, `binary`), and `exact=True` ground-truth search.

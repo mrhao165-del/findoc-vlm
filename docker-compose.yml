@@ -20,7 +20,7 @@ services:
     environment:
       QDRANT__STORAGE__ON_DISK_PAYLOAD: "true"
     volumes:
-      - qdrant_storage:/qdrant/storage
+      - ./data/qdrant_storage:/qdrant/storage
     healthcheck:
       test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
       interval: 10s
@@ -39,7 +39,7 @@ services:
     environment:
       REDIS_ARGS: "--maxmemory 512mb --maxmemory-policy allkeys-lru --save 60 1000"
     volumes:
-      - redis_data:/data
+      - ./data/redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "PING"]
       interval: 10s
@@ -47,7 +47,3 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
-
-volumes:
-  qdrant_storage:
-  redis_data:

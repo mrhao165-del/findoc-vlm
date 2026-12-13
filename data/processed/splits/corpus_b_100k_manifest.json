@@ -2,10 +2,10 @@
   "mode": "smoke",
   "corpus": "corpus_b_scale",
   "source": "tinixai/ocr_annual_financials/ocr_results",
-  "chunk_count": 500,
-  "docs_processed": 5,
-  "ticker_count": 1,
-  "table_chunks_count": 208,
+  "chunk_count": 1000,
+  "docs_processed": 10,
+  "ticker_count": 2,
+  "table_chunks_count": 421,
   "chunks_path": "data\\processed\\corpus_b_chunks.jsonl",
-  "content_sha256": "e489060db6d2ad0267e438d98e37886460b7624bcb9dbd75cdb20e5c5cdcac7e"
+  "content_sha256": "7df8a1804bdee5ebf63600d3e4a3709ea78666cda4b54664b46ba967e2eacea2"
 }

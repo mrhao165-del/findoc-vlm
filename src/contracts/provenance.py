@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -78,3 +79,22 @@ def build_provenance(
         vlm_max_pixels=VLM_MAX_PIXELS,
         timestamp_utc=datetime.now(UTC).isoformat().replace("+00:00", "Z"),
     )
+
+
+def resolve_mlflow_tracking_uri(repo_root: Path) -> tuple[str, bool]:
+    """Return `(tracking_uri, used_local_fallback)` respecting DagsHub or `./mlruns`."""
+    raw = os.environ.get("MLFLOW_TRACKING_URI", "").strip()
+    is_placeholder = not raw or "<username>" in raw
+    if "dagshub.com" in raw and not (
+        os.environ.get("MLFLOW_TRACKING_USERNAME", "").strip()
+        and os.environ.get("MLFLOW_TRACKING_PASSWORD", "").strip()
+    ):
+        is_placeholder = True
+
+    if is_placeholder:
+        local_dir = (repo_root / "mlruns").resolve()
+        local_dir.mkdir(parents=True, exist_ok=True)
+        # mlflow>=3.18 requires explicit opt-in for local file-store URIs
+        os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
+        return local_dir.as_uri(), True
+    return raw, False

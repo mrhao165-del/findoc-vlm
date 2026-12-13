@@ -193,5 +193,31 @@
   "APP": [
     "ctcp phát triển phụ gia và sản phẩm dầu mỏ",
     "phụ gia và sản phẩm dầu mỏ"
+  ],
+  "TPB": [
+    "ngân hàng tmcp tiên phong",
+    "ngân hàng tiên phong",
+    "tien phong bank",
+    "tpbank"
+  ],
+  "PVD": [
+    "tổng công ty cổ phần khoan và dịch vụ khoan dầu khí",
+    "khoan và dịch vụ khoan dầu khí",
+    "pv drilling"
+  ],
+  "PVS": [
+    "tổng công ty cổ phần dịch vụ kỹ thuật dầu khí việt nam",
+    "dịch vụ kỹ thuật dầu khí",
+    "ptsc"
+  ],
+  "EVF": [
+    "công ty tài chính cổ phần điện lực",
+    "tài chính điện lực",
+    "evnfinance"
+  ],
+  "HAG": [
+    "ctcp hoàng anh gia lai",
+    "hoàng anh gia lai",
+    "hagl"
   ]
 }
