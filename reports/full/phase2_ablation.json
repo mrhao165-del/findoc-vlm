@@ -1,0 +1,66 @@
+{
+  "provenance": {
+    "git_commit": "fba2199",
+    "git_dirty": true,
+    "dvc_data_hash": "6261b96ff1f2d631a2bceac95f77ea1407b75bb8532c74781f3606e967753ffa",
+    "mode": "full",
+    "gpu_type": "Tesla-T4-15GB",
+    "sample_size": 2545,
+    "image_dpi": 150,
+    "vlm_min_pixels": 200704,
+    "vlm_max_pixels": 1003520,
+    "timestamp_utc": "2026-12-14T09:28:57.438333Z"
+  },
+  "metrics": {
+    "pipelines": {
+      "ocr": {
+        "index_stats": {
+          "pages_indexed": 2545,
+          "ocr_cache_hits": 3,
+          "new_ocr_pages": 2542,
+          "paddle_fallbacks": 0,
+          "chunks_indexed": 3987,
+          "table_chunks_indexed": 1855,
+          "snapshot_path": "/content/drive/MyDrive/findoc-vlm/phase2/snapshots/findoc_ocr_chunks-6313181379733616-2026-12-14-07-18-49.snapshot"
+        },
+        "eval_metrics": {
+          "queries_evaluated": 160,
+          "simple_queries": 80,
+          "nested_queries": 80,
+          "recall_at_5_simple": 0.225,
+          "recall_at_5_nested": 0.2,
+          "recall_at_5_overall": 0.2125,
+          "recall_at_10_overall": 0.2687,
+          "mrr_at_10": 0.1348,
+          "avg_query_latency_ms": 6.97,
+          "p95_query_latency_ms": 7.83
+        },
+        "index_ram_mb": 198.59375,
+        "peak_gpu_vram_gib": 2.437
+      },
+      "vision": {
+        "vision_model": "vidore/colqwen2-v1.0",
+        "runtime_gpu": "Tesla-T4-15GB",
+        "index_stats": {
+          "pages_indexed": 2545,
+          "peak_vram_gib": 4.546,
+          "snapshot_path": "/content/drive/MyDrive/findoc-vlm/phase2/snapshots/findoc_vision_pages-7763302161938004-2026-12-14-09-26-57-0.snapshot"
+        },
+        "eval_metrics": {
+          "queries_evaluated": 160,
+          "simple_queries": 80,
+          "nested_queries": 80,
+          "recall_at_5_simple": 0.475,
+          "recall_at_5_nested": 0.3625,
+          "recall_at_5_overall": 0.4188,
+          "recall_at_10_overall": 0.4813,
+          "mrr_at_10": 0.326,
+          "avg_query_latency_ms": 603.96,
+          "p95_query_latency_ms": 818.5
+        },
+        "index_ram_mb": 633.79296875,
+        "peak_gpu_vram_gib": 4.546
+      }
+    }
+  }
+}

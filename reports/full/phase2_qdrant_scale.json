@@ -1,0 +1,47 @@
+{
+  "provenance": {
+    "git_commit": "fba2199",
+    "git_dirty": false,
+    "dvc_data_hash": "f6a734d346570229a5df70f56ad29e4f3016cab0be6e850a68a6376ca7cc4150",
+    "mode": "full",
+    "gpu_type": "Local-Docker-CPU",
+    "sample_size": 100000,
+    "image_dpi": 150,
+    "vlm_min_pixels": 200704,
+    "vlm_max_pixels": 1003520,
+    "timestamp_utc": "2026-12-14T09:48:10.126273Z"
+  },
+  "metrics": {
+    "num_queries": 500,
+    "exact_gt_file": "D:\\Study\\Code\\new_project\\findoc-vlm\\cache\\qdrant_exact_gt_full.json",
+    "profiles": [
+      {
+        "quantization": "none",
+        "recall_at_10_vs_exact": 0.997,
+        "indexed_vectors_count": 100000,
+        "qdrant_ram_mb": 112.7,
+        "latency_p50_ms": 16.21,
+        "latency_p95_ms": 26.73,
+        "index_build_seconds": 119.05
+      },
+      {
+        "quantization": "scalar",
+        "recall_at_10_vs_exact": 0.9868,
+        "indexed_vectors_count": 100000,
+        "qdrant_ram_mb": 215.7,
+        "latency_p50_ms": 18.77,
+        "latency_p95_ms": 30.95,
+        "index_build_seconds": 112.52
+      },
+      {
+        "quantization": "binary",
+        "recall_at_10_vs_exact": 0.749,
+        "indexed_vectors_count": 100000,
+        "qdrant_ram_mb": 130.9,
+        "latency_p50_ms": 18.06,
+        "latency_p95_ms": 32.83,
+        "index_build_seconds": 105.52
+      }
+    ]
+  }
+}

@@ -167,21 +167,21 @@ Every script in `benchmarks/` MUST emit machine-readable JSON + Markdown matchin
 | `Qwen2.5-VL-7B` (AWQ/FP8) | Colab L4 24GB | 32 | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
 
 ### Table 3 — Multimodal Retrieval Ablation: Pipeline A vs Pipeline B (Phase 2)
-*Evaluated on Corpus A (1,000–3,000 real PDF/image pages, stratified into Simple Tables vs Complex Nested/Scanned Tables).*
+*Evaluated on Corpus A (`2,545` real PDF/image pages, `160` held-out queries: 80 Simple vs 80 Complex Nested/Scanned; Corpus A SHA `6261b96ff1f2d631`; Colab `Tesla-T4-15GB`; Recall@10: Pipeline A `0.2687`, Pipeline B `0.4813`).*
 
 | Pipeline | Retrieval Recall@5 (Simple) | Retrieval Recall@5 (Nested/Scan) | MRR@10 | Avg Query Latency (ms) | Index Storage / RAM | GPU VRAM Needed |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Pipeline A: `Docling` (Table-Aware) + `BGE-M3` | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| Pipeline B: `ColPali` + Qdrant `MaxSim` (Binary Quant) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
+| Pipeline A: `Docling` (Table-Aware) + `BGE-M3` | `0.2250` | `0.2000` | `0.1348` | `6.97` (`p95 7.83`) | `198.6 MB` | `2.44 GiB` |
+| Pipeline B: `vidore/colqwen2-v1.0` + Qdrant `MaxSim` (Binary Quant) | `0.4750` | `0.3625` | `0.3260` | `603.96` (`p95 818.50`) | `633.8 MB` | `4.55 GiB` |
 
 ### Table 4A — Qdrant Scale & Quantization Stress Benchmark (Phase 2)
-*Evaluated on Corpus B (100,000–150,000 chunks from `ocr_annual_financials`, `on_disk_payload=True`), Recall@10 measured against Qdrant `exact=True` brute-force ground truth.*
+*Evaluated on Corpus B (`100,000` chunks from `ocr_annual_financials`, SHA `f6a734d346570229`, `on_disk_payload=True`, Qdrant `v1.20.3` Docker `1536m` limit), `500` queries measured against Qdrant `exact=True` brute-force ground truth with sequential isolated restarts. (`docker stats` RSS excludes clean OS mmap page cache; `Scalar`/`Binary` pin `always_ram=True` quantized buffers.)*
 
 | Qdrant Vector Config (`m=16, ef_construct=128`) | Recall@10 vs Exact | Qdrant Container RAM (MB) | Search Latency p95 (ms) | Index Build Time (s) |
 | :--- | :---: | :---: | :---: | :---: |
-| Full FP32 (No Quantization) | `TBD` | `TBD` | `TBD` | `TBD` |
-| Scalar Quantization (`INT8`, rescore) | `TBD` | `TBD` | `TBD` | `TBD` |
-| Binary Quantization (rescore oversampling=3.0) | `TBD` | `TBD` | `TBD` | `TBD` |
+| Full FP32 (No Quantization) | `0.9970` | `112.7` | `26.73` (`p50 16.21`) | `119.05` |
+| Scalar Quantization (`INT8`, rescore) | `0.9868` | `215.7` | `30.95` (`p50 18.77`) | `112.52` |
+| Binary Quantization (rescore oversampling=3.0) | `0.7490` | `130.9` | `32.83` (`p50 18.06`) | `105.52` |
 
 ### Table 4B — End-to-End Gateway & Semantic Cache Load Test (Phase 4)
 *Measured via `k6` / `Locust` (50–100 virtual users) against Local FastAPI Gateway + Redis Stack + Qdrant + Colab/Modal vLLM.*
