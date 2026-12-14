@@ -398,12 +398,32 @@ class QdrantManager:
     ) -> int:
         if self._is_in_memory:
             return self.count_points(collection_name)
-        deadline = time.monotonic() + timeout_s
+        now = time.monotonic()
+        deadline = now + timeout_s
+        last_log = now
         while time.monotonic() < deadline:
             info = self.client.get_collection(collection_name)
+            if isinstance(info.optimizer_status, models.OptimizersStatusOneOf1):
+                raise RuntimeError(
+                    f"Qdrant optimizer error on '{collection_name}': "
+                    f"{info.optimizer_status.error}"
+                )
+            if info.status == models.CollectionStatus.RED:
+                raise RuntimeError(
+                    f"Qdrant collection '{collection_name}' entered RED status "
+                    f"(optimizer={info.optimizer_status!r})"
+                )
             opt_ok = info.optimizer_status == models.OptimizersStatusOneOf.OK
             if info.status == models.CollectionStatus.GREEN and opt_ok:
                 return int(info.indexed_vectors_count or 0)
+            curr = time.monotonic()
+            if curr - last_log >= 30.0:
+                print(
+                    f"[Qdrant] waiting for '{collection_name}': status={info.status.value} "
+                    f"points={info.points_count} indexed={info.indexed_vectors_count}",
+                    flush=True,
+                )
+                last_log = curr
             time.sleep(0.5)
         raise TimeoutError(
             f"Collection '{collection_name}' did not reach GREEN within {timeout_s}s"

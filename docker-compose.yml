@@ -10,7 +10,7 @@
 
 services:
   qdrant:
-    image: qdrant/qdrant:v1.13.4
+    image: qdrant/qdrant:v1.20.3
     container_name: findoc-qdrant
     profiles: ["core"]
     mem_limit: 1536m

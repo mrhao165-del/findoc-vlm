@@ -474,3 +474,65 @@ def test_strip_zero_pad_vectors_and_resolve_local_processor(
     assert resolve_local_processor_source("vidore/colqwen2-v1.0") == "/tmp/fake-colqwen2-snap"
     assert captured["repo_id"] == "vidore/colqwen2-v1.0"
     assert captured["ignore_patterns"] == ["*.safetensors", "*.bin", "*.pt"]
+
+
+def test_wait_for_collection_green_fails_fast_on_optimizer_error_and_red() -> None:
+    from types import SimpleNamespace
+    from typing import Any, cast
+
+    class _FakeClient:
+        def __init__(self, responses: list[Any]) -> None:
+            self._responses = list(responses)
+
+        def get_collection(self, _collection_name: str) -> Any:
+            return self._responses.pop(0)
+
+    mgr = object.__new__(QdrantManager)
+    mgr._is_in_memory = False
+
+    mgr.client = cast(
+        Any,
+        _FakeClient(
+            [
+                SimpleNamespace(
+                    status=models.CollectionStatus.GREEN,
+                    optimizer_status=models.OptimizersStatusOneOf.OK,
+                    indexed_vectors_count=2545,
+                    points_count=2545,
+                )
+            ]
+        ),
+    )
+    assert mgr.wait_for_collection_green("findoc_vision_pages", timeout_s=5.0) == 2545
+
+    mgr.client = cast(
+        Any,
+        _FakeClient(
+            [
+                SimpleNamespace(
+                    status=models.CollectionStatus.YELLOW,
+                    optimizer_status=models.OptimizersStatusOneOf1(error="disk full"),
+                    indexed_vectors_count=0,
+                    points_count=10,
+                )
+            ]
+        ),
+    )
+    with pytest.raises(RuntimeError, match="disk full"):
+        mgr.wait_for_collection_green("findoc_vision_pages", timeout_s=5.0)
+
+    mgr.client = cast(
+        Any,
+        _FakeClient(
+            [
+                SimpleNamespace(
+                    status=models.CollectionStatus.RED,
+                    optimizer_status=models.OptimizersStatusOneOf.OK,
+                    indexed_vectors_count=0,
+                    points_count=10,
+                )
+            ]
+        ),
+    )
+    with pytest.raises(RuntimeError, match="RED"):
+        mgr.wait_for_collection_green("findoc_vision_pages", timeout_s=5.0)
