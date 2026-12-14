@@ -6,6 +6,7 @@ import argparse
 import importlib.util
 import inspect
 import json
+import math
 import os
 from pathlib import Path
 from typing import Any, Literal
@@ -392,6 +393,7 @@ def main() -> None:
         load_dtype = torch.bfloat16 if gpu_cfg.bf16 else torch.float16
         model, tokenizer = FastVisionModel.from_pretrained(
             str(args.sft_adapter) if args.sft_adapter is not None else rft_base,
+            max_seq_length=eff_max_seq,
             dtype=load_dtype,
             load_in_4bit=True,
             use_gradient_checkpointing="unsloth",
@@ -451,6 +453,7 @@ def main() -> None:
                 "save_steps": eff_save_steps,
                 "save_total_limit": 3,
                 "optim": "adamw_8bit",
+                "max_grad_norm": 0.3,
                 "seed": 42,
                 "remove_unused_columns": False,
                 "dataset_text_field": "",
@@ -497,6 +500,7 @@ def main() -> None:
             load_dtype = torch.bfloat16 if gpu_cfg.bf16 else torch.float16
             model, processor = FastVisionModel.from_pretrained(
                 model_source,
+                max_seq_length=eff_max_seq,
                 dtype=load_dtype,
                 load_in_4bit=True,
                 use_gradient_checkpointing="unsloth",
@@ -629,6 +633,7 @@ def main() -> None:
                 "save_steps": eff_save_steps,
                 "save_total_limit": 3,
                 "optim": "adamw_8bit",
+                "max_grad_norm": 0.3,
                 "seed": 42,
                 "max_length": eff_max_seq,
                 "dataset_num_proc": 1,
@@ -681,13 +686,19 @@ def main() -> None:
     tokenizer.save_pretrained(str(out_dir))
     stamp_preprocessor_pixel_config(out_dir)
 
+    raw_dpo_loss = getattr(train_res, "training_loss", None)
+    clean_dpo_loss = (
+        float(raw_dpo_loss)
+        if isinstance(raw_dpo_loss, (int, float)) and math.isfinite(float(raw_dpo_loss))
+        else None
+    )
     summary_out = {
         "mode": args.mode,
         "model_size": args.model_size,
         "backend": args.backend,
         "model_source": model_source,
         "gpu": gpu_cfg.model_dump(mode="json"),
-        "train_loss": float(getattr(train_res, "training_loss", 0.0) or 0.0),
+        "train_loss": clean_dpo_loss,
         "global_step": int(getattr(train_res, "global_step", 0) or 0),
         "pair_stats": pair_stats,
         "resumed_from": resume_ckpt,
@@ -714,7 +725,8 @@ def main() -> None:
                     "pairs_kept": len(pairs),
                 }
             )
-            mlflow.log_metric("train_loss", float(summary_out["train_loss"]))
+            if clean_dpo_loss is not None:
+                mlflow.log_metric("train_loss", clean_dpo_loss)
             mlflow.log_metric("global_step", float(summary_out["global_step"]))
             mlflow.log_artifact(str(summary_path))
 

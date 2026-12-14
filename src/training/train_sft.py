@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import inspect
 import json
+import math
 import os
 from collections.abc import Sequence
 from pathlib import Path
@@ -373,6 +374,7 @@ def main() -> None:
     load_dtype = torch.bfloat16 if gpu_cfg.bf16 else torch.float16
     model, tokenizer = FastVisionModel.from_pretrained(
         model_id,
+        max_seq_length=args.max_seq_length,
         dtype=load_dtype,
         load_in_4bit=True,
         use_gradient_checkpointing="unsloth",
@@ -443,6 +445,7 @@ def main() -> None:
             "save_steps": eff_save_steps,
             "save_total_limit": 3,
             "optim": "adamw_8bit",
+            "max_grad_norm": 0.3,
             "weight_decay": 0.01,
             "lr_scheduler_type": "cosine",
             "seed": 42,
@@ -472,13 +475,19 @@ def main() -> None:
         stamp_preprocessor_pixel_config(args.save_merged_dir)
         merged_16bit_dir = str(args.save_merged_dir)
 
+    raw_loss = getattr(train_res, "training_loss", None)
+    clean_loss = (
+        float(raw_loss)
+        if isinstance(raw_loss, (int, float)) and math.isfinite(float(raw_loss))
+        else None
+    )
     summary_out = {
         "mode": args.mode,
         "model_size": args.model_size,
         "model_id": model_id,
         "gpu": gpu_cfg.model_dump(mode="json"),
         "trainable_parameters": trainable_params,
-        "train_loss": float(getattr(train_res, "training_loss", 0.0) or 0.0),
+        "train_loss": clean_loss,
         "global_step": int(getattr(train_res, "global_step", 0) or 0),
         "mask_stats": mask_stats,
         "train_stats": train_stats,
@@ -510,7 +519,8 @@ def main() -> None:
                     "samples_kept": len(sft_records),
                 }
             )
-            mlflow.log_metric("train_loss", float(summary_out["train_loss"]))
+            if clean_loss is not None:
+                mlflow.log_metric("train_loss", clean_loss)
             mlflow.log_metric("global_step", float(summary_out["global_step"]))
             mlflow.log_artifact(str(summary_path))
 

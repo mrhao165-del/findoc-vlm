@@ -952,10 +952,13 @@ def test_colab_phase3_notebooks_parse_valid_python_and_lock_contracts() -> None:
         assert "--max-num-seqs" in joined and "32" in joined
         assert "--gpu-memory-utilization" in joined and "0.90" in joined
         assert "'--dtype', 'half'" in joined
+        assert "'MPLBACKEND': 'Agg'" in joined
 
     # Ensure broken `from llmcompressor.utils import load_context` never returns
     mq_src = (repo_root / "src" / "training" / "merge_and_quantize.py").read_text(encoding="utf-8")
     assert "load_context" not in mq_src
+    sft_src = (repo_root / "src" / "training" / "train_sft.py").read_text(encoding="utf-8")
+    assert "max_seq_length=args.max_seq_length" in sft_src
 
 
 def test_t4_fp16_amp_guard_casts_trainable_bf16_to_fp32_and_frozen_bf16_to_fp16() -> None:
