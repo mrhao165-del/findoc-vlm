@@ -253,7 +253,7 @@ class QdrantManager:
         url: str | None = None,
         *,
         api_key: str | None = None,
-        timeout_s: int = 60,
+        timeout_s: int = 180,
     ) -> None:
         resolved_url = (url or os.environ.get("QDRANT_URL") or "http://127.0.0.1:6333").strip()
         resolved_key = (
@@ -385,7 +385,7 @@ class QdrantManager:
         )
 
     def wait_for_collection_green(
-        self, collection_name: str, *, timeout_s: float = 300.0
+        self, collection_name: str, *, timeout_s: float = 600.0
     ) -> int:
         if self._is_in_memory:
             return self.count_points(collection_name)

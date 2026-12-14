@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Protocol
 
 from PIL import Image
 
@@ -14,6 +14,22 @@ from src.ingestion.ocr_pipeline import normalize_cross_platform_path
 from src.vectorstore.qdrant_manager import QdrantManager, VisionPagePayload, VisionQuantization
 
 DEFAULT_VISION_MODEL = "vidore/colqwen2-v1.0"
+
+
+class VisionEncoder(Protocol):
+    """Minimal protocol for multi-vector Vision encoders (`ColPaliVisionEncoder`)."""
+
+    recommended_batch_size: int
+
+    def encode_images(
+        self, image_paths: Sequence[Path], *, batch_size: int = 4
+    ) -> list[list[list[float]]]: ...
+
+    def encode_queries(
+        self, queries: Sequence[str], *, batch_size: int = 8
+    ) -> list[list[list[float]]]: ...
+
+    def peak_vram_gib(self) -> float: ...
 
 
 def select_vision_device_and_dtype(*, min_vram_gb: float = 8.0) -> tuple[str, str]:
@@ -60,7 +76,11 @@ class ColPaliVisionEncoder:
         )
 
         self._torch = torch
-        self.device = device
+        props = torch.cuda.get_device_properties(0)
+        vram_gb = props.total_memory / float(1024**3)
+        self.vram_gb = vram_gb
+        self.recommended_batch_size = 2 if vram_gb < 20.0 else 4
+        self.device = "cuda:0" if device == "cuda" else device
         self.dtype = torch.float16 if dtype_name == "float16" else torch.bfloat16
         low_name = model_name.lower()
 
@@ -83,36 +103,50 @@ class ColPaliVisionEncoder:
         self.model = model_cls.from_pretrained(
             model_name,
             torch_dtype=self.dtype,
-            device_map=device,
+            device_map=self.device,
         ).eval()
         self.processor = proc_cls.from_pretrained(model_name)
+
+    def _encode_image_batch(self, batch_paths: Sequence[Path]) -> list[list[list[float]]]:
+        pil_images: list[Image.Image] = []
+        batch_inputs: Any = None
+        emb: Any = None
+        try:
+            for p in batch_paths:
+                with Image.open(p) as im:
+                    px = im.width * im.height
+                    if px > VLM_MAX_PIXELS:
+                        raise ValueError(
+                            f"Image {p} pixels={px} exceeds VLM_MAX_PIXELS={VLM_MAX_PIXELS}"
+                        )
+                    pil_images.append(im.convert("RGB"))
+            batch_inputs = self.processor.process_images(pil_images).to(self.device)
+            with self._torch.no_grad():
+                emb = self.model(**batch_inputs)
+            emb_cpu = emb.detach().to(dtype=self._torch.float32, device="cpu")
+            return [item.tolist() for item in emb_cpu]
+        finally:
+            del batch_inputs, emb
+            for im in pil_images:
+                im.close()
 
     def encode_images(
         self, image_paths: Sequence[Path], *, batch_size: int = 4
     ) -> list[list[list[float]]]:
-        """Encode page images into 128-dim L2-normalized patch multi-vectors."""
+        """Encode page images into 128-dim L2-normalized patch multi-vectors (OOM-safe)."""
         results: list[list[list[float]]] = []
-        for start in range(0, len(image_paths), batch_size):
+        for batch_idx, start in enumerate(range(0, len(image_paths), batch_size), start=1):
             batch_paths = image_paths[start : start + batch_size]
-            pil_images: list[Image.Image] = []
             try:
-                for p in batch_paths:
-                    with Image.open(p) as im:
-                        px = im.width * im.height
-                        if px > VLM_MAX_PIXELS:
-                            raise ValueError(
-                                f"Image {p} pixels={px} exceeds VLM_MAX_PIXELS={VLM_MAX_PIXELS}"
-                            )
-                        pil_images.append(im.convert("RGB"))
-                batch_inputs = self.processor.process_images(pil_images).to(self.device)
-                with self._torch.no_grad():
-                    emb = self.model(**batch_inputs)
-                emb_cpu = emb.detach().to(dtype=self._torch.float32, device="cpu")
-                for item in emb_cpu:
-                    results.append(item.tolist())
-            finally:
-                for im in pil_images:
-                    im.close()
+                results.extend(self._encode_image_batch(batch_paths))
+            except self._torch.cuda.OutOfMemoryError:
+                if len(batch_paths) <= 1:
+                    raise
+                self._torch.cuda.empty_cache()
+                for single_path in batch_paths:
+                    results.extend(self._encode_image_batch([single_path]))
+            if batch_idx % 25 == 0:
+                self._torch.cuda.empty_cache()
         return results
 
     def encode_queries(
@@ -138,11 +172,11 @@ def run_vision_pipeline(
     records: Sequence[dict[str, Any]],
     *,
     qdrant: QdrantManager,
-    encoder: ColPaliVisionEncoder,
+    encoder: VisionEncoder,
     collection_name: str = QDRANT_VISION_COLLECTION,
     quantization: VisionQuantization = "binary",
     recreate_collection: bool = False,
-    batch_size: int = 4,
+    batch_size: int | None = None,
     export_snapshot_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Encode 150 DPI page images with ColQwen2/ColPali and upsert to Qdrant `MaxSim`."""
@@ -152,12 +186,17 @@ def run_vision_pipeline(
         recreate=recreate_collection,
     )
 
+    eff_batch = (
+        batch_size
+        if batch_size is not None
+        else int(getattr(encoder, "recommended_batch_size", 2))
+    )
     total = len(records)
     indexed = 0
-    for start in range(0, total, batch_size):
-        batch = records[start : start + batch_size]
+    for start in range(0, total, eff_batch):
+        batch = records[start : start + eff_batch]
         paths = [normalize_cross_platform_path(r["image_path"]) for r in batch]
-        multi_vecs = encoder.encode_images(paths, batch_size=batch_size)
+        multi_vecs = encoder.encode_images(paths, batch_size=eff_batch)
 
         items: list[tuple[str, list[list[float]], VisionPagePayload]] = []
         for rec, path, mvec in zip(batch, paths, multi_vecs, strict=True):
@@ -189,17 +228,19 @@ def run_vision_pipeline(
             )
             items.append((f"{rec_id}::vision", mvec, payload))
 
-        qdrant.upsert_vision_pages(items, collection_name=collection_name, batch_size=batch_size)
+        qdrant.upsert_vision_pages(items, collection_name=collection_name, batch_size=eff_batch)
+        prev_indexed = indexed
         indexed += len(items)
-        if indexed % 50 == 0 or indexed == total:
+        if (indexed // 50) > (prev_indexed // 50) or indexed == total:
             print(
                 f"[Pipeline B Vision] {indexed}/{total} pages indexed | "
-                f"peak_vram={encoder.peak_vram_gib():.2f} GiB",
+                f"batch={eff_batch} peak_vram={encoder.peak_vram_gib():.2f} GiB",
                 flush=True,
             )
 
     snapshot_path: str | None = None
     if export_snapshot_dir is not None:
+        qdrant.wait_for_collection_green(collection_name, timeout_s=600.0)
         snap = qdrant.create_and_download_snapshot(collection_name, export_snapshot_dir)
         snapshot_path = str(snap)
 

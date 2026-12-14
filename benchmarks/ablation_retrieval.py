@@ -68,6 +68,23 @@ def _read_encoder_peak_vram_gib(encoder: Any) -> float:
     return 0.0
 
 
+def detect_runtime_gpu_label(requested: str) -> str:
+    """Resolve `auto` GPU provenance label via CUDA device properties when available."""
+    if requested.strip().lower() != "auto":
+        return requested
+    try:
+        import torch  # type: ignore[import-not-found]
+
+        if torch.cuda.is_available():
+            props = torch.cuda.get_device_properties(0)
+            vram_gb = max(1, round(props.total_memory / float(1024**3)))
+            name_clean = "-".join(str(props.name).split())
+            return f"{name_clean}-{vram_gb}GB"
+    except ImportError:
+        pass
+    return "CPU-Docling"
+
+
 def _percentile(values: Sequence[float], pct: float) -> float:
     if not values:
         return 0.0
@@ -239,13 +256,14 @@ def main() -> None:
     )
     parser.add_argument("--ocr-engine", choices=["auto", "docling", "paddle"], default="auto")
     parser.add_argument("--vision-model", type=str, default=DEFAULT_VISION_MODEL)
+    parser.add_argument("--vision-batch-size", type=int, default=None)
     parser.add_argument("--ocr-collection", type=str, default=QDRANT_OCR_COLLECTION)
     parser.add_argument("--vision-collection", type=str, default=QDRANT_VISION_COLLECTION)
     parser.add_argument("--sync-dir", type=Path, default=None)
     parser.add_argument("--sync-every", type=int, default=50)
     parser.add_argument("--export-snapshot-dir", type=Path, default=None)
     parser.add_argument("--container-name", type=str, default="findoc-qdrant")
-    parser.add_argument("--gpu-type", type=str, default="CPU-Docling")
+    parser.add_argument("--gpu-type", type=str, default="auto")
     parser.add_argument("--no-merge", action="store_true")
     parser.add_argument("--mlflow", action="store_true")
     args = parser.parse_args()
@@ -321,6 +339,7 @@ def main() -> None:
             collection_name=args.vision_collection,
             quantization="binary",
             recreate_collection=True,
+            batch_size=args.vision_batch_size,
             export_snapshot_dir=args.export_snapshot_dir,
         )
         qdrant.wait_for_collection_green(args.vision_collection)
@@ -347,9 +366,10 @@ def main() -> None:
             "peak_gpu_vram_gib": v_encoder.peak_vram_gib(),
         }
 
+    resolved_gpu = detect_runtime_gpu_label(args.gpu_type)
     prov = build_provenance(
         mode=args.mode,
-        gpu_type=args.gpu_type,
+        gpu_type=resolved_gpu,
         sample_size=len(records),
         dvc_data_hash=dvc_hash,
         repo_root=repo_root,

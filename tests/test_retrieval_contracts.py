@@ -13,6 +13,7 @@ from benchmarks.ablation_retrieval import (
     compute_mrr_at_k,
     compute_recall_at_k,
     deduplicate_hits_to_pages,
+    detect_runtime_gpu_label,
 )
 from benchmarks.bench_qdrant_scale import compute_topk_overlap_recall
 from src.contracts.constants import (
@@ -373,3 +374,59 @@ def test_ocr_cache_store_skips_truncated_trailing_json_line(tmp_path: Path) -> N
     lines = [ln for ln in cache_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     assert len(lines) == 2
     assert json.loads(lines[1])["image_sha256"] == "cafebabe"
+
+
+def test_detect_runtime_gpu_and_vision_batch_auto_selection(tmp_path: Path) -> None:
+    from collections.abc import Sequence
+
+    from PIL import Image
+
+    from src.ingestion.vision_pipeline import run_vision_pipeline
+
+    assert detect_runtime_gpu_label("Colab-L4-24GB") == "Colab-L4-24GB"
+    auto_label = detect_runtime_gpu_label("auto")
+    assert isinstance(auto_label, str) and len(auto_label) > 0
+
+    img_path = tmp_path / "p1.png"
+    Image.new("RGB", (280, 280), color="white").save(img_path)
+    seen_batches: list[int] = []
+
+    class _DummyVisionEncoder:
+        recommended_batch_size = 2
+
+        def encode_images(
+            self, image_paths: Sequence[Path], *, batch_size: int = 4
+        ) -> list[list[list[float]]]:
+            seen_batches.append(batch_size)
+            return [[[1.0] + [0.0] * (COLPALI_EMBEDDING_DIM - 1)] for _ in image_paths]
+
+        def encode_queries(
+            self, queries: Sequence[str], *, batch_size: int = 8
+        ) -> list[list[list[float]]]:
+            return [[[1.0] + [0.0] * (COLPALI_EMBEDDING_DIM - 1)] for _ in queries]
+
+        def peak_vram_gib(self) -> float:
+            return 9.5
+
+    mgr = QdrantManager(url=":memory:")
+    stats = run_vision_pipeline(
+        [
+            {
+                "record_id": f"rec_{i}",
+                "doc_id": "VNM_2024",
+                "company_ticker": "VNM",
+                "fiscal_year": 2024,
+                "page_num": i + 1,
+                "image_path": str(img_path),
+                "table_complexity": "nested_or_scanned",
+            }
+            for i in range(3)
+        ],
+        qdrant=mgr,
+        encoder=_DummyVisionEncoder(),
+        recreate_collection=True,
+        batch_size=None,
+    )
+    assert seen_batches == [2, 2]
+    assert stats["pages_indexed"] == 3
+    assert stats["peak_vram_gib"] == pytest.approx(9.5)
