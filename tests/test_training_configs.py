@@ -951,7 +951,62 @@ def test_colab_phase3_notebooks_parse_valid_python_and_lock_contracts() -> None:
         assert '"min_pixels":200704,"max_pixels":1003520' in joined
         assert "--max-num-seqs" in joined and "32" in joined
         assert "--gpu-memory-utilization" in joined and "0.90" in joined
+        assert "'--dtype', 'half'" in joined
 
     # Ensure broken `from llmcompressor.utils import load_context` never returns
     mq_src = (repo_root / "src" / "training" / "merge_and_quantize.py").read_text(encoding="utf-8")
     assert "load_context" not in mq_src
+
+
+def test_t4_fp16_amp_guard_casts_trainable_bf16_to_fp32_and_frozen_bf16_to_fp16() -> None:
+    class _FakeDtypeMod:
+        float32 = "fp32"
+        float16 = "fp16"
+        bfloat16 = "bf16"
+
+    class _FakeTensor:
+        def __init__(self, dtype: str, requires_grad: bool = False) -> None:
+            self.dtype = dtype
+            self.requires_grad = requires_grad
+            self.data = self
+
+        def to(self, target_dtype: str) -> _FakeTensor:
+            self.dtype = target_dtype
+            return self
+
+    class _FakeModel:
+        def __init__(self) -> None:
+            self._params = [
+                _FakeTensor("bf16", requires_grad=True),
+                _FakeTensor("fp16", requires_grad=True),
+                _FakeTensor("bf16", requires_grad=False),
+                _FakeTensor("uint8", requires_grad=False),
+            ]
+            self._bufs = [_FakeTensor("bf16", requires_grad=False)]
+
+        def parameters(self) -> list[_FakeTensor]:
+            return self._params
+
+        def buffers(self) -> list[_FakeTensor]:
+            return self._bufs
+
+    m = _FakeModel()
+    stats = train_sft.ensure_amp_compatible_param_dtypes(m, fp16=True, dtype_module=_FakeDtypeMod)
+    assert stats == {
+        "trainable_cast_fp32": 2,
+        "frozen_bf16_cast_fp16": 1,
+        "buffers_bf16_cast_fp16": 1,
+    }
+    assert m._params[0].dtype == "fp32"
+    assert m._params[1].dtype == "fp32"
+    assert m._params[2].dtype == "fp16"
+    assert m._params[3].dtype == "uint8"
+    assert m._bufs[0].dtype == "fp16"
+
+    # When fp16=False (L4 BF16 mode), tensors remain untouched
+    m_l4 = _FakeModel()
+    stats_l4 = train_sft.ensure_amp_compatible_param_dtypes(
+        m_l4, fp16=False, dtype_module=_FakeDtypeMod
+    )
+    assert stats_l4["trainable_cast_fp32"] == 0
+    assert m_l4._params[0].dtype == "bf16"

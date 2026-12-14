@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import inspect
 import json
+import os
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -42,6 +43,68 @@ def assert_has_trainable_parameters(model: Any, *, context: str = "model") -> in
             "Check LoRA adapter initialization / `is_trainable=True`."
         )
     return trainable
+
+
+def ensure_amp_compatible_param_dtypes(
+    model: Any,
+    *,
+    fp16: bool,
+    dtype_module: Any | None = None,
+) -> dict[str, int]:
+    """Ensure Turing T4 (`fp16=True` + GradScaler) has zero BFloat16/FP16 trainable weights.
+
+    PyTorch's `GradScaler.unscale_` raises `NotImplementedError` on `bfloat16` gradients and
+    `ValueError` on `float16` gradients; trainable LoRA parameters MUST be `float32` while
+    any frozen `bfloat16` parameters/buffers are cast to `float16` for cc < 8.0 GPUs.
+    """
+    if not fp16:
+        return {"trainable_cast_fp32": 0, "frozen_bf16_cast_fp16": 0, "buffers_bf16_cast_fp16": 0}
+
+    mod: Any = dtype_module
+    if mod is None:
+        import torch as _torch  # type: ignore[import-not-found]
+
+        mod = _torch
+
+    fp32_dt = mod.float32
+    fp16_dt = mod.float16
+    bf16_dt = mod.bfloat16
+
+    trainable_cast = 0
+    frozen_cast = 0
+    buffers_cast = 0
+
+    for p in model.parameters():
+        p_dtype = getattr(p, "dtype", None)
+        if getattr(p, "requires_grad", False):
+            if p_dtype in (bf16_dt, fp16_dt):
+                p.data = p.data.to(fp32_dt)
+                trainable_cast += 1
+        elif p_dtype == bf16_dt:
+            p.data = p.data.to(fp16_dt)
+            frozen_cast += 1
+
+    if hasattr(model, "buffers"):
+        for buf in model.buffers():
+            if getattr(buf, "dtype", None) == bf16_dt:
+                buf.data = buf.data.to(fp16_dt)
+                buffers_cast += 1
+
+    bad_trainable = [
+        getattr(p, "dtype", None)
+        for p in model.parameters()
+        if getattr(p, "requires_grad", False) and getattr(p, "dtype", None) in (bf16_dt, fp16_dt)
+    ]
+    if bad_trainable:
+        raise RuntimeError(
+            f"Found {len(bad_trainable)} trainable non-FP32 params under fp16 GradScaler: "
+            f"{bad_trainable[:3]}"
+        )
+    return {
+        "trainable_cast_fp32": trainable_cast,
+        "frozen_bf16_cast_fp16": frozen_cast,
+        "buffers_bf16_cast_fp16": buffers_cast,
+    }
 
 
 def stamp_preprocessor_pixel_config(export_dir: Path) -> None:
@@ -297,13 +360,20 @@ def main() -> None:
     gpu_cfg = resolve_training_gpu_config(min_vram_gb=12.0)
     hf_token = resolve_hf_token(required=False)
 
-    # Lazy GPU-only imports so CPU test environments remain 100% PyTorch-free
-    from trl import SFTConfig, SFTTrainer  # type: ignore[import-not-found]
-    from unsloth import FastVisionModel  # type: ignore[import-not-found]
-    from unsloth.trainer import UnslothVisionDataCollator  # type: ignore[import-not-found]
+    if gpu_cfg.fp16:
+        # Prevent Unsloth BF16 stochastic rounding on Turing T4 (cc 7.5 lacks native BF16)
+        os.environ["UNSLOTH_BF16_STOCHASTIC_ROUNDING"] = "0"
 
+    # Lazy GPU-only imports: `unsloth` MUST be imported before `trl`/`transformers`/`peft`!
+    from unsloth import FastVisionModel  # type: ignore[import-not-found]  # noqa: I001
+    from unsloth.trainer import UnslothVisionDataCollator  # type: ignore[import-not-found]
+    import torch
+    from trl import SFTConfig, SFTTrainer  # type: ignore[import-not-found]
+
+    load_dtype = torch.bfloat16 if gpu_cfg.bf16 else torch.float16
     model, tokenizer = FastVisionModel.from_pretrained(
         model_id,
+        dtype=load_dtype,
         load_in_4bit=True,
         use_gradient_checkpointing="unsloth",
         token=hf_token,
@@ -324,6 +394,9 @@ def main() -> None:
         loftq_config=None,
     )
     FastVisionModel.for_training(model)
+    dtype_cast_stats = ensure_amp_compatible_param_dtypes(model, fp16=gpu_cfg.fp16)
+    if gpu_cfg.fp16:
+        print(f"[T4 FP16 AMP Guard] {dtype_cast_stats}", flush=True)
     trainable_params = assert_has_trainable_parameters(model, context="Unsloth Vision SFT")
 
     train_dataset = LazyVisionSftDataset(sft_records)

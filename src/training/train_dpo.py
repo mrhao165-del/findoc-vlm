@@ -6,6 +6,7 @@ import argparse
 import importlib.util
 import inspect
 import json
+import os
 from pathlib import Path
 from typing import Any, Literal
 
@@ -35,6 +36,7 @@ from src.training.train_sft import (
     LazyVisionSftDataset,
     assert_has_trainable_parameters,
     build_sft_trainer_kwargs,
+    ensure_amp_compatible_param_dtypes,
     stamp_preprocessor_pixel_config,
     verify_assistant_only_loss_mask,
 )
@@ -378,13 +380,19 @@ def main() -> None:
         ]
         rft_ds = LazyVisionSftDataset(rft_records)
 
-        from trl import SFTConfig, SFTTrainer  # type: ignore[import-not-found]
-        from unsloth import FastVisionModel  # type: ignore[import-not-found]
+        if gpu_cfg.fp16:
+            os.environ["UNSLOTH_BF16_STOCHASTIC_ROUNDING"] = "0"
+
+        from unsloth import FastVisionModel  # type: ignore[import-not-found]  # noqa: I001
         from unsloth.trainer import UnslothVisionDataCollator  # type: ignore[import-not-found]
+        import torch  # type: ignore[import-not-found]
+        from trl import SFTConfig, SFTTrainer  # type: ignore[import-not-found]
 
         rft_base = args.base_model or UNSLOTH_QWEN25_VL_MODELS[args.model_size]
+        load_dtype = torch.bfloat16 if gpu_cfg.bf16 else torch.float16
         model, tokenizer = FastVisionModel.from_pretrained(
             str(args.sft_adapter) if args.sft_adapter is not None else rft_base,
+            dtype=load_dtype,
             load_in_4bit=True,
             use_gradient_checkpointing="unsloth",
             token=hf_token,
@@ -408,6 +416,7 @@ def main() -> None:
                 if "lora_" in name:
                     param.requires_grad = True
         FastVisionModel.for_training(model)
+        ensure_amp_compatible_param_dtypes(model, fp16=gpu_cfg.fp16)
         trainable_params = assert_has_trainable_parameters(model, context="Unsloth Vision RFT")
         collator = UnslothVisionDataCollator(
             model,
@@ -473,18 +482,22 @@ def main() -> None:
             }
         ).cast_column("images", Sequence(HFImage()))
 
-        from trl import DPOConfig, DPOTrainer
-
         model_adapter_name: str | None = None
         ref_adapter_name: str | None = None
         active_save_adapter = None
 
         if args.backend == "unsloth":
-            from unsloth import FastVisionModel
+            if gpu_cfg.fp16:
+                os.environ["UNSLOTH_BF16_STOCHASTIC_ROUNDING"] = "0"
+            from unsloth import FastVisionModel  # noqa: I001
+            import torch
+            from trl import DPOConfig, DPOTrainer
 
             # Do NOT call text-only `PatchDPOTrainer()` on Qwen2.5-VL; it breaks `image_grid_thw`
+            load_dtype = torch.bfloat16 if gpu_cfg.bf16 else torch.float16
             model, processor = FastVisionModel.from_pretrained(
                 model_source,
+                dtype=load_dtype,
                 load_in_4bit=True,
                 use_gradient_checkpointing="unsloth",
                 token=hf_token,
@@ -508,11 +521,12 @@ def main() -> None:
                     if "lora_" in name:
                         param.requires_grad = True
             FastVisionModel.for_training(model)
+            ensure_amp_compatible_param_dtypes(model, fp16=gpu_cfg.fp16)
             trainable_params = assert_has_trainable_parameters(
                 model, context="Unsloth Vision DPO"
             )
         else:
-            import torch  # type: ignore[import-not-found]
+            import torch
             from peft import (  # type: ignore[import-not-found]
                 LoraConfig,
                 PeftModel,
@@ -524,6 +538,7 @@ def main() -> None:
                 BitsAndBytesConfig,
                 Qwen2_5_VLForConditionalGeneration,
             )
+            from trl import DPOConfig, DPOTrainer
 
             base_id = args.base_model or tok_repo
             compute_dtype = torch.bfloat16 if gpu_cfg.bf16 else torch.float16
@@ -535,6 +550,7 @@ def main() -> None:
             )
             base_model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
                 base_id,
+                torch_dtype=compute_dtype,
                 quantization_config=bnb_cfg,
                 attn_implementation="sdpa",
                 device_map="auto",
@@ -590,6 +606,7 @@ def main() -> None:
                     task_type="CAUSAL_LM",
                 )
                 model = get_peft_model(base_model, lora_cfg)
+            ensure_amp_compatible_param_dtypes(model, fp16=gpu_cfg.fp16)
             trainable_params = assert_has_trainable_parameters(
                 model, context="PEFT+TRL Vision DPO"
             )
@@ -618,7 +635,7 @@ def main() -> None:
                 "remove_unused_columns": False,
                 "report_to": "none",
             },
-            enable_liger=not args.no_liger,
+            enable_liger=(not args.no_liger and gpu_cfg.bf16),
             model_adapter_name=model_adapter_name,
             ref_adapter_name=ref_adapter_name,
         )
