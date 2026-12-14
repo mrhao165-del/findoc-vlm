@@ -430,3 +430,32 @@ def test_detect_runtime_gpu_and_vision_batch_auto_selection(tmp_path: Path) -> N
     assert seen_batches == [2, 2]
     assert stats["pages_indexed"] == 3
     assert stats["peak_vram_gib"] == pytest.approx(9.5)
+
+
+def test_strip_zero_pad_vectors_and_resolve_local_processor(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import huggingface_hub
+
+    from src.ingestion.vision_pipeline import (
+        _strip_zero_pad_vectors,
+        resolve_local_processor_source,
+    )
+
+    assert _strip_zero_pad_vectors([[0.0, 0.0], [0.5, -0.5], [0.0, 0.0]]) == [[0.5, -0.5]]
+    assert _strip_zero_pad_vectors([[0.0, 0.0], [0.0, 0.0]]) == [[0.0, 0.0], [0.0, 0.0]]
+    assert _strip_zero_pad_vectors([]) == []
+
+    assert resolve_local_processor_source(str(tmp_path)) == str(tmp_path)
+
+    captured: dict[str, object] = {}
+
+    def _fake_snapshot(repo_id: str, **kwargs: object) -> str:
+        captured["repo_id"] = repo_id
+        captured["ignore_patterns"] = kwargs.get("ignore_patterns")
+        return "/tmp/fake-colqwen2-snap"
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", _fake_snapshot)
+    assert resolve_local_processor_source("vidore/colqwen2-v1.0") == "/tmp/fake-colqwen2-snap"
+    assert captured["repo_id"] == "vidore/colqwen2-v1.0"
+    assert captured["ignore_patterns"] == ["*.safetensors", "*.bin", "*.pt"]

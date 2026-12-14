@@ -286,6 +286,7 @@ def main() -> None:
     json_path = out_dir / "phase2_ablation.json"
     md_path = out_dir / "phase2_ablation.md"
 
+    resolved_gpu = detect_runtime_gpu_label(args.gpu_type)
     pipelines_out: dict[str, dict[str, Any]] = {}
     if not args.no_merge and json_path.exists():
         try:
@@ -324,6 +325,7 @@ def main() -> None:
 
         eval_res = _evaluate_queries(queries=queries, search_fn=_search_ocr)
         pipelines_out["ocr"] = {
+            "runtime_gpu": resolved_gpu,
             "index_stats": index_stats,
             "eval_metrics": eval_res,
             "index_ram_mb": measure_container_ram_mb(args.container_name),
@@ -360,13 +362,13 @@ def main() -> None:
         eval_res = _evaluate_queries(queries=queries, search_fn=_search_vision)
         pipelines_out["vision"] = {
             "vision_model": args.vision_model,
+            "runtime_gpu": resolved_gpu,
             "index_stats": index_stats,
             "eval_metrics": eval_res,
             "index_ram_mb": measure_container_ram_mb(args.container_name),
             "peak_gpu_vram_gib": v_encoder.peak_vram_gib(),
         }
 
-    resolved_gpu = detect_runtime_gpu_label(args.gpu_type)
     prov = build_provenance(
         mode=args.mode,
         gpu_type=resolved_gpu,

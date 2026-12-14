@@ -119,6 +119,7 @@ class DoclingOcrExtractor:
             from docling.datamodel.base_models import InputFormat  # type: ignore[import-not-found]
             from docling.datamodel.pipeline_options import (  # type: ignore[import-not-found]
                 PdfPipelineOptions,
+                RapidOcrOptions,
             )
             from docling.document_converter import (  # type: ignore[import-not-found]
                 DocumentConverter,
@@ -131,7 +132,11 @@ class DoclingOcrExtractor:
                 "Run Pipeline A using `.venv-docling` (local) or `/content/venv-docling` (Colab)."
             ) from exc
 
-        pipe_opts = PdfPipelineOptions(do_ocr=True, do_table_structure=True)
+        pipe_opts = PdfPipelineOptions(
+            do_ocr=True,
+            do_table_structure=True,
+            ocr_options=RapidOcrOptions(rapidocr_params={"Global.log_level": "error"}),
+        )
         logging.getLogger("RapidOCR").setLevel(logging.ERROR)
         logging.getLogger("rapidocr").setLevel(logging.ERROR)
         logging.getLogger("docling.models.stages.ocr.rapid_ocr_model").setLevel(logging.ERROR)

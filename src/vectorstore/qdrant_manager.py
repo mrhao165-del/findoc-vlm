@@ -541,13 +541,13 @@ class QdrantManager:
         if api_key:
             headers["api-key"] = api_key
         with (
-            httpx.Client(timeout=300.0) as http,
+            httpx.Client(timeout=600.0) as http,
             http.stream("GET", snap_url, headers=headers) as r,
         ):
             r.raise_for_status()
             tmp = dest.with_suffix(".snapshot.tmp")
             with tmp.open("wb") as fh:
-                for chunk in r.iter_bytes(chunk_size=1_048_576):
+                for chunk in r.iter_bytes(chunk_size=4_194_304):
                     fh.write(chunk)
             tmp.replace(dest)
         return dest

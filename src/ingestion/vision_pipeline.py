@@ -16,6 +16,28 @@ from src.vectorstore.qdrant_manager import QdrantManager, VisionPagePayload, Vis
 DEFAULT_VISION_MODEL = "vidore/colqwen2-v1.0"
 
 
+def resolve_local_processor_source(model_name: str) -> str:
+    """Resolve processor files locally to avoid transformers 4.57 double-`.jinja` bug."""
+    if Path(model_name).is_dir():
+        return model_name
+    from huggingface_hub import snapshot_download
+
+    return str(
+        snapshot_download(
+            model_name,
+            ignore_patterns=["*.safetensors", "*.bin", "*.pt"],
+        )
+    )
+
+
+def _strip_zero_pad_vectors(rows: list[list[float]], *, eps: float = 1e-6) -> list[list[float]]:
+    """Drop all-zero padding vectors from padded batches while guaranteeing non-empty output."""
+    if not rows:
+        return rows
+    kept = [vec for vec in rows if sum(abs(x) for x in vec) > eps]
+    return kept if kept else rows
+
+
 class VisionEncoder(Protocol):
     """Minimal protocol for multi-vector Vision encoders (`ColPaliVisionEncoder`)."""
 
@@ -105,7 +127,8 @@ class ColPaliVisionEncoder:
             torch_dtype=self.dtype,
             device_map=self.device,
         ).eval()
-        self.processor = proc_cls.from_pretrained(model_name)
+        proc_source = resolve_local_processor_source(model_name)
+        self.processor = proc_cls.from_pretrained(proc_source)
 
     def _encode_image_batch(self, batch_paths: Sequence[Path]) -> list[list[list[float]]]:
         pil_images: list[Image.Image] = []
@@ -124,7 +147,7 @@ class ColPaliVisionEncoder:
             with self._torch.no_grad():
                 emb = self.model(**batch_inputs)
             emb_cpu = emb.detach().to(dtype=self._torch.float32, device="cpu")
-            return [item.tolist() for item in emb_cpu]
+            return [_strip_zero_pad_vectors(item.tolist()) for item in emb_cpu]
         finally:
             del batch_inputs, emb
             for im in pil_images:
@@ -156,12 +179,17 @@ class ColPaliVisionEncoder:
         results: list[list[list[float]]] = []
         for start in range(0, len(queries), batch_size):
             batch_q = list(queries[start : start + batch_size])
-            batch_inputs = self.processor.process_queries(batch_q).to(self.device)
-            with self._torch.no_grad():
-                emb = self.model(**batch_inputs)
-            emb_cpu = emb.detach().to(dtype=self._torch.float32, device="cpu")
-            for item in emb_cpu:
-                results.append(item.tolist())
+            batch_inputs: Any = None
+            emb: Any = None
+            try:
+                batch_inputs = self.processor.process_queries(batch_q).to(self.device)
+                with self._torch.no_grad():
+                    emb = self.model(**batch_inputs)
+                emb_cpu = emb.detach().to(dtype=self._torch.float32, device="cpu")
+                for item in emb_cpu:
+                    results.append(_strip_zero_pad_vectors(item.tolist()))
+            finally:
+                del batch_inputs, emb
         return results
 
     def peak_vram_gib(self) -> float:
