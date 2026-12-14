@@ -257,6 +257,7 @@ def main() -> None:
     parser.add_argument("--ocr-engine", choices=["auto", "docling", "paddle"], default="auto")
     parser.add_argument("--vision-model", type=str, default=DEFAULT_VISION_MODEL)
     parser.add_argument("--vision-batch-size", type=int, default=None)
+    parser.add_argument("--reuse-vision-index", action="store_true")
     parser.add_argument("--ocr-collection", type=str, default=QDRANT_OCR_COLLECTION)
     parser.add_argument("--vision-collection", type=str, default=QDRANT_VISION_COLLECTION)
     parser.add_argument("--sync-dir", type=Path, default=None)
@@ -342,6 +343,7 @@ def main() -> None:
             quantization="binary",
             recreate_collection=True,
             batch_size=args.vision_batch_size,
+            reuse_existing=args.reuse_vision_index,
             export_snapshot_dir=args.export_snapshot_dir,
         )
         qdrant.wait_for_collection_green(args.vision_collection)

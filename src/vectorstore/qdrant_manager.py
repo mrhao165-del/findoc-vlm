@@ -117,7 +117,7 @@ def build_ocr_collection_kwargs(
 def build_vision_collection_kwargs(
     *,
     quantization: VisionQuantization = "binary",
-    m: int = 16,
+    m: int = 0,
     ef_construct: int = 128,
 ) -> dict[str, Any]:
     """Build Qdrant `create_collection` kwargs for ColPali/ColQwen2 MaxSim multi-vectors."""
@@ -331,7 +331,7 @@ class QdrantManager:
         *,
         collection_name: str = QDRANT_VISION_COLLECTION,
         quantization: VisionQuantization = "binary",
-        m: int = 16,
+        m: int = 0,
         ef_construct: int = 128,
         recreate: bool = False,
     ) -> None:
@@ -343,6 +343,15 @@ class QdrantManager:
             )
             self.client.create_collection(collection_name=collection_name, **kwargs)
             self._ensure_vision_indexes(collection_name)
+
+    def disable_hnsw_for_multivector(self, collection_name: str) -> None:
+        """Disable HNSW graph build (`m=0`) on multi-vector collections using Binary SIMD scan."""
+        if self._is_in_memory:
+            return
+        self.client.update_collection(
+            collection_name=collection_name,
+            hnsw_config=models.HnswConfigDiff(m=0),
+        )
 
     def _create_indexes(
         self, collection_name: str, fields: Sequence[tuple[str, models.PayloadSchemaType]]

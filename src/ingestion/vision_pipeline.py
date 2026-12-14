@@ -205,9 +205,33 @@ def run_vision_pipeline(
     quantization: VisionQuantization = "binary",
     recreate_collection: bool = False,
     batch_size: int | None = None,
+    reuse_existing: bool = False,
     export_snapshot_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Encode 150 DPI page images with ColQwen2/ColPali and upsert to Qdrant `MaxSim`."""
+    if (
+        reuse_existing
+        and qdrant.client.collection_exists(collection_name)
+        and qdrant.count_points(collection_name) == len(records)
+    ):
+        qdrant.disable_hnsw_for_multivector(collection_name)
+        print(
+            f"[Pipeline B Vision] Reusing existing {len(records)} indexed pages "
+            f"in '{collection_name}' (HNSW m=0).",
+            flush=True,
+        )
+        qdrant.wait_for_collection_green(collection_name, timeout_s=600.0)
+        reused_snap: str | None = None
+        if export_snapshot_dir is not None:
+            snap = qdrant.create_and_download_snapshot(collection_name, export_snapshot_dir)
+            reused_snap = str(snap)
+        return {
+            "pages_indexed": len(records),
+            "reused_existing_index": True,
+            "peak_vram_gib": encoder.peak_vram_gib(),
+            "snapshot_path": reused_snap,
+        }
+
     qdrant.ensure_vision_collection(
         collection_name=collection_name,
         quantization=quantization,

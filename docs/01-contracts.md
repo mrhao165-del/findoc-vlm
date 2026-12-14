@@ -241,6 +241,7 @@ class NormalizedQuery(BaseModel):
 
 ### 5.2 Collection B — Pipeline B (`findoc_vision_pages`)
 - **Vector:** Multi-vector (`ColPali` / `ColQwen2`), `size = 128`, `distance = Cosine`, `multivector_config = MultiVectorConfig(comparator=MultiVectorComparator.MAX_SIM)`.
+- **HNSW Config:** `m = 0` (disabled for 1K–3K page multi-vector late-interaction; paired with `BinaryQuantization(always_ram=True)` SIMD scan + rescore to eliminate multi-vector HNSW build timeouts while keeping exact binary MaxSim recall).
 - **Quantization:** `BinaryQuantization(always_ram=True)` (default for Phase 2 & Production to keep 1K–3K pages under ~50 MB RAM; rescore enabled).
 - **Payload Storage:** `on_disk_payload = True`
 - **Mandatory Payload Fields + Indexes:**

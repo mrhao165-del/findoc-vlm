@@ -79,6 +79,7 @@ def test_qdrant_collection_contracts_enforce_on_disk_payload_and_quantization() 
         vision_cfg["vectors_config"].multivector_config.comparator
         == models.MultiVectorComparator.MAX_SIM
     )
+    assert vision_cfg["hnsw_config"].m == 0
     assert isinstance(vision_cfg["quantization_config"], models.BinaryQuantization)
 
 
@@ -409,27 +410,41 @@ def test_detect_runtime_gpu_and_vision_batch_auto_selection(tmp_path: Path) -> N
             return 9.5
 
     mgr = QdrantManager(url=":memory:")
+    records = [
+        {
+            "record_id": f"rec_{i}",
+            "doc_id": "VNM_2024",
+            "company_ticker": "VNM",
+            "fiscal_year": 2024,
+            "page_num": i + 1,
+            "image_path": str(img_path),
+            "table_complexity": "nested_or_scanned",
+        }
+        for i in range(3)
+    ]
+    dummy_enc = _DummyVisionEncoder()
     stats = run_vision_pipeline(
-        [
-            {
-                "record_id": f"rec_{i}",
-                "doc_id": "VNM_2024",
-                "company_ticker": "VNM",
-                "fiscal_year": 2024,
-                "page_num": i + 1,
-                "image_path": str(img_path),
-                "table_complexity": "nested_or_scanned",
-            }
-            for i in range(3)
-        ],
+        records,
         qdrant=mgr,
-        encoder=_DummyVisionEncoder(),
+        encoder=dummy_enc,
         recreate_collection=True,
         batch_size=None,
     )
     assert seen_batches == [2, 2]
     assert stats["pages_indexed"] == 3
     assert stats["peak_vram_gib"] == pytest.approx(9.5)
+
+    reused_stats = run_vision_pipeline(
+        records,
+        qdrant=mgr,
+        encoder=dummy_enc,
+        recreate_collection=True,
+        batch_size=None,
+        reuse_existing=True,
+    )
+    assert seen_batches == [2, 2]
+    assert reused_stats["reused_existing_index"] is True
+    assert reused_stats["pages_indexed"] == 3
 
 
 def test_strip_zero_pad_vectors_and_resolve_local_processor(
