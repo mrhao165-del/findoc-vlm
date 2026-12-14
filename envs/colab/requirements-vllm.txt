@@ -1,12 +1,19 @@
-# Google Colab Pro L4 (24 GB) — Phase 3 Pure localhost vLLM Serving Benchmark & Phase 4 Tunnel
-# Install on Colab with: uv pip install --system -r envs/colab/requirements-vllm.txt
+# Google Colab Pro L4 (24 GB) — Phase 3 Pure localhost vLLM Serving & Table 1/2 Benchmarks
+# Install into isolated /content/venv-vllm.
 # Launch with exact pixel parity flags from src/contracts/constants.py:
-#   --mm-processor-kwargs '{"min_pixels": 200704, "max_pixels": 1003520}'
+#   --mm-processor-kwargs '{"min_pixels":200704,"max_pixels":1003520}'
+#   --limit-mm-per-prompt '{"image":1}' --max-num-seqs 32 --gpu-memory-utilization 0.90
 vllm>=0.8.0,<1.0.0
 qwen-vl-utils>=0.0.10,<1.0.0
 openai>=1.58.0,<2.0.0
 httpx>=0.27.0,<1.0.0
 pydantic>=2.9.0,<3.0.0
 pillow>=10.4.0,<12.0.0
+datasets>=3.1.0,<4.0.0
+huggingface_hub>=0.26.0,<1.0.0
+tokenizers>=0.20.0,<1.0.0
+pypdfium2>=4.30.0,<5.0.0
 mlflow>=2.17.0,<3.0.0
 apted>=1.0.3,<2.0.0
+python-dotenv>=1.0.0,<2.0.0
+google-genai>=1.0.0,<2.0.0

@@ -19,6 +19,9 @@ from src.contracts.provenance import (
     build_provenance,
     resolve_mlflow_tracking_uri,
 )
+from src.contracts.provenance import (
+    detect_runtime_gpu_label as _shared_detect_gpu_label,
+)
 from src.ingestion.ocr_pipeline import build_dense_encoder, run_ocr_pipeline
 from src.ingestion.vision_pipeline import (
     DEFAULT_VISION_MODEL,
@@ -69,20 +72,8 @@ def _read_encoder_peak_vram_gib(encoder: Any) -> float:
 
 
 def detect_runtime_gpu_label(requested: str) -> str:
-    """Resolve `auto` GPU provenance label via CUDA device properties when available."""
-    if requested.strip().lower() != "auto":
-        return requested
-    try:
-        import torch  # type: ignore[import-not-found]
-
-        if torch.cuda.is_available():
-            props = torch.cuda.get_device_properties(0)
-            vram_gb = max(1, round(props.total_memory / float(1024**3)))
-            name_clean = "-".join(str(props.name).split())
-            return f"{name_clean}-{vram_gb}GB"
-    except ImportError:
-        pass
-    return "CPU-Docling"
+    """Resolve `auto` GPU provenance label via shared CUDA device detector."""
+    return _shared_detect_gpu_label(requested, fallback_cpu_label="CPU-Docling")
 
 
 def _percentile(values: Sequence[float], pct: float) -> float:

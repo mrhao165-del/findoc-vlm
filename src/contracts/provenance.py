@@ -15,6 +15,45 @@ from src.contracts.constants import IMAGE_DPI, VLM_MAX_PIXELS, VLM_MIN_PIXELS
 RunMode = Literal["smoke", "full"]
 
 
+def normalize_cross_platform_path(raw_path: str | Path) -> Path:
+    """Resolve manifests containing Windows backslashes cleanly on Linux Colab."""
+    return Path(str(raw_path).replace("\\", "/"))
+
+
+def detect_runtime_gpu_label(requested: str, *, fallback_cpu_label: str = "CPU") -> str:
+    """Resolve `auto` GPU provenance label via CUDA device properties or `nvidia-smi`."""
+    if requested.strip().lower() != "auto":
+        return requested
+    try:
+        import torch  # type: ignore[import-not-found]
+
+        if torch.cuda.is_available():
+            props = torch.cuda.get_device_properties(0)
+            vram_gb = max(1, round(props.total_memory / float(1024**3)))
+            name_clean = "-".join(str(props.name).split())
+            return f"{name_clean}-{vram_gb}GB"
+    except ImportError:
+        pass
+    try:
+        proc = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"],
+            capture_output=True,
+            text=True,
+            timeout=2,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            first_line = proc.stdout.strip().splitlines()[0]
+            parts = [p.strip() for p in first_line.split(",")]
+            if len(parts) >= 2:
+                name_clean = "-".join(parts[0].split())
+                vram_gb = max(1, round(float(parts[1]) / 1024.0))
+                return f"{name_clean}-{vram_gb}GB"
+    except (OSError, subprocess.SubprocessError, ValueError):
+        pass
+    return fallback_cpu_label
+
+
 class ReportProvenance(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -37,6 +76,19 @@ class BenchmarkReport(BaseModel):
     metrics: dict[str, Any] = Field(default_factory=dict)
 
 
+def _is_non_report_dirty_line(line: str) -> bool:
+    """Ignore newly written `reports/` artifacts so sequential benchmarks stay `git_dirty=False`."""
+    stripped = line.strip()
+    if not stripped:
+        return False
+    # `git status --porcelain` format: `XY path` or `XY orig -> new`
+    path_part = stripped[2:].strip() if len(stripped) > 2 else stripped
+    if " -> " in path_part:
+        path_part = path_part.split(" -> ", 1)[1].strip()
+    norm = path_part.strip('"').replace("\\", "/")
+    return not (norm == "reports" or norm.startswith("reports/"))
+
+
 def _git_info(repo_root: Path) -> tuple[str, bool]:
     try:
         sha = subprocess.check_output(
@@ -50,8 +102,9 @@ def _git_info(repo_root: Path) -> tuple[str, bool]:
             cwd=repo_root,
             stderr=subprocess.DEVNULL,
             text=True,
-        ).strip()
-        return sha or "unknown", bool(porcelain)
+        )
+        is_dirty = any(_is_non_report_dirty_line(ln) for ln in porcelain.splitlines())
+        return sha or "unknown", is_dirty
     except (subprocess.SubprocessError, OSError):
         return "unknown", True
 
@@ -97,4 +150,7 @@ def resolve_mlflow_tracking_uri(repo_root: Path) -> tuple[str, bool]:
         # mlflow>=3.18 requires explicit opt-in for local file-store URIs
         os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
         return local_dir.as_uri(), True
+    if raw.lower().startswith("file:"):
+        os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
+        return raw, True
     return raw, False

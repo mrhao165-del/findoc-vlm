@@ -12,6 +12,7 @@ from typing import Any, Literal, Protocol
 
 from src.contracts.api_cache import compute_file_sha256
 from src.contracts.constants import QDRANT_OCR_COLLECTION
+from src.contracts.provenance import normalize_cross_platform_path as normalize_cross_platform_path
 from src.ingestion.table_chunker import chunk_markdown_table_aware
 from src.vectorstore.qdrant_manager import OcrChunkPayload, OcrQuantization, QdrantManager
 
@@ -94,11 +95,6 @@ def build_dense_encoder(mode: DenseEncoderMode = "auto") -> DenseTextEncoder:
     from src.vectorstore.bge_onnx_encoder import BgeM3OnnxEncoder
 
     return BgeM3OnnxEncoder()
-
-
-def normalize_cross_platform_path(raw_path: str | Path) -> Path:
-    """Resolve manifests containing Windows backslashes cleanly on Linux Colab."""
-    return Path(str(raw_path).replace("\\", "/"))
 
 
 class DoclingOcrExtractor:

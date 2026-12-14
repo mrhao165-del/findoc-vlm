@@ -8,6 +8,7 @@ import json
 import os
 import time
 import warnings
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Literal
 
@@ -33,7 +34,13 @@ from src.contracts.financial import (
     to_strict_json_schema,
     vllm_response_format,
 )
-from src.contracts.provenance import BenchmarkReport, build_provenance, resolve_mlflow_tracking_uri
+from src.contracts.provenance import (
+    BenchmarkReport,
+    build_provenance,
+    detect_runtime_gpu_label,
+    normalize_cross_platform_path,
+    resolve_mlflow_tracking_uri,
+)
 from src.eval.metrics import (
     AggregateEvalMetrics,
     SampleEvalResult,
@@ -206,14 +213,16 @@ def _call_vllm_single(
     model: str,
     image_path: Path,
     constrained: bool,
-    timeout_s: float = 60.0,
+    max_tokens: int = 4096,
+    timeout_s: float = 300.0,
+    http_client: httpx.Client | None = None,
 ) -> tuple[str, int, int, float]:
     b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
     mime_type = "image/png" if image_path.suffix.lower() == ".png" else "image/jpeg"
     payload: dict[str, Any] = {
         "model": model,
         "temperature": 0.0,
-        "max_tokens": 2048,
+        "max_tokens": max_tokens,
         "messages": [
             {
                 "role": "user",
@@ -229,20 +238,81 @@ def _call_vllm_single(
 
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
     endpoint = base_url.rstrip("/") + "/chat/completions"
-    t0 = time.perf_counter()
-    with httpx.Client(timeout=timeout_s) as http:
-        resp = http.post(endpoint, json=payload, headers=headers)
-        resp.raise_for_status()
-        data = resp.json()
-    elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    text = str(data["choices"][0]["message"]["content"] or "")
-    usage = data.get("usage", {})
-    return (
-        text,
-        int(usage.get("prompt_tokens", 0) or 0),
-        int(usage.get("completion_tokens", 0) or 0),
-        elapsed_ms,
-    )
+
+    last_err: Exception | None = None
+    for attempt in range(3):
+        t0 = time.perf_counter()
+        try:
+            if http_client is not None:
+                resp = http_client.post(endpoint, json=payload, headers=headers)
+            else:
+                with httpx.Client(timeout=timeout_s) as owned_client:
+                    resp = owned_client.post(endpoint, json=payload, headers=headers)
+            resp.raise_for_status()
+            data = resp.json()
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            text = str(data["choices"][0]["message"]["content"] or "")
+            usage = data.get("usage", {})
+            return (
+                text,
+                int(usage.get("prompt_tokens", 0) or 0),
+                int(usage.get("completion_tokens", 0) or 0),
+                elapsed_ms,
+            )
+        except httpx.HTTPStatusError as exc:
+            last_err = exc
+            if exc.response.status_code < 500 or attempt == 2:
+                raise
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            last_err = exc
+            if attempt == 2:
+                raise
+        time.sleep(float(1 << attempt))
+    raise RuntimeError(f"vLLM call failed after retries for {image_path}: {last_err}")
+
+
+def _validate_eval_image(img_path: Path) -> tuple[int, int]:
+    if not img_path.exists():
+        raise FileNotFoundError(f"Missing evaluation image: {img_path}")
+    with Image.open(img_path) as im:
+        w, h = im.size
+        px = w * h
+        if px > VLM_MAX_PIXELS:
+            raise ValueError(
+                f"Image {img_path} pixels={px} exceeds VLM_MAX_PIXELS={VLM_MAX_PIXELS} "
+                f"at IMAGE_DPI={IMAGE_DPI}"
+            )
+        if px < VLM_MIN_PIXELS:
+            warnings.warn(
+                f"Image {img_path} pixels={px} below VLM_MIN_PIXELS={VLM_MIN_PIXELS} "
+                "(extreme aspect ratio crop); proceeding without OOM risk.",
+                stacklevel=3,
+            )
+    return w, h
+
+
+def _resolve_eval_image_path(raw_path: str | Path, *, repo_root: Path | None = None) -> Path:
+    p = normalize_cross_platform_path(raw_path)
+    if p.exists() or p.is_absolute() or repo_root is None:
+        return p
+    cand = repo_root / p
+    return cand if cand.exists() else p
+
+
+def _clamp_vllm_max_tokens(
+    requested_max_tokens: int, *, img_width: int, img_height: int, max_model_len: int
+) -> int:
+    visual_toks = max(1, ((img_width + 27) // 28) * ((img_height + 27) // 28))
+    est_prompt_and_overhead = 560
+    budget = max(512, max_model_len - visual_toks - est_prompt_and_overhead)
+    return min(requested_max_tokens, budget)
+
+
+def _estimate_vllm_sample_cost_usd(
+    latency_ms: float, *, concurrency: int, gpu_hourly_rate_usd: float = 0.80
+) -> float:
+    eff_gpu_s = (max(0.0, latency_ms) / 1000.0) / float(max(1, concurrency))
+    return (eff_gpu_s / 3600.0) * gpu_hourly_rate_usd
 
 
 def _evaluate_style(
@@ -255,19 +325,26 @@ def _evaluate_style(
     budget_guard: APIBudgetGuard,
     dry_run: bool,
     gpu_type: str,
+    concurrency: int = 1,
+    max_tokens: int = 6000,
+    max_model_len: int = 8192,
+    repo_root: Path | None = None,
 ) -> tuple[AggregateEvalMetrics | None, dict[str, Any]]:
     style_name = "constrained" if constrained else "unconstrained"
     s_hash = schema_sha256(FinancialExtraction) if constrained else _UNCONSTRAINED_SCHEMA_TAG
 
     cached_count = 0
+    prepared_keys: list[tuple[Path, str]] = []
     for rec in records:
-        img_hash = str(rec.get("image_sha256") or compute_file_sha256(Path(rec["image_path"])))
+        img_path = _resolve_eval_image_path(rec["image_path"], repo_root=repo_root)
+        img_hash = str(rec.get("image_sha256") or compute_file_sha256(img_path))
         key = compute_cache_key(
             model=f"{provider}:{model}",
             prompt=EXTRACTION_PROMPT,
             image_hash=img_hash,
             schema_hash=s_hash,
         )
+        prepared_keys.append((img_path, key))
         if cache.get(key) is not None:
             cached_count += 1
 
@@ -299,104 +376,165 @@ def _evaluate_style(
         client = genai.Client(api_key=api_key)
     elif provider == "hf_local":
         raise RuntimeError(
-            "hf_local execution requires GPU (run via notebooks/00_colab_baseline_eval.ipynb "
+            "hf_local execution requires GPU (run via notebooks/03_colab_vllm_serve_bench.ipynb "
             "or serve with `--provider vllm`). Refusing CPU fallback."
         )
 
     vllm_url = os.environ.get("VLLM_BASE_URL", "http://127.0.0.1:8000/v1").strip()
     vllm_key = os.environ.get("VLLM_API_KEY", "not-needed").strip()
 
-    per_sample: list[SampleEvalResult] = []
-    gpu_seconds = 0.0
-    style_hits = 0
-    new_calls = 0
-    marginal_spend = 0.0
     total_records = len(records)
+    raw_outcomes: list[tuple[str, int, int, float, float] | None] = [None] * total_records
+    uncached_indices: list[int] = []
+    style_hits = 0
+    image_dims: dict[int, tuple[int, int]] = {}
 
-    for idx, rec in enumerate(records, start=1):
-        img_path = Path(rec["image_path"])
-        if not img_path.exists():
-            raise FileNotFoundError(f"Missing evaluation image: {img_path}")
-        # Verify image pixel bounds parity before sending
-        with Image.open(img_path) as im:
-            px = im.width * im.height
-            if px > VLM_MAX_PIXELS:
-                raise ValueError(
-                    f"Image {img_path} pixels={px} exceeds VLM_MAX_PIXELS={VLM_MAX_PIXELS} "
-                    f"at IMAGE_DPI={IMAGE_DPI}"
-                )
-            if px < VLM_MIN_PIXELS:
-                warnings.warn(
-                    f"Image {img_path} pixels={px} below VLM_MIN_PIXELS={VLM_MIN_PIXELS} "
-                    "(extreme aspect ratio crop); proceeding without OOM risk.",
-                    stacklevel=2,
-                )
-
-        img_hash = str(rec.get("image_sha256") or compute_file_sha256(img_path))
-        key = compute_cache_key(
-            model=f"{provider}:{model}",
-            prompt=EXTRACTION_PROMPT,
-            image_hash=img_hash,
-            schema_hash=s_hash,
-        )
+    for idx, (_rec, (img_path, key)) in enumerate(zip(records, prepared_keys, strict=True)):
+        image_dims[idx] = _validate_eval_image(img_path)
         cached = cache.get(key)
         if cached is not None:
-            raw_text = cached.response_text
-            p_tok = cached.prompt_tokens
-            c_tok = cached.completion_tokens
-            unit_cost_usd = cached.cost_usd
-            latency_ms = 0.0
+            raw_outcomes[idx] = (
+                cached.response_text,
+                cached.prompt_tokens,
+                cached.completion_tokens,
+                cached.cost_usd,
+                0.0,
+            )
             style_hits += 1
         else:
-            if provider == "gemini":
-                est_single = _estimate_gemini_cost_usd(
-                    model, _DEFAULT_EST_INPUT_TOKENS, _DEFAULT_EST_OUTPUT_TOKENS
-                )
-                budget_guard.assert_can_spend(est_single)
-                raw_text, p_tok, c_tok, latency_ms = _call_gemini_single(
-                    client=client, model=model, image_path=img_path, constrained=constrained
-                )
-                unit_cost_usd = _estimate_gemini_cost_usd(model, p_tok, c_tok)
-                # Persist paid response BEFORE enforcing ceiling so completed calls are never lost
-                cache.put(
-                    cache_key=key,
-                    model=f"{provider}:{model}",
-                    schema_hash=s_hash,
-                    response_text=raw_text,
-                    prompt_tokens=p_tok,
-                    completion_tokens=c_tok,
-                    cost_usd=unit_cost_usd,
-                )
-                budget_guard.record_spend(unit_cost_usd)
-                marginal_spend += unit_cost_usd
-            else:
-                raw_text, p_tok, c_tok, latency_ms = _call_vllm_single(
-                    base_url=vllm_url,
-                    api_key=vllm_key,
-                    model=model,
-                    image_path=img_path,
-                    constrained=constrained,
-                )
-                unit_cost_usd = 0.0
-                gpu_seconds += latency_ms / 1000.0
-                cache.put(
-                    cache_key=key,
-                    model=f"{provider}:{model}",
-                    schema_hash=s_hash,
-                    response_text=raw_text,
-                    prompt_tokens=p_tok,
-                    completion_tokens=c_tok,
-                    cost_usd=unit_cost_usd,
-                )
-            new_calls += 1
+            uncached_indices.append(idx)
 
-        if idx % 20 == 0 or idx == total_records:
-            print(
-                f"[{style_name}] {idx}/{total_records} | hits={style_hits} new={new_calls} | "
-                f"marginal=${marginal_spend:.4f} total=${budget_guard.spent_usd:.4f}",
-                flush=True,
+    new_calls = 0
+    marginal_spend = 0.0
+    wall_clock_s = 0.0
+    batch_t0 = time.perf_counter()
+
+    if uncached_indices:
+        if provider == "vllm" and concurrency > 1:
+            limits = httpx.Limits(
+                max_connections=concurrency + 4,
+                max_keepalive_connections=concurrency + 2,
             )
+            with (
+                httpx.Client(
+                    timeout=httpx.Timeout(300.0, connect=30.0), limits=limits
+                ) as http_pool,
+                ThreadPoolExecutor(max_workers=concurrency) as pool,
+            ):
+                fut_map = {
+                    pool.submit(
+                        _call_vllm_single,
+                        base_url=vllm_url,
+                        api_key=vllm_key,
+                        model=model,
+                        image_path=prepared_keys[i][0],
+                        constrained=constrained,
+                        max_tokens=_clamp_vllm_max_tokens(
+                            max_tokens,
+                            img_width=image_dims[i][0],
+                            img_height=image_dims[i][1],
+                            max_model_len=max_model_len,
+                        ),
+                        http_client=http_pool,
+                    ): i
+                    for i in uncached_indices
+                }
+                for done_num, fut in enumerate(as_completed(fut_map), start=1):
+                    idx = fut_map[fut]
+                    raw_text, p_tok, c_tok, latency_ms = fut.result()
+                    est_vllm_cost = _estimate_vllm_sample_cost_usd(
+                        latency_ms, concurrency=concurrency
+                    )
+                    cache.put(
+                        cache_key=prepared_keys[idx][1],
+                        model=f"{provider}:{model}",
+                        schema_hash=s_hash,
+                        response_text=raw_text,
+                        prompt_tokens=p_tok,
+                        completion_tokens=c_tok,
+                        cost_usd=est_vllm_cost,
+                    )
+                    # Live batch uses exact measured `wall_clock_s`, so pass 0.0 here to avoid 2x
+                    raw_outcomes[idx] = (raw_text, p_tok, c_tok, 0.0, latency_ms)
+                    new_calls += 1
+                    completed_total = style_hits + done_num
+                    if completed_total % 20 == 0 or done_num == len(uncached_indices):
+                        print(
+                            f"[{style_name}] {completed_total}/{total_records} | "
+                            f"hits={style_hits} new={new_calls} concurrency={concurrency}",
+                            flush=True,
+                        )
+        else:
+            for done_num, idx in enumerate(uncached_indices, start=1):
+                img_path, key = prepared_keys[idx]
+                if provider == "gemini":
+                    est_single = _estimate_gemini_cost_usd(
+                        model, _DEFAULT_EST_INPUT_TOKENS, _DEFAULT_EST_OUTPUT_TOKENS
+                    )
+                    budget_guard.assert_can_spend(est_single)
+                    raw_text, p_tok, c_tok, latency_ms = _call_gemini_single(
+                        client=client, model=model, image_path=img_path, constrained=constrained
+                    )
+                    unit_cost_usd = _estimate_gemini_cost_usd(model, p_tok, c_tok)
+                    cache.put(
+                        cache_key=key,
+                        model=f"{provider}:{model}",
+                        schema_hash=s_hash,
+                        response_text=raw_text,
+                        prompt_tokens=p_tok,
+                        completion_tokens=c_tok,
+                        cost_usd=unit_cost_usd,
+                    )
+                    budget_guard.record_spend(unit_cost_usd)
+                    marginal_spend += unit_cost_usd
+                else:
+                    raw_text, p_tok, c_tok, latency_ms = _call_vllm_single(
+                        base_url=vllm_url,
+                        api_key=vllm_key,
+                        model=model,
+                        image_path=img_path,
+                        constrained=constrained,
+                        max_tokens=_clamp_vllm_max_tokens(
+                            max_tokens,
+                            img_width=image_dims[idx][0],
+                            img_height=image_dims[idx][1],
+                            max_model_len=max_model_len,
+                        ),
+                    )
+                    est_vllm_cost = _estimate_vllm_sample_cost_usd(latency_ms, concurrency=1)
+                    unit_cost_usd = 0.0
+                    cache.put(
+                        cache_key=key,
+                        model=f"{provider}:{model}",
+                        schema_hash=s_hash,
+                        response_text=raw_text,
+                        prompt_tokens=p_tok,
+                        completion_tokens=c_tok,
+                        cost_usd=est_vllm_cost,
+                    )
+                raw_outcomes[idx] = (raw_text, p_tok, c_tok, unit_cost_usd, latency_ms)
+                new_calls += 1
+                completed_total = style_hits + done_num
+                if completed_total % 20 == 0 or done_num == len(uncached_indices):
+                    print(
+                        f"[{style_name}] {completed_total}/{total_records} | "
+                        f"hits={style_hits} new={new_calls} | "
+                        f"marginal=${marginal_spend:.4f} total=${budget_guard.spent_usd:.4f}",
+                        flush=True,
+                    )
 
+    wall_clock_s = time.perf_counter() - batch_t0
+    if not uncached_indices:
+        print(
+            f"[{style_name}] {total_records}/{total_records} | "
+            f"hits={style_hits} new=0 (100% cache hit)",
+            flush=True,
+        )
+
+    per_sample: list[SampleEvalResult] = []
+    for rec, outcome in zip(records, raw_outcomes, strict=True):
+        assert outcome is not None
+        raw_text, p_tok, c_tok, unit_cost_usd, latency_ms = outcome
         gt_ext = FinancialExtraction.model_validate(rec["gt_extraction"])
         sample_res = evaluate_sample(
             record_id=str(rec["record_id"]),
@@ -413,16 +551,130 @@ def _evaluate_style(
     agg = aggregate_metrics(
         per_sample,
         eval_mode=style_name,
-        gpu_seconds_total=gpu_seconds if provider == "vllm" else 0.0,
+        gpu_seconds_total=wall_clock_s if (provider == "vllm" and new_calls > 0) else 0.0,
     )
     meta = {
         "style": style_name,
         "gpu_type": gpu_type,
-        "cache_hits": cached_count,
+        "concurrency": concurrency if provider == "vllm" else 1,
+        "max_tokens": max_tokens if provider == "vllm" else None,
+        "wall_clock_seconds": round(wall_clock_s, 3),
+        "cache_hits": style_hits,
         "new_network_calls": new_calls,
         "marginal_spend_usd": round(marginal_spend, 6),
     }
     return agg, meta
+
+
+def _format_table1_markdown(
+    *,
+    provenance: dict[str, Any],
+    variants: dict[str, dict[str, Any]],
+) -> str:
+    lines = [
+        f"# Table 1 — Post-Training & Structured Extraction Benchmark ({provenance['mode']})",
+        "",
+        f"- **Git Commit:** `{provenance['git_commit']}` (dirty={provenance['git_dirty']})",
+        f"- **Locked Test Manifest SHA:** `{provenance['dvc_data_hash'][:16]}` | "
+        f"**Samples:** `{provenance['sample_size']}`",
+        f"- **Pixel Parity:** `IMAGE_DPI={provenance['image_dpi']}`, "
+        f"`VLM_MIN_PIXELS={provenance['vlm_min_pixels']}`, "
+        f"`VLM_MAX_PIXELS={provenance['vlm_max_pixels']}`",
+        f"- **Timestamp UTC:** `{provenance['timestamp_utc']}`",
+        "",
+        "| Model Variant | Unconstrained JSON Validity (%) | Constrained Field F1 | "
+        "Table TEDS (Full / Struct) | Accounting Check Verified Rate (%) | "
+        "Cost / 1,000 Pages (USD) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for label, entry in variants.items():
+        styles = entry.get("styles", {})
+        unc = (styles.get("unconstrained") or {}).get("metrics", {})
+        con = (styles.get("constrained") or {}).get("metrics", {})
+        primary = con if con else unc
+
+        jv_val = unc.get("unconstrained_json_validity_rate")
+        jv_str = f"{jv_val * 100:.1f}%" if jv_val is not None else "TBD"
+        f1_val = primary.get("field_f1")
+        f1_str = f"{f1_val:.4f}" if f1_val is not None else "TBD"
+
+        t_full = primary.get("mean_teds_full")
+        t_struct = primary.get("mean_teds_struct")
+        teds_str = (
+            f"{t_full:.4f} (Struct {t_struct:.4f})"
+            if t_full is not None and t_struct is not None
+            else "TBD"
+        )
+        acc_rate = primary.get("accounting_verified_rate")
+        if acc_rate is not None:
+            v_cnt = primary.get("accounting_verified_count", 0)
+            a_cnt = primary.get("accounting_applicable_count", 0)
+            acc_str = f"{acc_rate * 100:.1f}% ({v_cnt}/{a_cnt})"
+        else:
+            acc_str = "N/A"
+        cost_val = primary.get("cost_per_1k_pages_usd")
+        cost_str = f"${cost_val:.4f}" if cost_val is not None else "TBD"
+        lines.append(
+            f"| {label} | {jv_str} | {f1_str} | {teds_str} | {acc_str} | {cost_str} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def upsert_table1_report(
+    *,
+    table1_json_path: Path,
+    variant_label: str,
+    provider: str,
+    model: str,
+    gpu_type: str,
+    provenance: dict[str, Any],
+    results_by_style: dict[str, dict[str, Any]],
+    seed_gemini_report: Path | None = None,
+) -> Path:
+    """Upsert a model variant row into consolidated Table 1 JSON & Markdown reports."""
+    variants: dict[str, dict[str, Any]] = {}
+    if table1_json_path.exists():
+        try:
+            existing = json.loads(table1_json_path.read_text(encoding="utf-8"))
+            variants = dict(existing.get("metrics", {}).get("variants", {}))
+        except Exception:  # noqa: BLE001
+            variants = {}
+    elif seed_gemini_report is not None and seed_gemini_report.exists():
+        try:
+            gem = json.loads(seed_gemini_report.read_text(encoding="utf-8"))
+            gem_metrics = gem.get("metrics", {})
+            gem_model = str(gem_metrics.get("model") or "gemini-3.5-flash-lite")
+            variants[f"Frontier API ({gem_model})"] = {
+                "provider": str(gem_metrics.get("provider") or "gemini"),
+                "model": gem_model,
+                "gpu_type": str(gem.get("provenance", {}).get("gpu_type") or "CPU-API"),
+                "styles": gem_metrics.get("styles", {}),
+            }
+        except Exception:  # noqa: BLE001
+            variants = {}
+
+    variants[variant_label] = {
+        "provider": provider,
+        "model": model,
+        "gpu_type": gpu_type,
+        "styles": results_by_style,
+    }
+
+    table1_json_path.parent.mkdir(parents=True, exist_ok=True)
+    consolidated = {
+        "provenance": provenance,
+        "metrics": {"variants": variants},
+    }
+    table1_json_path.write_text(
+        json.dumps(consolidated, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    table1_md_path = table1_json_path.with_suffix(".md")
+    table1_md_path.write_text(
+        _format_table1_markdown(provenance=provenance, variants=variants),
+        encoding="utf-8",
+    )
+    return table1_md_path
 
 
 def _format_markdown_report(
@@ -504,12 +756,32 @@ def main() -> None:
         default=float(os.environ.get("MAX_API_BUDGET_USD", DEFAULT_MAX_API_BUDGET_USD)),
     )
     parser.add_argument("--cache-db", type=Path, default=Path("cache/api_responses.sqlite"))
+    parser.add_argument("--concurrency", type=int, default=1)
+    parser.add_argument("--max-tokens", type=int, default=6000)
+    parser.add_argument("--max-model-len", type=int, default=8192)
+    parser.add_argument("--variant-label", type=str, default=None)
+    parser.add_argument("--output-stem", type=str, default=None)
+    parser.add_argument("--table1-out", type=Path, default=None)
+    parser.add_argument(
+        "--seed-gemini-report",
+        type=Path,
+        default=Path("reports/full/phase1_baseline_gemini.json"),
+    )
     parser.add_argument("--gpu-type", type=str, default="CPU-API")
     parser.add_argument("--mlflow", action="store_true")
     args = parser.parse_args()
+    if args.concurrency < 1:
+        raise ValueError("--concurrency must be >= 1")
+    if args.max_tokens < 64:
+        raise ValueError("--max-tokens must be >= 64")
 
-    records, dvc_hash = _load_labeled_records(args.manifest, args.limit)
-    cache = IdempotentAPICache(args.cache_db)
+    resolved_gpu = detect_runtime_gpu_label(args.gpu_type, fallback_cpu_label="CPU-API")
+    manifest_path = (
+        args.manifest if args.manifest.is_absolute() else repo_root / args.manifest
+    )
+    cache_db = args.cache_db if args.cache_db.is_absolute() else repo_root / args.cache_db
+    records, dvc_hash = _load_labeled_records(manifest_path, args.limit)
+    cache = IdempotentAPICache(cache_db)
     budget_guard = APIBudgetGuard(max_budget_usd=args.max_budget_usd)
 
     styles: list[bool] = (
@@ -530,7 +802,11 @@ def main() -> None:
                 cache=cache,
                 budget_guard=budget_guard,
                 dry_run=True,
-                gpu_type=args.gpu_type,
+                gpu_type=resolved_gpu,
+                concurrency=args.concurrency,
+                max_tokens=args.max_tokens,
+                max_model_len=args.max_model_len,
+                repo_root=repo_root,
             )
             estimates.append(est)
             total_est_usd += float(est["est_cost_usd"])
@@ -538,8 +814,11 @@ def main() -> None:
             "dry_run": True,
             "provider": args.provider,
             "model": args.model,
-            "manifest": str(args.manifest),
+            "manifest": str(manifest_path),
             "sample_size": len(records),
+            "concurrency": args.concurrency,
+            "max_tokens": args.max_tokens,
+            "max_model_len": args.max_model_len,
             "max_budget_usd": args.max_budget_usd,
             "total_estimated_usd": round(total_est_usd, 6),
             "styles": estimates,
@@ -558,7 +837,11 @@ def main() -> None:
             cache=cache,
             budget_guard=budget_guard,
             dry_run=False,
-            gpu_type=args.gpu_type,
+            gpu_type=resolved_gpu,
+            concurrency=args.concurrency,
+            max_tokens=args.max_tokens,
+            max_model_len=args.max_model_len,
+            repo_root=repo_root,
         )
         assert agg is not None
         results_by_style[style_key] = {
@@ -568,19 +851,25 @@ def main() -> None:
 
     prov = build_provenance(
         mode=args.mode,
-        gpu_type=args.gpu_type,
+        gpu_type=resolved_gpu,
         sample_size=len(records),
         dvc_data_hash=dvc_hash,
         repo_root=repo_root,
     )
+    variant_label = args.variant_label or f"{args.provider}:{args.model}"
     report = BenchmarkReport(
         provenance=prov,
-        metrics={"provider": args.provider, "model": args.model, "styles": results_by_style},
+        metrics={
+            "provider": args.provider,
+            "model": args.model,
+            "variant_label": variant_label,
+            "styles": results_by_style,
+        },
     )
 
     out_dir = repo_root / "reports" / ("smoke" if args.mode == "smoke" else "full")
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = (
+    stem = args.output_stem or (
         f"eval_{args.provider}_{args.mode}"
         if args.mode == "smoke"
         else f"phase1_baseline_{args.provider}"
@@ -603,6 +892,30 @@ def main() -> None:
     print(md_text)
     print(f"Saved reports: {json_path} and {md_path}")
 
+    table1_out = (
+        (args.table1_out if args.table1_out.is_absolute() else repo_root / args.table1_out)
+        if args.table1_out is not None
+        else None
+    )
+    seed_gemini = (
+        args.seed_gemini_report
+        if args.seed_gemini_report.is_absolute()
+        else repo_root / args.seed_gemini_report
+    )
+    table1_md: Path | None = None
+    if table1_out is not None:
+        table1_md = upsert_table1_report(
+            table1_json_path=table1_out,
+            variant_label=variant_label,
+            provider=args.provider,
+            model=args.model,
+            gpu_type=resolved_gpu,
+            provenance=prov.model_dump(mode="json"),
+            results_by_style=results_by_style,
+            seed_gemini_report=seed_gemini,
+        )
+        print(f"Updated consolidated Table 1: {table1_out} and {table1_md}")
+
     if args.mlflow:
         import mlflow
 
@@ -612,13 +925,21 @@ def main() -> None:
                 f"[MLflow] DagsHub URI not configured; falling back to local store: {tracking_uri}"
             )
         mlflow.set_tracking_uri(tracking_uri)
-        mlflow.set_experiment("findoc-vlm-phase1-baseline")
-        with mlflow.start_run(run_name=f"{args.provider}-{args.model}-{args.mode}"):
+        exp_name = (
+            "findoc-vlm-phase3-table1"
+            if table1_out is not None
+            else "findoc-vlm-phase1-baseline"
+        )
+        mlflow.set_experiment(exp_name)
+        with mlflow.start_run(run_name=f"{stem}-{args.mode}"):
             mlflow.log_params(
                 {
                     "provider": args.provider,
                     "model": args.model,
+                    "variant_label": variant_label,
                     "mode": args.mode,
+                    "concurrency": args.concurrency,
+                    "max_tokens": args.max_tokens,
                     "sample_size": len(records),
                     "git_commit": prov.git_commit,
                     "dvc_data_hash": dvc_hash[:16],
@@ -632,6 +953,9 @@ def main() -> None:
                         mlflow.log_metric(f"{style_key}.{metric_name}", float(val))
             mlflow.log_artifact(str(json_path))
             mlflow.log_artifact(str(md_path))
+            if table1_out is not None and table1_md is not None:
+                mlflow.log_artifact(str(table1_out))
+                mlflow.log_artifact(str(table1_md))
 
 
 if __name__ == "__main__":

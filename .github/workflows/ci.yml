@@ -27,8 +27,8 @@ jobs:
       - name: Lint with Ruff
         run: .venv/bin/ruff check --config envs/app/pyproject.toml src tests benchmarks
 
-      - name: Typecheck contracts, eval, data, vectorstore, ingestion & benchmarks with mypy
-        run: .venv/bin/mypy --config-file envs/app/pyproject.toml src/contracts src/eval src/data src/vectorstore src/ingestion benchmarks
+      - name: Typecheck contracts, eval, data, vectorstore, ingestion, training & benchmarks with mypy
+        run: .venv/bin/mypy --config-file envs/app/pyproject.toml src/contracts src/eval src/data src/vectorstore src/ingestion src/training benchmarks
 
       - name: Run full offline unit test suite
         run: .venv/bin/pytest tests/ -v
