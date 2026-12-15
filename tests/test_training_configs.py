@@ -889,7 +889,7 @@ def test_dpo_dual_adapter_config_base_model_preservation_and_provenance_guards(
         == str(sft_merged)
     )
 
-    # 5. Verify pixel bounds stamping into preprocessor_config.json and processor object
+    # 5. Verify pixel bounds stamping (both v4 mutable & v5 read-only @property) and v4 sanitizer
     class _FakeImgProc:
         min_pixels = 3136
         max_pixels = 12845056
@@ -904,9 +904,39 @@ def test_dpo_dual_adapter_config_base_model_preservation_and_provenance_guards(
     assert fp.image_processor.max_pixels == VLM_MAX_PIXELS
     assert fp.image_processor.size["longest_edge"] == VLM_MAX_PIXELS
 
+    class _FakeV5ReadOnlyImgProc:
+        def __init__(self) -> None:
+            self.size = {"shortest_edge": 3136, "longest_edge": 12845056}
+
+        @property
+        def min_pixels(self) -> int:
+            return int(self.size["shortest_edge"])
+
+        @property
+        def max_pixels(self) -> int:
+            return int(self.size["longest_edge"])
+
+    class _FakeV5Proc:
+        def __init__(self) -> None:
+            self.image_processor = _FakeV5ReadOnlyImgProc()
+
+    fp_v5 = _FakeV5Proc()
+    lock_processor_pixel_bounds(fp_v5)
+    assert fp_v5.image_processor.min_pixels == VLM_MIN_PIXELS
+    assert fp_v5.image_processor.max_pixels == VLM_MAX_PIXELS
+
     (sft_merged / "preprocessor_config.json").write_text(
         json.dumps({"min_pixels": 3136, "max_pixels": 12845056}), encoding="utf-8"
     )
+    (sft_merged / "processor_config.json").write_text('{"v5": true}', encoding="utf-8")
+    (sft_merged / "tokenizer_config.json").write_text(
+        json.dumps({"extra_special_tokens": ["<|im_start|>"]}), encoding="utf-8"
+    )
+    train_sft.sanitize_tokenizer_config_for_v4(sft_merged)
+    assert not (sft_merged / "processor_config.json").exists()
+    tok_san = json.loads((sft_merged / "tokenizer_config.json").read_text(encoding="utf-8"))
+    assert tok_san["extra_special_tokens"] == {}
+
     train_sft.stamp_preprocessor_pixel_config(sft_merged)
     stamped = json.loads((sft_merged / "preprocessor_config.json").read_text(encoding="utf-8"))
     assert stamped["min_pixels"] == VLM_MIN_PIXELS
@@ -953,6 +983,10 @@ def test_colab_phase3_notebooks_parse_valid_python_and_lock_contracts() -> None:
         assert "--gpu-memory-utilization" in joined and "0.90" in joined
         assert "'--dtype', 'half'" in joined
         assert "'MPLBACKEND': 'Agg'" in joined
+        assert "ninja-build" in joined
+        if nb_name.startswith("03_"):
+            assert "7b-sft-dpo-awq" in joined
+            assert "7b-sft-awq" in joined
 
     # Ensure broken `from llmcompressor.utils import load_context` never returns
     mq_src = (repo_root / "src" / "training" / "merge_and_quantize.py").read_text(encoding="utf-8")

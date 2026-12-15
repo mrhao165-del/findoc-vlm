@@ -7,6 +7,7 @@ import inspect
 import json
 import math
 import os
+import shutil
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -128,6 +129,72 @@ def stamp_preprocessor_pixel_config(export_dir: Path) -> None:
             if "max_pixels" in size_cfg:
                 size_cfg["max_pixels"] = VLM_MAX_PIXELS
         prep_path.write_text(json.dumps(prep, indent=2), encoding="utf-8")
+
+
+_V4_SYNC_CONFIG_FILES: tuple[str, ...] = (
+    "config.json",
+    "generation_config.json",
+    "preprocessor_config.json",
+    "chat_template.json",
+    "tokenizer_config.json",
+    "tokenizer.json",
+    "vocab.json",
+    "merges.txt",
+)
+
+
+def sanitize_tokenizer_config_for_v4(export_dir: Path) -> None:
+    """Convert `transformers v5` list-typed `extra_special_tokens` and drop `processor_config`."""
+    v5_proc = export_dir / "processor_config.json"
+    if v5_proc.is_file():
+        v5_proc.unlink()
+
+    tok_cfg_path = export_dir / "tokenizer_config.json"
+    if tok_cfg_path.is_file():
+        cfg = json.loads(tok_cfg_path.read_text(encoding="utf-8"))
+        if isinstance(cfg, dict) and isinstance(cfg.get("extra_special_tokens"), list):
+            cfg["extra_special_tokens"] = {}
+            tok_cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+
+def sync_v4_compatible_configs(
+    export_dir: Path,
+    base_repo_id: str,
+    *,
+    hf_token: str | None = None,
+) -> list[str]:
+    """Restore canonical v4-compatible Qwen2.5-VL configs after Unsloth/transformers-v5 merge."""
+    from huggingface_hub import snapshot_download
+
+    snap_dir: Path
+    try:
+        snap_dir = Path(
+            snapshot_download(
+                base_repo_id,
+                allow_patterns=["*.json", "*.txt"],
+                local_files_only=True,
+                token=hf_token,
+            )
+        )
+    except Exception:  # noqa: BLE001
+        snap_dir = Path(
+            snapshot_download(
+                base_repo_id,
+                allow_patterns=["*.json", "*.txt"],
+                token=hf_token,
+            )
+        )
+
+    copied: list[str] = []
+    for fname in _V4_SYNC_CONFIG_FILES:
+        src = snap_dir / fname
+        if src.is_file():
+            shutil.copy2(src, export_dir / fname)
+            copied.append(fname)
+
+    sanitize_tokenizer_config_for_v4(export_dir)
+    stamp_preprocessor_pixel_config(export_dir)
+    return copied
 
 
 def _to_int_list(seq: Any) -> list[int]:
@@ -472,7 +539,11 @@ def main() -> None:
             tokenizer=tokenizer,
             save_method="merged_16bit",
         )
-        stamp_preprocessor_pixel_config(args.save_merged_dir)
+        sync_v4_compatible_configs(
+            args.save_merged_dir,
+            tok_repo,
+            hf_token=hf_token,
+        )
         merged_16bit_dir = str(args.save_merged_dir)
 
     raw_loss = getattr(train_res, "training_loss", None)

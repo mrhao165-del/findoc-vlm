@@ -229,7 +229,7 @@ def main() -> None:
     parser.add_argument("--lora-alpha", type=int, default=16)
     parser.add_argument("--max-seq-length", type=int, default=None)
     parser.add_argument("--max-target-tokens", type=int, default=None)
-    parser.add_argument("--no-liger", action="store_true")
+    parser.add_argument("--use-liger", action="store_true")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--mlflow", action="store_true")
@@ -640,7 +640,7 @@ def main() -> None:
                 "remove_unused_columns": False,
                 "report_to": "none",
             },
-            enable_liger=(not args.no_liger and gpu_cfg.bf16),
+            enable_liger=(args.use_liger and gpu_cfg.bf16),
             model_adapter_name=model_adapter_name,
             ref_adapter_name=ref_adapter_name,
         )

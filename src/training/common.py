@@ -413,12 +413,15 @@ def to_unsloth_vision_sample(image: Any, prompt: str, assistant_json: str) -> di
 
 
 def lock_processor_pixel_bounds(processor: Any) -> None:
-    """Stamp `VLM_MIN_PIXELS` and `VLM_MAX_PIXELS` onto an AutoProcessor / image_processor."""
+    """Stamp `VLM_MIN_PIXELS` and `VLM_MAX_PIXELS` onto processors (v4 mutable & v5 read-only)."""
     img_proc = getattr(processor, "image_processor", processor)
-    if hasattr(img_proc, "min_pixels"):
-        img_proc.min_pixels = VLM_MIN_PIXELS
-    if hasattr(img_proc, "max_pixels"):
-        img_proc.max_pixels = VLM_MAX_PIXELS
+    for attr, val in (("min_pixels", VLM_MIN_PIXELS), ("max_pixels", VLM_MAX_PIXELS)):
+        if hasattr(img_proc, attr):
+            try:
+                setattr(img_proc, attr, val)
+            except AttributeError:
+                if hasattr(img_proc, "__dict__"):
+                    img_proc.__dict__[attr] = val
     size_attr = getattr(img_proc, "size", None)
     if isinstance(size_attr, dict):
         if "shortest_edge" in size_attr:
