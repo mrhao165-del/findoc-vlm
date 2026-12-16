@@ -19,6 +19,9 @@ import httpx
 import numpy as np
 import redis
 from fastapi import FastAPI, Header, HTTPException, Request, Response, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from src.contracts.accounting_verifier import AccountingCheckStatus
 from src.contracts.api import (
@@ -52,6 +55,7 @@ from src.ingestion.worker import (
 from src.vectorstore.qdrant_manager import QdrantManager, RetrievalHit
 
 logger = logging.getLogger("findoc.gateway.api")
+UI_DIR = Path(__file__).resolve().parent / "ui"
 
 
 def _detect_git_commit(configured: str = "") -> str:
@@ -280,14 +284,33 @@ def create_app(
 
     app = FastAPI(
         title="FinDoc-VLM AI Gateway",
-        version="0.4.0",
+        version="0.5.0",
         description="Multimodal Vietnamese Financial Document Intelligence & LLMOps Gateway",
         lifespan=lifespan,
     )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=active_settings.cors_origins_list,
+        allow_credentials=active_settings.cors_allow_credentials,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["*"],
+    )
+    if UI_DIR.is_dir():
+        app.mount("/ui", StaticFiles(directory=str(UI_DIR)), name="ui")
 
     def _get_runtime(request: Request) -> GatewayRuntime:
         rt: GatewayRuntime = request.app.state.runtime
         return rt
+
+    @app.get("/", include_in_schema=False)
+    async def serve_web_ui() -> FileResponse:
+        index_file = UI_DIR / "index.html"
+        if not index_file.is_file():
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Web UI bundle (src/gateway/ui/index.html) not found.",
+            )
+        return FileResponse(index_file, media_type="text/html; charset=utf-8")
 
     @app.get("/health", response_model=HealthResponse)
     async def health(request: Request) -> HealthResponse:

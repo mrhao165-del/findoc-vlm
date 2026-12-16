@@ -63,6 +63,7 @@ class GatewaySettings(BaseSettings):
     demo_mode: bool = Field(default=False)
     demo_admin_key: str = Field(default="")
     demo_rate_limit_rpm: int = Field(default=10, ge=1)
+    cors_allow_origins: str = Field(default="*")
 
     preload_encoder: bool = Field(default=True)
     data_root: str = Field(default="data")
@@ -80,6 +81,16 @@ class GatewaySettings(BaseSettings):
     @property
     def is_langfuse_configured(self) -> bool:
         return bool(self.langfuse_public_key.strip() and self.langfuse_secret_key.strip())
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        origins = [item.strip() for item in self.cors_allow_origins.split(",") if item.strip()]
+        return origins or ["*"]
+
+    @property
+    def cors_allow_credentials(self) -> bool:
+        """Strictly keep credentials disabled when wildcard `*` origin is allowed (CORS spec)."""
+        return "*" not in self.cors_origins_list
 
     @property
     def vllm_health_url(self) -> str:

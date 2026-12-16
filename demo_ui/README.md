@@ -1,29 +1,12 @@
----
-title: FinDoc-VLM Live Demo
-emoji: 📊
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-sdk_version: 5.9.1
-app_file: app.py
-pinned: false
----
+# FinDoc-VLM Native Web UI (`src/gateway/ui/`)
 
-# FinDoc-VLM Public Live Demo UI
+The redesigned **FinDoc-VLM** web interface (HTML5 + Institutional Slate & Teal CSS Design System + Vanilla ES6 JS, optimized for Vietnamese typography `Be Vietnam Pro` + `JetBrains Mono` `tabular-nums`) is **served directly by the FastAPI Gateway** at `/` and `/ui`:
 
-Lightweight Gradio frontend for the **FinDoc-VLM** 24/7 Free-Tier Public Live Demo.
+- **Local Docker Compose / `kind`:** `http://127.0.0.1:8080/` (Swagger API remains at `/docs`)
+- **Modal 24/7 Public Live Demo:** `https://<modal-gateway-url>/` (single HTTPS URL, zero extra RAM, zero CORS friction)
 
-## Configuration
-
-Set Space environment variable `MODAL_GATEWAY_URL` to your deployed Modal CPU FastAPI Gateway HTTPS URL (from `modal deploy infra/modal/gateway_app.py`), e.g.:
-
-```text
-MODAL_GATEWAY_URL=https://<workspace>--findoc-vlm-gateway-fastapi-app.modal.run
-```
-
-## Local Run
+## Optional Standalone Launch (Separate Port `:7860`)
 
 ```bash
-pip install -r demo_ui/requirements.txt
-MODAL_GATEWAY_URL=http://127.0.0.1:8080 python demo_ui/app.py
+MODAL_GATEWAY_URL=http://127.0.0.1:8080 .venv/Scripts/python.exe demo_ui/app.py
 ```

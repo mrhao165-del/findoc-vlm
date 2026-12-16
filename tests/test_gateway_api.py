@@ -600,3 +600,48 @@ def test_multi_ticker_comparison_bypasses_cache_and_restricts_qdrant_to_requeste
         assert "ACB" not in cited_tickers
 
 
+def test_native_web_ui_routes_cors_and_dropdown_enriched_queries(tmp_path: Path) -> None:
+    client, _, _, _, _ = _build_test_app(tmp_path)
+    with client:
+        root_resp = client.get("/")
+        assert root_resp.status_code == 200
+        assert "text/html" in root_resp.headers["content-type"]
+        assert "Be+Vietnam+Pro" in root_resp.text
+        assert "/ui/styles.css?v=0.5.0" in root_resp.text
+        assert "/ui/app.js?v=0.5.0" in root_resp.text
+
+        css_resp = client.get("/ui/styles.css")
+        assert css_resp.status_code == 200
+        assert "Be Vietnam Pro" in css_resp.text
+        assert "tabular-nums" in css_resp.text
+
+        js_resp = client.get("/ui/app.js")
+        assert js_resp.status_code == 200
+        assert "AbortController" in js_resp.text
+        assert "\\uFEFF" in js_resp.text
+
+        # Wildcard CORS keeps allow_credentials=False
+        preflight = client.options(
+            "/v1/query",
+            headers={
+                "Origin": "https://example.com",
+                "Access-Control-Request-Method": "POST",
+            },
+        )
+        assert preflight.status_code == 200
+        assert preflight.headers.get("access-control-allow-credentials") != "true"
+
+    # Verify dropdown-enriched natural query parses cleanly via QueryNormalizer (incl. VND cue)
+    norm = QueryNormalizer()
+    res_vnd = norm.normalize("Tổng doanh thu môi giới là bao nhiêu? (mã VND năm 2024)")
+    assert res_vnd.tickers == ["VND"]
+    assert res_vnd.years == [2024]
+    assert res_vnd.cache_bypass is False
+
+    res_unit = norm.normalize("Doanh thu của Vinamilk năm 2024 tính theo tỷ VND là bao nhiêu?")
+    assert res_unit.tickers == ["VNM"]
+    assert res_unit.years == [2024]
+    assert res_unit.cache_bypass is False
+
+
+
