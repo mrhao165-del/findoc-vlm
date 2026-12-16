@@ -275,6 +275,7 @@ class QdrantManager:
         self,
         *,
         ticker: str | None = None,
+        tickers: Sequence[str] | None = None,
         fiscal_year: int | None = None,
         pipeline_type: str | None = None,
         has_table: bool | None = None,
@@ -286,6 +287,14 @@ class QdrantManager:
                     key="ticker", match=models.MatchValue(value=ticker.strip().upper())
                 )
             )
+        elif tickers:
+            cleaned_tickers = [t.strip().upper() for t in tickers if t.strip()]
+            if cleaned_tickers:
+                must.append(
+                    models.FieldCondition(
+                        key="ticker", match=models.MatchAny(any=cleaned_tickers)
+                    )
+                )
         if fiscal_year is not None:
             must.append(
                 models.FieldCondition(
@@ -484,6 +493,7 @@ class QdrantManager:
         collection_name: str = QDRANT_OCR_COLLECTION,
         top_k: int = 10,
         ticker: str | None = None,
+        tickers: Sequence[str] | None = None,
         fiscal_year: int | None = None,
         has_table: bool | None = None,
         exact: bool = False,
@@ -492,7 +502,7 @@ class QdrantManager:
         rescore: bool = True,
     ) -> list[RetrievalHit]:
         q_filter = self._build_filter(
-            ticker=ticker, fiscal_year=fiscal_year, has_table=has_table
+            ticker=ticker, tickers=tickers, fiscal_year=fiscal_year, has_table=has_table
         )
         search_params: models.SearchParams | None = None
         if not self._is_in_memory:
@@ -525,11 +535,14 @@ class QdrantManager:
         collection_name: str = QDRANT_VISION_COLLECTION,
         top_k: int = 10,
         ticker: str | None = None,
+        tickers: Sequence[str] | None = None,
         fiscal_year: int | None = None,
         oversampling: float = 3.0,
         rescore: bool = True,
     ) -> list[RetrievalHit]:
-        q_filter = self._build_filter(ticker=ticker, fiscal_year=fiscal_year)
+        q_filter = self._build_filter(
+            ticker=ticker, tickers=tickers, fiscal_year=fiscal_year
+        )
         search_params: models.SearchParams | None = (
             None
             if self._is_in_memory

@@ -58,12 +58,22 @@ class NormalizedQuery(BaseModel):
     )
     cache_bypass: bool = Field(
         default=False,
-        description="True when len(tickers) != 1 OR len(years) > 1 (multi-year comparison)",
+        description="True when len(tickers) != 1 OR len(years) > 1 OR len(quarters) > 1",
     )
     cache_scope_key: str = Field(
         default="UNSCOPED",
         description="Deterministic scope tag, e.g. 'VNM:2024:ocr' or 'BYPASS'",
     )
+
+    @property
+    def fiscal_year_tag(self) -> str:
+        """Explicit non-empty RediSearch TAG for fiscal_year (`'2024'` or `'ANY'`)."""
+        return str(self.years[0]) if len(self.years) == 1 else "ANY"
+
+    @property
+    def fiscal_quarter_tag(self) -> str:
+        """Explicit non-empty RediSearch TAG for fiscal_quarter (`'Q1'..'Q4'` or `'ANY'`)."""
+        return self.quarters[0] if len(self.quarters) == 1 else "ANY"
 
 
 class QueryNormalizer:
@@ -102,6 +112,18 @@ class QueryNormalizer:
     @staticmethod
     def _mask_spans(text: str, pattern: re.Pattern[str]) -> str:
         return pattern.sub(lambda m: " " * len(m.group(0)), text)
+
+    def canonicalize_for_embedding(self, text: str) -> str:
+        """Replace matched company aliases with canonical 3-letter tickers for embedding parity.
+
+        Boosts Vietnamese alias paraphrases (e.g. 'Vinamilk' vs 'VNM', 'Hòa Phát' vs 'HPG')
+        from ~0.76 to ~0.97+ cosine in BGE-M3 without extra ONNX calls or schema drift.
+        """
+        out = " ".join(text.strip().split())
+        for alias_pat, ticker in self._alias_patterns:
+            if alias_pat.search(out):
+                out = alias_pat.sub(ticker, out)
+        return " ".join(out.split())
 
     def normalize(
         self,
@@ -162,8 +184,8 @@ class QueryNormalizer:
         years_sorted = sorted(years_set)
         quarters_sorted = sorted(quarters_set)
 
-        # Strict cache isolation: bypass on missing/multi-ticker or multi-year comparison
-        cache_bypass = len(tickers_sorted) != 1 or len(years_sorted) > 1
+        # Strict cache isolation: bypass on missing/multi-ticker or multi-period comparison
+        cache_bypass = len(tickers_sorted) != 1 or len(years_sorted) > 1 or len(quarters_sorted) > 1
         if cache_bypass:
             scope_key = "BYPASS"
         else:

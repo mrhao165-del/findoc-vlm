@@ -24,7 +24,7 @@
    | Service | Profile(s) | `mem_limit` | Notes |
    | :--- | :--- | :---: | :--- |
    | `qdrant` | `core` | `1536m` | Mandatory `on_disk_payload=True`; 100K INT8 vectors use ~150–250 MB RAM |
-   | `redis-stack` | `core` | `768m` | RediSearch Semantic Cache + Celery broker (`maxmemory 512mb`, `allkeys-lru` on cache DB) |
+   | `redis-stack` | `core` | `768m` | RediSearch Semantic Cache + Celery broker (`maxmemory 512mb`, `volatile-lru` so TTL cache keys evict cleanly without touching DB 1 broker/DLQ keys) |
    | `gateway` (`Dockerfile.app`) | `core` | `1536m` | Port `8080:8080`; FastAPI + `BGE-M3` ONNX INT8 query encoder (zero PyTorch) + Router + Langfuse SDK |
    | `celery-worker` (`Dockerfile.docling`) | `ingest` | `2048m` | Async OCR ingestion (`Docling`/`PaddleOCR` + `BGE-M3`) + DLQ (`--concurrency=1`) |
    | `k6` / `locust` | `loadtest` | `512m` | Run only during Phase 4 load benchmarks |

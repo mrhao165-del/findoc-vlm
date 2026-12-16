@@ -90,3 +90,21 @@ def test_multi_ticker_multi_year_and_unscoped_force_cache_bypass(
     assert unscoped.tickers == []
     assert unscoped.cache_bypass is True
     assert unscoped.cache_scope_key == "BYPASS"
+
+
+def test_canonicalize_for_embedding_maps_aliases_without_touching_vnd_units(
+    normalizer: QueryNormalizer,
+) -> None:
+    c1 = normalizer.canonicalize_for_embedding(
+        "Doanh thu thuần năm 2024 của Vinamilk tính theo tỷ VND là bao nhiêu?"
+    )
+    assert "VNM" in c1
+    assert "vinamilk" not in c1.lower()
+    assert "tỷ VND" in c1
+
+    c2 = normalizer.canonicalize_for_embedding(
+        "Lợi nhuận gộp năm 2024 của Tập đoàn Hòa Phát đạt mức nào?"
+    )
+    assert "HPG" in c2
+    assert "hòa phát" not in c2.lower()
+

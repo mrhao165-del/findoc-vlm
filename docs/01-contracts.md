@@ -192,7 +192,7 @@ class NormalizedQuery(BaseModel):
     quarters: list[str] = Field(default_factory=list, description="e.g. ['Q4']")
     cache_bypass: bool = Field(
         default=False,
-        description="True when len(tickers) == 0 OR len(tickers) > 1 OR multi-year comparison",
+        description="True when len(tickers) != 1 OR len(years) > 1 OR len(quarters) > 1",
     )
     cache_scope_key: str = Field(
         default="UNSCOPED",
@@ -211,8 +211,8 @@ class NormalizedQuery(BaseModel):
      1. NOT matched by `unit_context_blocklist`, AND
      2. Either exact UPPERCASE word boundary (`\bGAS\b`) paired with financial/equity context OR explicitly preceded by a Vietnamese ticker cue (`mã`, `cổ phiếu`, `cp`, `ctcp`, `công ty`, `ticker`).
    - Lowercase occurrences (`"net margin"`, `"gas price"`, `"ceo của..."`) MUST NEVER match.
-4. **Multi-Ticker / Unscoped Cache Safety:**
-   - If `len(tickers) != 1` (either 0 tickers or >=2 tickers like *"So sánh VNM và HPG"*), set `cache_bypass = True` so Semantic Cache NEVER returns a single-company answer for a cross-company or ambiguous query.
+4. **Multi-Ticker / Multi-Period / Unscoped Cache Safety:**
+   - If `len(tickers) != 1` (either 0 tickers or >=2 tickers like *"So sánh VNM và HPG"*) OR `len(years) > 1` OR `len(quarters) > 1`, set `cache_bypass = True` so Semantic Cache NEVER returns a single-company or single-period answer for a cross-company/cross-period/ambiguous query.
 
 ---
 
@@ -351,9 +351,11 @@ Returns `{ "status": "ok", "qdrant": "up|down", "redis": "up|down", "vllm_config
 ## 7. Redis Semantic Cache & Model Router Rules {#cache-router-contract}
 
 ### 7.1 Redis Stack Vector Index (`idx:findoc_semantic_cache`)
+- **Eviction & Isolation Policy:** Local Redis Stack runs with `--maxmemory 512mb --maxmemory-policy volatile-lru`. Every Semantic Cache hash (`findoc:semcache:*`) is written with explicit `EX 86400` (`TTL=86400s`), whereas Celery broker queues, active job metadata (`findoc:job:*`), and DLQ records (`findoc:dlq`) on DB 1 carry NO TTL so LRU eviction NEVER drops ingestion jobs or DLQ state.
 - **Stored Fields:**
-  - `ticker` (`TAG`)
-  - `fiscal_year` (`TAG`, stringified e.g. `"2024"` or `"ANY"`)
+  - `ticker` (`TAG`, uppercase 3-letter ticker)
+  - `fiscal_year` (`TAG`, stringified e.g. `"2024"` or explicit `"ANY"` — NEVER empty string `""`)
+  - `fiscal_quarter` (`TAG`, `"Q1"|"Q2"|"Q3"|"Q4"` or explicit `"ANY"` — NEVER empty string `""`; prevents Q1 vs Q4 cache collision within the same ticker and year)
   - `pipeline` (`TAG`, `"ocr"` or `"vision"`)
   - `extract_structured` (`TAG`, `"true"` or `"false"`)
   - `query_embedding` (`VECTOR FLAT` / `HNSW`, `FLOAT32`, `DIM=1024`, `DISTANCE_METRIC=COSINE`)
@@ -363,7 +365,7 @@ Returns `{ "status": "ok", "qdrant": "up|down", "redis": "up|down", "vllm_config
   - ONLY execute lookup when `use_cache == True` AND `normalized_query.cache_bypass == False`.
   - Pre-filter BEFORE vector similarity:
     ```text
-    (@ticker:{VNM} @fiscal_year:{2024} @pipeline:{ocr} @extract_structured:{true})=>[KNN 1 @query_embedding $vec AS vector_distance]
+    (@ticker:{VNM} @fiscal_year:{2024} @fiscal_quarter:{ANY} @pipeline:{ocr} @extract_structured:{true})=>[KNN 1 @query_embedding $vec AS vector_distance]
     ```
   - **Cache Hit Condition:** `cosine_similarity = 1.0 - vector_distance >= 0.92`.
   - **TTL:** `86400` seconds (24h). Do NOT cache responses where `accounting_check.status == "mismatch"`.

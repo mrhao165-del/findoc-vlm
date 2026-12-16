@@ -1,0 +1,53 @@
+# Isolated Python 3.11 CPU image for Pipeline A Docling OCR & Celery Async Ingestion Worker.
+# Installs CPU-only PyTorch wheel first to prevent multi-GB CUDA wheels on local disk,
+# and forces `INGEST_DENSE_ENCODER=onnx_int8` + `--pool=solo --concurrency=1` to stay < 2048m RAM.
+
+FROM python:3.11-slim-bookworm AS builder
+
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_NO_CACHE=1
+
+RUN pip install --no-cache-dir uv==0.5.24
+
+WORKDIR /build
+COPY envs/docling/pyproject.toml /build/pyproject.toml
+
+RUN uv venv /opt/venv \
+    && uv pip install --python /opt/venv/bin/python \
+        --index-url https://download.pytorch.org/whl/cpu \
+        torch torchvision \
+    && uv pip install --python /opt/venv/bin/python \
+        --extra-index-url https://download.pytorch.org/whl/cpu \
+        --index-strategy unsafe-best-match \
+        -r /build/pyproject.toml
+
+
+FROM python:3.11-slim-bookworm AS runtime
+
+ENV PATH="/opt/venv/bin:$PATH" \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONPATH=/app \
+    HF_HOME=/app/cache/hf_home \
+    HF_HUB_CACHE=/app/cache/hf_home/hub \
+    INGEST_DENSE_ENCODER=onnx_int8 \
+    INGEST_OCR_ENGINE=docling
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 1000 findoc \
+    && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash findoc
+
+WORKDIR /app
+COPY --from=builder /opt/venv /opt/venv
+COPY configs /app/configs
+COPY src /app/src
+
+RUN mkdir -p /app/data /app/cache /app/reports \
+    && chown -R findoc:findoc /app
+
+USER findoc
+
+CMD ["celery", "-A", "src.ingestion.worker.celery_app", "worker", "--loglevel=info", "--pool=solo", "--concurrency=1"]

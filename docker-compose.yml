@@ -1,12 +1,11 @@
 # 16 GB Windows/WSL2-safe Docker Compose stack.
 # ALWAYS start with explicit profiles:
-#   docker compose --profile core up -d
+#   docker compose --profile core --profile ingest up -d
 # ALWAYS stop completely BEFORE starting `kind` Kubernetes in Phase 5:
 #   docker compose --profile core --profile ingest --profile loadtest down
 #
-# Phase 0 provisions `qdrant` and `redis-stack` under `--profile core`.
-# Phase 4 appends `gateway` (`--profile core`), `celery-worker` (`--profile ingest`),
-# and `k6` (`--profile loadtest`).
+# Combined `--profile core --profile ingest` memory caps stay within 8 GB WSL2 cap
+# (live `docker stats --no-stream` verification gate: < 5.5 GiB).
 
 services:
   qdrant:
@@ -37,7 +36,9 @@ services:
     ports:
       - "6379:6379"
     environment:
-      REDIS_ARGS: "--maxmemory 512mb --maxmemory-policy allkeys-lru --save 60 1000"
+      # `volatile-lru` evicts ONLY TTL-bearing Semantic Cache entries (DB 0, EX 86400),
+      # guaranteeing Celery broker queues, active job state, and DLQ (DB 1, no TTL) are never evicted.
+      REDIS_ARGS: "--maxmemory 512mb --maxmemory-policy volatile-lru --save 60 1000"
     volumes:
       - ./data/redis_data:/data
     healthcheck:
@@ -47,3 +48,92 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.app
+      args:
+        GIT_COMMIT: "${GIT_COMMIT:-dd789bf}"
+    image: findoc-vlm-gateway:latest
+    container_name: findoc-gateway
+    profiles: ["core"]
+    mem_limit: 1536m
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      GATEWAY_PORT: "8080"
+      QDRANT_URL: "http://qdrant:6333"
+      REDIS_URL: "redis://redis-stack:6379/0"
+      CELERY_BROKER_URL: "redis://redis-stack:6379/1"
+      HF_HOME: "/app/cache/hf_home"
+      HF_HUB_CACHE: "/app/cache/hf_home/hub"
+      GATEWAY_API_CACHE_DB: "/app/cache/gateway_api_responses.sqlite"
+      PRELOAD_ENCODER: "true"
+    volumes:
+      - ./cache/hf_home:/app/cache/hf_home
+      - ./cache:/app/cache
+      - ./data:/app/data
+      - ./configs:/app/configs:ro
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      redis-stack:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3); assert r.status == 200"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+    restart: unless-stopped
+
+  celery-worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.docling
+    image: findoc-vlm-docling:latest
+    container_name: findoc-celery-worker
+    profiles: ["ingest"]
+    mem_limit: 2048m
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QDRANT_URL: "http://qdrant:6333"
+      CELERY_BROKER_URL: "redis://redis-stack:6379/1"
+      HF_HOME: "/app/cache/hf_home"
+      HF_HUB_CACHE: "/app/cache/hf_home/hub"
+      INGEST_DENSE_ENCODER: "onnx_int8"
+      INGEST_OCR_ENGINE: "docling"
+      INGEST_RETRY_BASE_SECONDS: "${INGEST_RETRY_BASE_SECONDS:-2.0}"
+    volumes:
+      - ./cache/hf_home:/app/cache/hf_home
+      - ./data:/app/data
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      redis-stack:
+        condition: service_healthy
+    restart: unless-stopped
+
+  k6:
+    image: grafana/k6:0.55.0
+    container_name: findoc-k6
+    profiles: ["loadtest"]
+    mem_limit: 512m
+    environment:
+      GATEWAY_URL: "http://gateway:8080"
+      USE_CACHE: "${K6_USE_CACHE:-true}"
+      VUS: "${K6_VUS:-50}"
+      DURATION: "${K6_DURATION:-60s}"
+      RAMP_UP: "${K6_RAMP_UP:-10s}"
+      RAMP_DOWN: "${K6_RAMP_DOWN:-5s}"
+      EXTRACT_STRUCTURED: "${K6_EXTRACT_STRUCTURED:-true}"
+    volumes:
+      - ./loadtest:/scripts:ro
+      - ./reports:/reports
+    command: ["run", "--summary-export", "/reports/smoke/k6_summary.json", "/scripts/query_load.js"]
