@@ -1,0 +1,32 @@
+# Production GPU vLLM Serving Image for FinDoc-VLM (Qwen2.5-VL-7B SFT+DPO AWQ)
+# Base tag is pinned for Qwen2.5-VL + AWQ W4A16 + XGrammar structured output parity.
+# NOTE: Do NOT build/pull this multi-GB CUDA image on the 16 GB Windows laptop;
+# deploy on cloud GPU (Modal L4 / Kubernetes GPU node pool via values-gpu.yaml).
+
+FROM vllm/vllm-openai:v0.8.5.post1
+
+LABEL org.opencontainers.image.title="FinDoc-VLM vLLM Serving" \
+      org.opencontainers.image.description="Pinned vLLM OpenAI server for FinDoc-VLM Qwen2.5-VL-7B AWQ with pixel-parity lock" \
+      org.opencontainers.image.source="https://github.com/mrhao165-del/findoc-vlm"
+
+# Locked parity constants from src/contracts/constants.py & docs/01-contracts.md
+ENV IMAGE_DPI="150" \
+    VLM_MIN_PIXELS="200704" \
+    VLM_MAX_PIXELS="1003520" \
+    VLLM_MODEL_NAME="Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq" \
+    HF_HUB_ENABLE_HF_TRANSFER="1"
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=180s --retries=5 \
+    CMD python3 -c "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); assert r.status == 200"
+
+CMD ["--model", "Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq", \
+     "--host", "0.0.0.0", \
+     "--port", "8000", \
+     "--dtype", "bfloat16", \
+     "--max-model-len", "8192", \
+     "--max-num-seqs", "32", \
+     "--gpu-memory-utilization", "0.90", \
+     "--mm-processor-kwargs", "{\"min_pixels\": 200704, \"max_pixels\": 1003520}", \
+     "--limit-mm-per-prompt", "{\"image\": 1}"]

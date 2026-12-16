@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-config
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+data:
+  GATEWAY_PORT: {{ .Values.gateway.port | quote }}
+  GIT_COMMIT: {{ .Values.global.gitCommit | quote }}
+  QDRANT_URL: {{ printf "http://%s-qdrant:%d" (include "findoc-vlm.fullname" .) (int .Values.qdrant.port) | quote }}
+  REDIS_URL: {{ printf "redis://%s-redis:%d/0" (include "findoc-vlm.fullname" .) (int .Values.redis.port) | quote }}
+  CELERY_BROKER_URL: {{ printf "redis://%s-redis:%d/1" (include "findoc-vlm.fullname" .) (int .Values.redis.port) | quote }}
+  {{- if and .Values.gateway.useInClusterVllm .Values.vllm.enabled }}
+  VLLM_BASE_URL: {{ printf "http://%s-vllm:%d/v1" (include "findoc-vlm.fullname" .) (int .Values.vllm.port) | quote }}
+  {{- else }}
+  VLLM_BASE_URL: {{ .Values.gateway.vllmBaseUrl | quote }}
+  {{- end }}
+  VLLM_MODEL_NAME: {{ .Values.gateway.vllmModelName | quote }}
+  VLLM_TIMEOUT_SECONDS: {{ .Values.gateway.vllmTimeoutSeconds | quote }}
+  VLLM_MAX_TOKENS: {{ .Values.gateway.vllmMaxTokens | quote }}
+  SEMANTIC_CACHE_THRESHOLD: {{ .Values.gateway.semanticCacheThreshold | quote }}
+  SEMANTIC_CACHE_TTL_SECONDS: {{ .Values.gateway.semanticCacheTtlSeconds | quote }}
+  RETRIEVAL_MIN_SCORE: {{ .Values.gateway.retrievalMinScore | quote }}
+  GEMINI_FALLBACK_MODEL: {{ .Values.gateway.geminiFallbackModel | quote }}
+  MAX_API_BUDGET_USD: {{ .Values.gateway.maxApiBudgetUsd | quote }}
+  LANGFUSE_HOST: {{ .Values.gateway.langfuseHost | quote }}
+  DEMO_MODE: {{ .Values.gateway.demoMode | quote }}
+  DEMO_RATE_LIMIT_RPM: {{ .Values.gateway.demoRateLimitRpm | quote }}
+  PRELOAD_ENCODER: {{ .Values.gateway.preloadEncoder | quote }}
+  HF_HOME: "/app/cache/hf_home"
+  HF_HUB_CACHE: "/app/cache/hf_home/hub"
+  GATEWAY_API_CACHE_DB: "/tmp/gateway_api_responses.sqlite"
+  INGEST_OCR_ENGINE: {{ .Values.worker.ocrEngine | quote }}
+  INGEST_DENSE_ENCODER: {{ .Values.worker.denseEncoder | quote }}
+  INGEST_RETRY_BASE_SECONDS: {{ .Values.worker.retryBaseSeconds | quote }}

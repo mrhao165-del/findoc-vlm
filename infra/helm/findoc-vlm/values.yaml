@@ -1,0 +1,139 @@
+# Default 16 GB-safe CPU stack values for local `kind` Kubernetes verification.
+# Use `-f values-gpu.yaml` for production NVIDIA GPU clusters with vLLM enabled.
+
+global:
+  imagePullPolicy: IfNotPresent
+  gitCommit: "91d83d2"
+
+qdrant:
+  image:
+    repository: qdrant/qdrant
+    tag: "v1.20.3"
+  port: 6333
+  grpcPort: 6334
+  onDiskPayload: true
+  persistence:
+    enabled: false
+    size: 5Gi
+    storageClassName: ""
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 1536Mi
+
+redis:
+  image:
+    repository: redis/redis-stack-server
+    tag: "7.4.0-v3"
+  port: 6379
+  # volatile-lru evicts ONLY TTL Semantic Cache keys (DB 0), protecting Celery queues/DLQ (DB 1).
+  maxMemory: "512mb"
+  maxMemoryPolicy: "volatile-lru"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 768Mi
+
+gateway:
+  replicas: 1
+  image:
+    repository: findoc-vlm-gateway
+    tag: "latest"
+  port: 8080
+  preloadEncoder: true
+  useInClusterVllm: false
+  vllmBaseUrl: "http://127.0.0.1:8000/v1"
+  vllmModelName: "Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq"
+  vllmTimeoutSeconds: "90"
+  vllmMaxTokens: "2048"
+  semanticCacheThreshold: "0.92"
+  semanticCacheTtlSeconds: "86400"
+  retrievalMinScore: "0.35"
+  geminiFallbackModel: "gemini-3.5-flash-lite"
+  maxApiBudgetUsd: "3.0"
+  langfuseHost: "https://cloud.langfuse.com"
+  demoMode: false
+  demoRateLimitRpm: 10
+  hostHfCache:
+    enabled: false
+    hostPath: "/var/findoc-cache/hf_home"
+  resources:
+    requests:
+      cpu: 250m
+      memory: 768Mi
+    limits:
+      cpu: 1500m
+      memory: 1536Mi
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 70
+
+worker:
+  enabled: true
+  replicas: 1
+  image:
+    repository: findoc-vlm-docling
+    tag: "latest"
+  ocrEngine: "docling"
+  denseEncoder: "onnx_int8"
+  retryBaseSeconds: "2.0"
+  hostHfCache:
+    enabled: false
+    hostPath: "/var/findoc-cache/hf_home"
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 1500m
+      memory: 2048Mi
+
+vllm:
+  enabled: false
+  replicas: 1
+  image:
+    repository: vllm/vllm-openai
+    tag: "v0.8.5.post1"
+  port: 8000
+  model: "Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq"
+  dtype: "bfloat16"
+  maxModelLen: 8192
+  maxNumSeqs: 32
+  gpuMemoryUtilization: "0.90"
+  # Locked pixel parity constants matching src/contracts/constants.py & docs/01-contracts.md
+  minPixels: 200704
+  maxPixels: 1003520
+  resources:
+    requests:
+      cpu: "4"
+      memory: "16Gi"
+      nvidia.com/gpu: "1"
+    limits:
+      cpu: "8"
+      memory: "24Gi"
+      nvidia.com/gpu: "1"
+  nodeSelector: {}
+  tolerations:
+    - key: "nvidia.com/gpu"
+      operator: "Exists"
+      effect: "NoSchedule"
+
+secrets:
+  create: true
+  existingSecret: ""
+  # Override via `--set-string` or external Secrets Manager in production; NEVER commit live keys.
+  qdrantApiKey: ""
+  vllmApiKey: "not-needed"
+  geminiApiKey: ""
+  langfusePublicKey: ""
+  langfuseSecretKey: ""
+  demoAdminKey: ""
+  hfToken: ""

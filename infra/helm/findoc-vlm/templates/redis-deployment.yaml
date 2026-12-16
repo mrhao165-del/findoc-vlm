@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-redis-stack
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis-stack
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "redis-stack") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "redis-stack") | nindent 8 }}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: redis-stack
+          image: "{{ .Values.redis.image.repository }}:{{ .Values.redis.image.tag }}"
+          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          ports:
+            - name: redis
+              containerPort: {{ .Values.redis.port }}
+              protocol: TCP
+          env:
+            - name: REDIS_ARGS
+              value: {{ printf "--maxmemory %s --maxmemory-policy %s --save 60 1000" .Values.redis.maxMemory .Values.redis.maxMemoryPolicy | quote }}
+          readinessProbe:
+            exec:
+              command:
+                - redis-cli
+                - ping
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            exec:
+              command:
+                - redis-cli
+                - ping
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.redis.resources | nindent 12 }}
+          volumeMounts:
+            - name: redis-data
+              mountPath: /data
+      volumes:
+        - name: redis-data
+          emptyDir: {}

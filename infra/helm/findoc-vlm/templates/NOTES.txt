@@ -1,0 +1,17 @@
+FinDoc-VLM Helm release "{{ .Release.Name }}" deployed in namespace "{{ .Release.Namespace }}".
+
+1. Check Pods and HPA:
+   kubectl get pods -n {{ .Release.Namespace }}
+   kubectl get hpa -n {{ .Release.Namespace }}
+
+2. Port-forward the FastAPI Gateway (:{{ .Values.gateway.port }}):
+   kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "findoc-vlm.fullname" . }}-gateway {{ .Values.gateway.port }}:{{ .Values.gateway.port }}
+
+3. Verify live health:
+   curl.exe -fsS http://127.0.0.1:{{ .Values.gateway.port }}/health
+{{- if .Values.vllm.enabled }}
+
+GPU Serving Enabled:
+   In-cluster vLLM Service: http://{{ include "findoc-vlm.fullname" . }}-vllm:{{ .Values.vllm.port }}/v1
+   Model: {{ .Values.vllm.model }} (min_pixels={{ .Values.vllm.minPixels }}, max_pixels={{ .Values.vllm.maxPixels }})
+{{- end }}

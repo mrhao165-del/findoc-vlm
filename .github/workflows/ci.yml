@@ -25,10 +25,10 @@ jobs:
           uv pip install --python .venv/bin/python -r envs/app/pyproject.toml --extra dev
 
       - name: Lint with Ruff
-        run: .venv/bin/ruff check --config envs/app/pyproject.toml src tests benchmarks scripts
+        run: .venv/bin/ruff check --config envs/app/pyproject.toml src tests benchmarks scripts infra/modal demo_ui
 
-      - name: Typecheck contracts, eval, data, vectorstore, ingestion, training, gateway & benchmarks with mypy
-        run: .venv/bin/mypy --config-file envs/app/pyproject.toml src/contracts src/eval src/data src/vectorstore src/ingestion src/training src/gateway benchmarks
+      - name: Typecheck contracts, eval, data, vectorstore, ingestion, training, gateway, benchmarks & scripts with mypy
+        run: .venv/bin/mypy --config-file envs/app/pyproject.toml src/contracts src/eval src/data src/vectorstore src/ingestion src/training src/gateway benchmarks scripts
 
       - name: Run full offline unit test suite
         run: .venv/bin/pytest tests/ -v

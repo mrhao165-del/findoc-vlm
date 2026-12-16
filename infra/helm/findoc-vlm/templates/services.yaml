@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-gateway
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+    app.kubernetes.io/component: gateway
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: {{ .Values.gateway.port }}
+      targetPort: http
+      protocol: TCP
+  selector:
+    {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "gateway") | nindent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-qdrant
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+    app.kubernetes.io/component: qdrant
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: {{ .Values.qdrant.port }}
+      targetPort: http
+      protocol: TCP
+    - name: grpc
+      port: {{ .Values.qdrant.grpcPort }}
+      targetPort: grpc
+      protocol: TCP
+  selector:
+    {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "qdrant") | nindent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-redis
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis-stack
+spec:
+  type: ClusterIP
+  ports:
+    - name: redis
+      port: {{ .Values.redis.port }}
+      targetPort: redis
+      protocol: TCP
+  selector:
+    {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "redis-stack") | nindent 4 }}
+{{- if .Values.vllm.enabled }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-vllm
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+    app.kubernetes.io/component: vllm-gpu
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: {{ .Values.vllm.port }}
+      targetPort: http
+      protocol: TCP
+  selector:
+    {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "vllm-gpu") | nindent 4 }}
+{{- end }}

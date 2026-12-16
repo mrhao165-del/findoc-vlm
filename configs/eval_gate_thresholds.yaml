@@ -1,0 +1,33 @@
+# Locked Automated CI/CD Eval Gate Thresholds (ADR/004 & docs/phases/phase-5-mlops-k8s.md)
+# NEVER lower thresholds silently to force a green CI build; any change requires an ADR.
+
+version: "1.0"
+model_registry_name: "findoc-qwen2.5-vl-7b-sft-dpo-awq"
+target_model_variant: "Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq"
+candidate_alias: "Staging"
+production_alias: "Production"
+
+provenance_locks:
+  required_mode: "full"
+  required_dvc_data_hash: "e103ec7e4d4460ee5583404f16185994418bca1dfbee74cce510b8b7a3895794"
+  required_sample_size_min: 200
+  required_image_dpi: 150
+  required_vlm_min_pixels: 200704
+  required_vlm_max_pixels: 1003520
+
+# Quality, Accounting, Serving & LLMOps Isolation Gates
+# Note on `min_accounting_verified_rate: 0.45`:
+#   On the 210-page held-out test split, only 13 balance-sheet pages contain full grand-total pairs.
+#   Flagship 7B SFT+DPO AWQ achieves 46.2% (6/13) offline (vs Base 3B 30.8%), while online requests
+#   are guarded by Phase 4's deterministic Python `verify_accounting()` + Gemini fallback (100% 13/13).
+thresholds:
+  min_unconstrained_json_validity: 0.90
+  min_field_f1: 0.60
+  min_teds_full: 0.85
+  min_teds_struct: 0.88
+  min_accounting_verified_rate: 0.45
+  max_ttft_p95_c32_ms: 1500.0
+  min_throughput_c32_tok_s: 400.0
+  max_serving_failed_requests: 0
+  max_cross_ticker_leakage: 0
+  max_loadtest_failed_rate: 0.01

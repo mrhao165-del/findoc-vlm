@@ -303,8 +303,15 @@ class ModelRouter:
                 return self._cached_rtt_ms
 
             t0 = time.perf_counter()
+            probe_headers: dict[str, str] = {}
+            if self.settings.vllm_api_key.strip():
+                probe_headers["Authorization"] = f"Bearer {self.settings.vllm_api_key.strip()}"
             try:
-                resp = await self.http_client.get(self.settings.vllm_health_url, timeout=5.0)
+                resp = await self.http_client.get(
+                    self.settings.vllm_health_url,
+                    headers=probe_headers,
+                    timeout=5.0,
+                )
                 if resp.status_code < 500:
                     rtt = round((time.perf_counter() - t0) * 1000.0, 3)
                     self._cached_rtt_ms = rtt

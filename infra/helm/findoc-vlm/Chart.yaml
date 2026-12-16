@@ -1,0 +1,14 @@
+apiVersion: v2
+name: findoc-vlm
+description: FinDoc-VLM — Multimodal Vietnamese Financial Document Intelligence & LLMOps Platform
+type: application
+version: 0.5.0
+appVersion: "0.5.0"
+keywords:
+  - findoc-vlm
+  - llmops
+  - vlm
+  - qdrant
+  - redis-stack
+  - vllm
+home: https://github.com/mrhao165-del/findoc-vlm

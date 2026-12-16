@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pydantic import Field
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from src.contracts.constants import (
@@ -24,6 +24,7 @@ class GatewaySettings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
+        populate_by_name=True,
     )
 
     gateway_port: int = Field(default=GATEWAY_DEFAULT_PORT, ge=1, le=65535)
@@ -54,7 +55,10 @@ class GatewaySettings(BaseSettings):
 
     langfuse_public_key: str = Field(default="")
     langfuse_secret_key: str = Field(default="")
-    langfuse_host: str = Field(default="https://cloud.langfuse.com")
+    langfuse_host: str = Field(
+        default="https://cloud.langfuse.com",
+        validation_alias=AliasChoices("LANGFUSE_HOST", "LANGFUSE_BASE_URL", "langfuse_host"),
+    )
 
     demo_mode: bool = Field(default=False)
     demo_admin_key: str = Field(default="")

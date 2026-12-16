@@ -1,0 +1,10 @@
+# Copy to `terraform.tfvars` locally (gitignored) — NEVER commit live cloud credentials.
+project_name                       = "findoc-vlm"
+environment                        = "prod"
+aws_region                         = "us-east-1"
+bucket_name                        = "findoc-vlm-artifacts-example-001"
+s3_endpoint_url                    = ""
+offline_validation                 = false
+artifact_retention_days            = 90
+noncurrent_version_expiration_days = 30
+create_iam_policy                  = true

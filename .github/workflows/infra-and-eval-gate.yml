@@ -1,0 +1,100 @@
+name: FinDoc-VLM Phase 5 — Helm, Terraform & Automated Eval Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  helm-and-k8s-validate:
+    name: Helm Lint & Kubeconform (CPU + GPU Manifests)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.17.0
+
+      - name: Install kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz \
+            | tar -xz -C /usr/local/bin kubeconform
+          kubeconform -v
+
+      - name: Helm lint (default CPU values)
+        run: helm lint infra/helm/findoc-vlm
+
+      - name: Helm lint (production GPU overlay)
+        run: helm lint infra/helm/findoc-vlm -f infra/helm/findoc-vlm/values-gpu.yaml
+
+      - name: Validate CPU manifests with kubeconform -strict
+        run: |
+          helm template findoc infra/helm/findoc-vlm \
+            | kubeconform -strict -summary
+
+      - name: Validate GPU manifests (vllm-gpu + HPA) with kubeconform -strict
+        run: |
+          helm template findoc infra/helm/findoc-vlm -f infra/helm/findoc-vlm/values-gpu.yaml \
+            | kubeconform -strict -summary
+
+  terraform-validate:
+    name: Scope-Locked Terraform Format, Validate & TFLint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.55.1
+
+      - name: Terraform fmt check
+        run: terraform -chdir=infra/terraform fmt -check -recursive
+
+      - name: Terraform init (backend disabled) & validate
+        run: |
+          terraform -chdir=infra/terraform init -backend=false
+          terraform -chdir=infra/terraform validate
+
+      - name: Run TFLint
+        run: |
+          tflint --chdir=infra/terraform --init
+          tflint --chdir=infra/terraform
+
+  automated-eval-gate:
+    name: Automated Eval Gate (ADR-004 Verified Reports & MLflow Tests)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python 3.11
+        run: uv python install 3.11
+
+      - name: Create isolated envs/app virtualenv
+        run: |
+          uv venv --python 3.11 .venv
+          uv pip install --python .venv/bin/python -r envs/app/pyproject.toml --extra dev
+
+      - name: Run Eval Gate & Phase 5 Infra Contract Tests
+        run: .venv/bin/pytest tests/test_mlflow_gate.py tests/test_phase5_infra_contracts.py -v
+
+      - name: Enforce Locked Promotion Thresholds on Full Reports
+        run: |
+          .venv/bin/python -m src.eval.mlflow_gate \
+            --source reports \
+            --thresholds configs/eval_gate_thresholds.yaml \
+            --dry-run

@@ -1,0 +1,104 @@
+{{- if .Values.vllm.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-vllm-gpu
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+    app.kubernetes.io/component: vllm-gpu
+spec:
+  replicas: {{ .Values.vllm.replicas }}
+  selector:
+    matchLabels:
+      {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "vllm-gpu") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "vllm-gpu") | nindent 8 }}
+    spec:
+      enableServiceLinks: false
+      {{- with .Values.vllm.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.vllm.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: vllm-gpu
+          image: "{{ .Values.vllm.image.repository }}:{{ .Values.vllm.image.tag }}"
+          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          args:
+            - "--model"
+            - {{ .Values.vllm.model | quote }}
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - {{ .Values.vllm.port | quote }}
+            - "--dtype"
+            - {{ .Values.vllm.dtype | quote }}
+            - "--max-model-len"
+            - {{ .Values.vllm.maxModelLen | quote }}
+            - "--max-num-seqs"
+            - {{ .Values.vllm.maxNumSeqs | quote }}
+            - "--gpu-memory-utilization"
+            - {{ .Values.vllm.gpuMemoryUtilization | quote }}
+            - "--mm-processor-kwargs"
+            - {{ printf "{\"min_pixels\": %d, \"max_pixels\": %d}" (int .Values.vllm.minPixels) (int .Values.vllm.maxPixels) | quote }}
+            - "--limit-mm-per-prompt"
+            - "{\"image\": 1}"
+          ports:
+            - name: http
+              containerPort: {{ .Values.vllm.port }}
+              protocol: TCP
+          env:
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "findoc-vlm.secretName" . }}
+                  key: HF_TOKEN
+            - name: VLLM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "findoc-vlm.secretName" . }}
+                  key: VLLM_API_KEY
+            - name: HF_HUB_ENABLE_HF_TRANSFER
+              value: "1"
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.vllm.resources | nindent 12 }}
+          volumeMounts:
+            - name: dshm
+              mountPath: /dev/shm
+            - name: hf-cache
+              mountPath: /root/.cache/huggingface
+      volumes:
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 4Gi
+        - name: hf-cache
+          emptyDir: {}
+{{- end }}

@@ -1,0 +1,11 @@
+# Single-node lightweight `kind` cluster config template for 16 GB Windows/WSL2 laptop.
+# `infra/k8s/verify_kind.ps1` replaces `__HOST_HF_CACHE_PATH__` with the resolved absolute
+# path to `<repo_root>/cache/hf_home` so `kind` pods reuse cached `Xenova/bge-m3` ONNX INT8
+# weights directly from Drive D: without re-downloading onto Drive C:.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: __HOST_HF_CACHE_PATH__
+        containerPath: /var/findoc-cache/hf_home

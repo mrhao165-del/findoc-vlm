@@ -14,7 +14,7 @@ Package `FinDoc-VLM` for production-grade deployment, 24/7 public demo availabil
     - `scripts/seed_demo_cloud.py`: seeds 300–500 curated VN30 pages into **Qdrant Cloud (1 GB Free Tier)** and initializes **Redis Cloud (30 MB Free Tier, RediSearch enabled — NOT Upstash)**
     - Optional lightweight UI (`demo_ui/` — Gradio/Streamlit on Hugging Face Spaces or Next.js on Vercel) calling Modal Gateway HTTPS URL
   - Scope-locked Terraform (`infra/terraform/`): Cloudflare R2 / S3 artifact bucket for DVC + MLflow artifacts + least-privilege IAM policy, validated in CI (`terraform fmt -check`, `terraform validate`, `tflint`, `terraform plan`)
-  - Automated CI/CD Eval Gate (`.github/workflows/infra-and-eval-gate.yml` + `src/eval/mlflow_gate.py`): reads **DagsHub MLflow** candidate metrics and enforces promotion thresholds before setting the `Production` alias
+  - Automated CI/CD Eval Gate (`.github/workflows/infra-and-eval-gate.yml` + `src/eval/mlflow_gate.py`): per **`ADR/004-mlflow-local-and-report-eval-gate.md`** (DagsHub closed new signups), validates flagship candidate metrics from local/remote MLflow (`--source mlflow`) and committed `reports/full/*.json` (`--source reports` in GitHub Actions) against `configs/eval_gate_thresholds.yaml` before promoting the `@Production` alias
   - Final CV & README Benchmark Summary aggregation (`reports/full/FINAL_BENCHMARK_SUMMARY.md`)
 - **OUT OF SCOPE:**
   - DO NOT provision a live paid GKE / EKS / AKS GPU cluster via Terraform
@@ -69,7 +69,7 @@ The Agent MUST run and paste verbatim outputs:
   - `curl.exe -fsS https://<modal-gateway-url>/health` returns `200 OK` (`qdrant: "up"`, `redis: "up"`, `vllm_configured: true`)
   - Send identical VN30 query twice to `POST https://<modal-gateway-url>/v1/query`: 1st request returns `cache_hit: false` (real Modal vLLM response + Langfuse trace), 2nd request returns `cache_hit: true` (`< 150ms`) from Redis Cloud RediSearch
   - Unauthenticated `POST https://<modal-gateway-url>/v1/ingest` returns `401/403` when `DEMO_MODE=true`
-- `python -m src.eval.mlflow_gate --dry-run` against DagsHub MLflow verifies real Phase 3 candidate run against `configs/eval_gate_thresholds.yaml`.
+- `python -m src.eval.mlflow_gate --source mlflow --dry-run` (against local `./mlruns` synced via `--sync-from-reports`, or configured `MLFLOW_TRACKING_URI`) and `python -m src.eval.mlflow_gate --source reports --dry-run` verify the real Phase 3/4 flagship candidate against `configs/eval_gate_thresholds.yaml` (see `ADR/004`).
 
 ## 7. Failure & Escalation Policy
 - If `kind`, `helm`, `kubeconform`, or `terraform` CLIs are not installed locally on Windows: do NOT skip validation; report the exact missing CLI binary name and provide exact `winget` / `choco` install commands (and ensure GitHub Actions workflow runs all four tools automatically on PRs).

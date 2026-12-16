@@ -1,0 +1,78 @@
+{{- if .Values.worker.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-celery-worker
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+    app.kubernetes.io/component: celery-worker
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector:
+    matchLabels:
+      {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "celery-worker") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "celery-worker") | nindent 8 }}
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: celery-worker
+          image: "{{ .Values.worker.image.repository }}:{{ .Values.worker.image.tag }}"
+          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+          envFrom:
+            - configMapRef:
+                name: {{ include "findoc-vlm.fullname" . }}-config
+            - secretRef:
+                name: {{ include "findoc-vlm.secretName" . }}
+          # Lightweight Redis broker connectivity probe (~25 MB) instead of heavy `celery inspect`
+          startupProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import os, redis; assert redis.Redis.from_url(os.environ['CELERY_BROKER_URL']).ping()"
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import os, redis; assert redis.Redis.from_url(os.environ['CELERY_BROKER_URL']).ping()"
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import os, redis; assert redis.Redis.from_url(os.environ['CELERY_BROKER_URL']).ping()"
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.worker.resources | nindent 12 }}
+          volumeMounts:
+            - name: hf-cache
+              mountPath: /app/cache/hf_home
+      volumes:
+        - name: hf-cache
+          {{- if .Values.worker.hostHfCache.enabled }}
+          hostPath:
+            path: {{ .Values.worker.hostHfCache.hostPath | quote }}
+            type: DirectoryOrCreate
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+{{- end }}

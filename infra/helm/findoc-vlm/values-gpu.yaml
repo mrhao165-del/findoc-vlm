@@ -1,0 +1,48 @@
+# Production NVIDIA GPU overlay for FinDoc-VLM Helm Chart.
+# Validated in CI via `helm template ... -f values-gpu.yaml | kubeconform -strict -summary`.
+# Do NOT apply on local 16 GB laptop without an NVIDIA L4/A10G/A100 Kubernetes node pool.
+
+qdrant:
+  persistence:
+    enabled: true
+    size: 20Gi
+
+gateway:
+  replicas: 2
+  useInClusterVllm: true
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+vllm:
+  enabled: true
+  replicas: 1
+  image:
+    repository: vllm/vllm-openai
+    tag: "v0.8.5.post1"
+  port: 8000
+  model: "Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq"
+  dtype: "bfloat16"
+  maxModelLen: 8192
+  maxNumSeqs: 32
+  gpuMemoryUtilization: "0.90"
+  # Locked pixel parity (256*28*28 .. 1280*28*28) — NEVER diverge from Phase 3 training!
+  minPixels: 200704
+  maxPixels: 1003520
+  resources:
+    requests:
+      cpu: "4"
+      memory: "16Gi"
+      nvidia.com/gpu: "1"
+    limits:
+      cpu: "8"
+      memory: "24Gi"
+      nvidia.com/gpu: "1"
+  nodeSelector:
+    accelerator: nvidia-l4
+  tolerations:
+    - key: "nvidia.com/gpu"
+      operator: "Exists"
+      effect: "NoSchedule"

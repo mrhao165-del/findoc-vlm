@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "findoc-vlm.fullname" . }}-gateway
+  labels:
+    {{- include "findoc-vlm.labels" . | nindent 4 }}
+    app.kubernetes.io/component: gateway
+spec:
+  replicas: {{ .Values.gateway.replicas }}
+  selector:
+    matchLabels:
+      {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "gateway") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "findoc-vlm.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "component" "gateway") | nindent 8 }}
+    spec:
+      # Prevent K8s from injecting GATEWAY_PORT=tcp://... service-link env var colliding with int port!
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: gateway
+          image: "{{ .Values.gateway.image.repository }}:{{ .Values.gateway.image.tag }}"
+          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+          ports:
+            - name: http
+              containerPort: {{ .Values.gateway.port }}
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: {{ include "findoc-vlm.fullname" . }}-config
+            - secretRef:
+                name: {{ include "findoc-vlm.secretName" . }}
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.gateway.resources | nindent 12 }}
+          volumeMounts:
+            - name: hf-cache
+              mountPath: /app/cache/hf_home
+      volumes:
+        - name: hf-cache
+          {{- if .Values.gateway.hostHfCache.enabled }}
+          hostPath:
+            path: {{ .Values.gateway.hostHfCache.hostPath | quote }}
+            type: DirectoryOrCreate
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
