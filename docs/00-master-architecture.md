@@ -145,26 +145,25 @@ findoc-vlm/
 Every script in `benchmarks/` MUST emit machine-readable JSON + Markdown matching the tables below, stamped with provenance metadata (`git_commit`, `dvc_data_hash`, `mode`, `gpu_type`, `sample_size`, `timestamp_utc`).
 
 ### Table 1 — Post-Training & Structured Extraction Benchmark (Phase 1 & Phase 3)
-*Evaluated on held-out Multimodal Golden Test Set (`mode=full`, `IMAGE_DPI=150`, `VLM_MAX_PIXELS=1003520`).*
+*Evaluated on held-out Multimodal Golden Test Set (`210` samples, locked `test_manifest.json` SHA `e103ec7e4d4460ee`, `mode=full`, `IMAGE_DPI=150`, `VLM_MIN_PIXELS=200704`, `VLM_MAX_PIXELS=1003520`, Colab `NVIDIA-L4-22GB`, `concurrency=8`, zero train/test leakage).*
 
 | Model Variant | Unconstrained JSON Validity (%) | Constrained Field F1 | Table TEDS | Accounting Check Verified Rate (%) | Cost / 1,000 Pages (USD) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Base `Qwen2.5-VL-3B-Instruct` | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| Fine-tuned `Qwen2.5-VL-3B` (SFT + DPO) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| Base `Qwen2.5-VL-7B-Instruct` | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| Fine-tuned `Qwen2.5-VL-7B` (SFT only) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| Fine-tuned `Qwen2.5-VL-7B` (SFT + DPO, AWQ/FP8) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| Frontier API (`gemini-3.5-flash-lite`) | `99.0%` | `0.4480` | `0.7745` (Struct `0.8267`) | `100.0% (13/13)` | `$0.8784` |
-| Frontier API (`gemini-2.5-pro`) | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
+| Base `Qwen2.5-VL-3B-Instruct` | `0.0%` | `0.1309` | `0.4628` (Struct `0.7510`) | `30.8% (4/13)` | `$0.7815` |
+| Fine-tuned `Qwen2.5-VL-3B` (SFT + DPO) | `95.7%` | `0.6173` | `0.8982` (Struct `0.9214`) | `53.8% (7/13)` | `$1.3452` |
+| Base `Qwen2.5-VL-7B-Instruct` | `0.0%` | `0.1408` | `0.4885` (Struct `0.8014`) | `76.9% (10/13)` | `$1.7825` |
+| Fine-tuned `Qwen2.5-VL-7B` (SFT only, AWQ) | `96.7%` | `0.6678` | `0.9059` (Struct `0.9265`) | `46.2% (6/13)` | `$1.2384` |
+| Fine-tuned `Qwen2.5-VL-7B` (SFT + DPO, AWQ) | **`96.7%`** | **`0.6771`** | **`0.9087`** (Struct **`0.9276`**) | `46.2% (6/13)` | `$1.2401` |
+| Frontier API (`gemini-3.5-flash-lite`) | `99.0%` | `0.4480` | `0.7745` (Struct `0.8267`) | **`100.0% (13/13)`** | `$0.8784` |
 
 ### Table 2 — Pure vLLM GPU Serving Concurrency Benchmark (Phase 3)
-*Measured on Colab Pro `localhost:8000` (zero tunnel RTT) with `response_format={"type": "json_schema"}` enabled.*
+*Measured on Colab Pro `localhost:8000` (zero tunnel RTT, `NVIDIA-L4-22GB`, `32/32` OK & `0` failed per level, `33,116` completion tokens/level) with `response_format={"type": "json_schema"}` enabled (`Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq`, `AWQ_W4A16_ASYM`).*
 
 | Model & Quantization | GPU | Concurrency | TTFT p50 (ms) | TTFT p95 (ms) | TPOT (ms/tok) | Throughput (tok/s) | Peak VRAM (GiB) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Qwen2.5-VL-7B` (AWQ/FP8) | Colab L4 24GB | 1 | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| `Qwen2.5-VL-7B` (AWQ/FP8) | Colab L4 24GB | 8 | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
-| `Qwen2.5-VL-7B` (AWQ/FP8) | Colab L4 24GB | 32 | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
+| `Qwen2.5-VL-7B` (`AWQ_W4A16_ASYM`) | Colab `NVIDIA-L4-22GB` | 1 | `819.41` | `869.97` | `19.42` | `49.75` | `19.81` |
+| `Qwen2.5-VL-7B` (`AWQ_W4A16_ASYM`) | Colab `NVIDIA-L4-22GB` | 8 | `122.52` | `534.01` | `22.81` | `303.52` | `19.81` |
+| `Qwen2.5-VL-7B` (`AWQ_W4A16_ASYM`) | Colab `NVIDIA-L4-22GB` | 32 | `890.56` | `1169.44` | `32.30` | **`663.22`** | `19.81` |
 
 ### Table 3 — Multimodal Retrieval Ablation: Pipeline A vs Pipeline B (Phase 2)
 *Evaluated on Corpus A (`2,545` real PDF/image pages, `160` held-out queries: 80 Simple vs 80 Complex Nested/Scanned; Corpus A SHA `6261b96ff1f2d631`; Colab `Tesla-T4-15GB`; Recall@10: Pipeline A `0.2687`, Pipeline B `0.4813`).*
@@ -184,9 +183,9 @@ Every script in `benchmarks/` MUST emit machine-readable JSON + Markdown matchin
 | Binary Quantization (rescore oversampling=3.0) | `0.7490` | `130.9` | `32.83` (`p50 18.06`) | `105.52` |
 
 ### Table 4B — End-to-End Gateway & Semantic Cache Load Test (Phase 4)
-*Measured via `k6` / `Locust` (50–100 virtual users) against Local FastAPI Gateway + Redis Stack + Qdrant + Colab/Modal vLLM.*
+*Measured via `k6` (`grafana/k6:0.55.0`, 50 VUs, 60s steady + 10s ramp-up + 10s ramp-down, `1,814` total requests, `0%` HTTP error, `0` cross-ticker leakage) against Local FastAPI Gateway (`:8080`, `Xenova/bge-m3` ONNX INT8) + Redis Stack (`volatile-lru`, pre-filtered `idx:findoc_semantic_cache`) + Qdrant (`103,538` chunks, Scalar INT8, `3.84 ms` retrieval p50) + Colab Pro L4 vLLM (`Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq`) via `cloudflared` tunnel + Langfuse Cloud (`jp.cloud.langfuse.com`). Remaining `16.26%` uncached requests in Cache ON consist primarily of heavier multi-ticker `cache_bypass=True` comparisons (`83.74%` GPU call reduction; `48.64%` amortized per-request GPU cost reduction).*
 
 | Scenario | Virtual Users | Cache Hit Rate (%) | RPS | E2E Latency p50 (ms) | E2E Latency p95 (ms) | Tunnel RTT p50 (ms) | Est. Cost Reduction (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Semantic Cache OFF | 50 | 0% | `TBD` | `TBD` | `TBD` | `TBD` | 0% |
-| Semantic Cache ON (Threshold 0.92, Pre-filtered) | 50 | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` | `TBD` |
+| Semantic Cache OFF | 50 | `0.0%` | `5.71` | `4089.89` | `36773.89` | `203.98` | `0.0%` |
+| Semantic Cache ON (Threshold 0.92, Pre-filtered) | 50 | `83.74%` | `11.78` | `48.43` | `30570.74` | `181.50` | `48.64%` (`83.74%` GPU calls saved) |

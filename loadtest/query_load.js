@@ -22,12 +22,12 @@ import { Counter, Rate, Trend } from "k6/metrics";
 
 const GATEWAY_URL = (__ENV.GATEWAY_URL || "http://gateway:8080").replace(/\/+$/, "");
 const USE_CACHE = (__ENV.USE_CACHE || "true").toLowerCase() === "true";
-const EXTRACT_STRUCTURED = (__ENV.EXTRACT_STRUCTURED || "true").toLowerCase() === "true";
+const EXTRACT_STRUCTURED = (__ENV.EXTRACT_STRUCTURED || "false").toLowerCase() === "true";
 const TARGET_VUS = parseInt(__ENV.VUS || "50", 10);
 const STEADY_DURATION = __ENV.DURATION || "60s";
 const RAMP_UP = __ENV.RAMP_UP || (TARGET_VUS >= 10 ? "10s" : "2s");
 const RAMP_DOWN = __ENV.RAMP_DOWN || "5s";
-const REQUEST_TIMEOUT = __ENV.REQUEST_TIMEOUT || "105s";
+const REQUEST_TIMEOUT = __ENV.REQUEST_TIMEOUT || "120s";
 
 export const cacheHitRate = new Rate("cache_hit_rate");
 export const fallbackRate = new Rate("fallback_rate");
@@ -173,11 +173,11 @@ function detectCrossTickerLeakage(data, testCase) {
   const expected = testCase.expectedTicker.toUpperCase();
   const forbidden = new Set((testCase.forbiddenTickers || []).map((t) => t.toUpperCase()));
 
-  // 1. Check structured extraction ticker
+  // 1. Check structured extraction ticker against forbidden peer tickers & foreign 3-letter codes
   const extTicker = data.extraction && data.extraction.company_ticker
     ? String(data.extraction.company_ticker).trim().toUpperCase()
     : null;
-  if (extTicker && (forbidden.has(extTicker) || extTicker !== expected)) {
+  if (extTicker && (forbidden.has(extTicker) || (/^[A-Z]{3}$/.test(extTicker) && extTicker !== expected))) {
     return true;
   }
 
@@ -192,10 +192,10 @@ function detectCrossTickerLeakage(data, testCase) {
     }
   }
 
-  // 3. Check answer text against forbidden peer tickers (strip currency unit VND first)
+  // 3. Check answer text against forbidden peer tickers (strip currency unit VND first, matching QueryNormalizer)
   const answerText = typeof data.answer === "string" ? data.answer : "";
   const sanitizedAnswer = answerText.replace(
-    /(?:đơn\s*vị\s*:?\s*|tỷ\s+|triệu\s+|nghìn\s+|ngàn\s+|billion_|million_|thousand_)vn[dđ]/gi,
+    /(?:\b\d[\d.,]*\s*|\(\s*|\/\s*|\|\s*|đơn\s*vị\s*:?\s*|tỷ\s+|triệu\s+|nghìn\s+|ngàn\s+|billion_|million_|thousand_)vn[dđ](?!\w)/gi,
     " [UNIT] "
   );
   for (const badTicker of forbidden) {

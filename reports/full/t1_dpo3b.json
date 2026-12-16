@@ -1,0 +1,83 @@
+{
+  "provenance": {
+    "git_commit": "dd789bf",
+    "git_dirty": true,
+    "dvc_data_hash": "e103ec7e4d4460ee5583404f16185994418bca1dfbee74cce510b8b7a3895794",
+    "mode": "full",
+    "gpu_type": "NVIDIA-L4-22GB",
+    "sample_size": 210,
+    "image_dpi": 150,
+    "vlm_min_pixels": 200704,
+    "vlm_max_pixels": 1003520,
+    "timestamp_utc": "2026-12-16T06:59:25.492240Z"
+  },
+  "metrics": {
+    "provider": "vllm",
+    "model": "Heikapu/findoc-qwen2.5-vl-3b-sft-dpo",
+    "variant_label": "Fine-tuned Qwen2.5-VL-3B (SFT + DPO)",
+    "styles": {
+      "unconstrained": {
+        "metrics": {
+          "sample_size": 210,
+          "eval_mode": "unconstrained",
+          "unconstrained_json_validity_rate": 0.957143,
+          "diagnostic_fenced_json_validity_rate": 0.957143,
+          "precision": 0.683663,
+          "recall": 0.561568,
+          "field_f1": 0.61663,
+          "mean_teds_struct": 0.912566,
+          "mean_teds_full": 0.889486,
+          "accounting_applicable_count": 13,
+          "accounting_verified_count": 6,
+          "accounting_verified_rate": 0.461538,
+          "total_prompt_tokens": 260488,
+          "total_completion_tokens": 316098,
+          "total_cost_usd": 0.282645,
+          "cost_per_1k_pages_usd": 1.3459,
+          "mean_latency_ms": 47282.18
+        },
+        "run_meta": {
+          "style": "unconstrained",
+          "gpu_type": "NVIDIA-L4-22GB",
+          "concurrency": 8,
+          "max_tokens": 6000,
+          "wall_clock_seconds": 1271.903,
+          "cache_hits": 0,
+          "new_network_calls": 210,
+          "marginal_spend_usd": 0.0
+        }
+      },
+      "constrained": {
+        "metrics": {
+          "sample_size": 210,
+          "eval_mode": "constrained",
+          "unconstrained_json_validity_rate": null,
+          "diagnostic_fenced_json_validity_rate": null,
+          "precision": 0.679412,
+          "recall": 0.565589,
+          "field_f1": 0.617297,
+          "mean_teds_struct": 0.921406,
+          "mean_teds_full": 0.898192,
+          "accounting_applicable_count": 13,
+          "accounting_verified_count": 7,
+          "accounting_verified_rate": 0.538462,
+          "total_prompt_tokens": 260488,
+          "total_completion_tokens": 315902,
+          "total_cost_usd": 0.282483,
+          "cost_per_1k_pages_usd": 1.3452,
+          "mean_latency_ms": 47285.56
+        },
+        "run_meta": {
+          "style": "constrained",
+          "gpu_type": "NVIDIA-L4-22GB",
+          "concurrency": 8,
+          "max_tokens": 6000,
+          "wall_clock_seconds": 1271.173,
+          "cache_hits": 0,
+          "new_network_calls": 210,
+          "marginal_spend_usd": 0.0
+        }
+      }
+    }
+  }
+}

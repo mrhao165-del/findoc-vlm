@@ -1,0 +1,61 @@
+{
+  "provenance": {
+    "git_commit": "dd789bf",
+    "git_dirty": true,
+    "dvc_data_hash": "e103ec7e4d4460ee5583404f16185994418bca1dfbee74cce510b8b7a3895794",
+    "mode": "full",
+    "gpu_type": "NVIDIA-L4-22GB",
+    "sample_size": 32,
+    "image_dpi": 150,
+    "vlm_min_pixels": 200704,
+    "vlm_max_pixels": 1003520,
+    "timestamp_utc": "2026-12-16T05:45:36.927567Z"
+  },
+  "metrics": {
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "Heikapu/findoc-qwen2.5-vl-7b-sft-dpo-awq",
+    "quantization_label": "AWQ_W4A16_ASYM",
+    "max_tokens": 1536,
+    "levels": [
+      {
+        "concurrency": 1,
+        "requests_ok": 32,
+        "requests_failed": 0,
+        "total_completion_tokens": 33116,
+        "wall_clock_seconds": 665.621,
+        "ttft_p50_ms": 819.41,
+        "ttft_p95_ms": 869.97,
+        "tpot_ms": 19.42,
+        "e2e_p95_ms": 30908.66,
+        "throughput_tok_s": 49.75,
+        "peak_vram_gib": 19.814
+      },
+      {
+        "concurrency": 8,
+        "requests_ok": 32,
+        "requests_failed": 0,
+        "total_completion_tokens": 33116,
+        "wall_clock_seconds": 109.107,
+        "ttft_p50_ms": 122.52,
+        "ttft_p95_ms": 534.01,
+        "tpot_ms": 22.81,
+        "e2e_p95_ms": 35715.43,
+        "throughput_tok_s": 303.52,
+        "peak_vram_gib": 19.814
+      },
+      {
+        "concurrency": 32,
+        "requests_ok": 32,
+        "requests_failed": 0,
+        "total_completion_tokens": 33116,
+        "wall_clock_seconds": 49.932,
+        "ttft_p50_ms": 890.56,
+        "ttft_p95_ms": 1169.44,
+        "tpot_ms": 32.3,
+        "e2e_p95_ms": 49788.95,
+        "throughput_tok_s": 663.22,
+        "peak_vram_gib": 19.814
+      }
+    ]
+  }
+}

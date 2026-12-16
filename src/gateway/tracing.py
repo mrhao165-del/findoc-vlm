@@ -219,6 +219,8 @@ class GatewayTracer:
                     public_key=public_key.strip(),
                     secret_key=secret_key.strip(),
                     host=host.strip() or "https://cloud.langfuse.com",
+                    # Prevent Docker `/health` auto-instrumented FastAPI spans from flooding quota
+                    blocked_instrumentation_scopes=["fastapi"],
                 )
                 self.enabled = True
                 logger.info("Langfuse v3 Cloud tracing initialized (host=%s).", host)
