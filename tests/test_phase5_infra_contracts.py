@@ -213,28 +213,46 @@ def test_modal_and_demo_ui_python_syntax_and_guardrails() -> None:
     assert "VNM" in ui_text and "HPG" in ui_text and "VND" in ui_text
     assert "window.__FINDOC_GATEWAY_URL__" in ui_text
 
-    # Verify Native Web App mounted at Gateway `/` enforces all UX & security constraints
+    # Verify simplified Consumer-First Native Web App mounted at Gateway `/`
     html_text = (REPO_ROOT / "src/gateway/ui/index.html").read_text(encoding="utf-8")
     css_text = (REPO_ROOT / "src/gateway/ui/styles.css").read_text(encoding="utf-8")
     js_text = (REPO_ROOT / "src/gateway/ui/app.js").read_text(encoding="utf-8")
 
-    assert 'href="/ui/styles.css?v=0.5.0"' in html_text
-    assert 'src="/ui/app.js?v=0.5.0"' in html_text
+    assert 'href="/ui/styles.css?v=0.6.0"' in html_text
+    assert 'src="/ui/app.js?v=0.6.0"' in html_text
     assert "Be+Vietnam+Pro" in html_text
     assert "JetBrains+Mono" in html_text
+    assert 'class="skip-link"' in html_text
+    assert 'translate="no"' in html_text
+    assert 'id="followup-chips"' in html_text
     assert "Be Vietnam Pro" in css_text
     assert "JetBrains Mono" in css_text
     assert "font-variant-numeric: tabular-nums" in css_text
+    assert "text-wrap: balance" in css_text
+    assert "touch-action: manipulation" in css_text
     assert "prefers-reduced-motion" in css_text
     assert "const HTTP_TIMEOUT_MS = 160000;" in js_text
     assert "AbortController" in js_text
     assert "resp.status === 429" in js_text
     assert "\\uFEFF" in js_text
-    assert "buildEnrichedQuery" in js_text
-    # Settings drawer hidden by default (progressive disclosure for first-time users)
-    assert 'id="settings-panel" hidden' in html_text
-    # No Admin Ingest tab exposed in minimalist UI
-    assert "/v1/ingest" not in js_text and "/v1/ingest" not in html_text
+    assert "buildFollowUpSuggestions" in js_text
+
+    # Anti-jargon guard: consumer UI MUST NOT expose developer chrome or backend terms
+    for forbidden_chrome in (
+        "settings-panel",
+        "gateway-url-input",
+        "filter-ticker",
+        "Redis",
+        "Qdrant",
+        "Swagger",
+        "Pydantic",
+        "Top-K",
+        "/v1/ingest",
+    ):
+        assert (
+            forbidden_chrome not in html_text
+        ), f"Developer chrome leaked in UI: {forbidden_chrome}"
+    assert "/v1/ingest" not in js_text
 
     s_default = GatewaySettings(_env_file=None)  # type: ignore[call-arg]
     assert s_default.cors_origins_list == ["*"]

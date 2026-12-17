@@ -1,33 +1,20 @@
 "use strict";
 
 /**
- * FinDoc-VLM Native Web Frontend (ES6 Vanilla JS, zero bundler bloat).
+ * FinDoc-VLM Consumer-First Native Web Frontend (ES6 Vanilla JS).
  *
- * Key production safeguards:
- *  - Quick Ticker/Year dropdowns enrich the natural-language `query` cleanly without sending
- *    extra keys to strict `POST /v1/query`, keeping backend `QueryNormalizer` as Single Source of Truth.
- *  - Single-tap guard disables submit, starter cards, and history replay while in-flight,
- *    paired with an explicit Cancel button invoking `AbortController.abort()`.
- *  - Dedicated Vietnamese HTTP 429 Demo Rate Limit (10 RPM) and 160s cold-start timeout handling.
- *  - Excel-safe CSV export prefixed with UTF-8 BOM (`\uFEFF`) and RFC-4180 escaping.
+ * Designed for non-technical end users:
+ *  - Zero developer knobs, zero exposed technical jargon.
+ *  - Single-tap guard while in-flight + single Stop button (`AbortController.abort()`).
+ *  - Dedicated plain-Vietnamese HTTP 429 limit & 160s timeout handling.
+ *  - Excel-safe CSV export with UTF-8 BOM (`\uFEFF`) and RFC-4180 escaping.
+ *  - Contextual follow-up question suggestions after each answer.
  */
 
 const HTTP_TIMEOUT_MS = 160000;
-const HEALTH_TIMEOUT_MS = 12000;
-const HISTORY_STORAGE_KEY = "findoc_vlm_session_history_v1";
+const HEALTH_TIMEOUT_MS = 10000;
+const HISTORY_STORAGE_KEY = "findoc_vlm_recent_v2";
 const MAX_HISTORY_ITEMS = 8;
-
-const TICKER_ALIASES_CHECK = {
-  VNM: ["vnm", "vinamilk", "sữa việt nam"],
-  HPG: ["hpg", "hòa phát", "hoa phat"],
-  FPT: ["fpt"],
-  VCB: ["vcb", "vietcombank", "ngoại thương"],
-  MBB: ["mbb", "mbbank", "quân đội"],
-  SSI: ["ssi"],
-  GAS: ["gas", "pv gas", "khí việt nam"],
-  VND: ["vndirect"],
-  ACB: ["acb", "á châu"],
-};
 
 const TOTAL_LABELS_VI = {
   total_assets: "Tổng tài sản",
@@ -61,8 +48,8 @@ const STATEMENT_LABELS_VI = {
   income_statement: "Báo cáo kết quả kinh doanh",
   cash_flow: "Báo cáo lưu chuyển tiền tệ",
   invoice: "Hóa đơn tài chính",
-  financial_note: "Thuyết minh BCTC",
-  other: "Tài liệu tài chính",
+  financial_note: "Thuyết minh báo cáo tài chính",
+  other: "Báo cáo tài chính",
 };
 
 const ICONS = {
@@ -72,20 +59,13 @@ const ICONS = {
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
   info:
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
-  bolt:
-    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-  shield:
-    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-  cpu:
-    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>',
 };
 
 const state = {
   isLoading: false,
   controller: null,
   cancelledByUser: false,
-  elapsedTimer: null,
-  stepTimer: null,
+  loadingTimers: [],
   lastPayload: null,
   lastQueryText: "",
   history: [],
@@ -97,57 +77,14 @@ function $(id) {
   return document.getElementById(id);
 }
 
-function defaultGatewayUrl() {
+function getGatewayBaseUrl() {
   if (typeof window.__FINDOC_GATEWAY_URL__ === "string" && window.__FINDOC_GATEWAY_URL__.trim()) {
-    return window.__FINDOC_GATEWAY_URL__.trim();
+    return window.__FINDOC_GATEWAY_URL__.trim().replace(/\/+$/, "");
   }
   if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-    return window.location.origin;
+    return window.location.origin.replace(/\/+$/, "");
   }
   return "http://127.0.0.1:8080";
-}
-
-function getGatewayBaseUrl() {
-  const raw = (el.gatewayUrlInput.value || defaultGatewayUrl()).trim();
-  return raw.replace(/\/+$/, "");
-}
-
-/**
- * Compose final natural-language query when user picks quick Ticker/Year dropdowns.
- * Never adds non-schema keys to POST /v1/query; backend QueryNormalizer remains Single Source of Truth.
- */
-function buildEnrichedQuery(rawQuery, selectedTicker, selectedYear) {
-  const base = rawQuery.trim();
-  if (!base) return "";
-
-  const lower = base.toLowerCase();
-  const additions = [];
-
-  if (selectedTicker) {
-    const tk = selectedTicker.trim().toUpperCase();
-    const aliases = TICKER_ALIASES_CHECK[tk] || [tk.toLowerCase()];
-    const hasTickerMention =
-      (tk !== "VND" && new RegExp(`\\b${tk.toLowerCase()}\\b`, "i").test(lower)) ||
-      (tk === "VND" && /\bmã\s+vnd\b|\bvndirect\b/i.test(lower)) ||
-      aliases.some((alias) => lower.includes(alias));
-    if (!hasTickerMention) {
-      additions.push(`mã ${tk}`);
-    }
-  }
-
-  if (selectedYear) {
-    const yr = String(selectedYear).trim();
-    if (!new RegExp(`(?<!\\d)${yr}(?!\\d)`).test(base)) {
-      additions.push(`năm ${yr}`);
-    }
-  }
-
-  if (additions.length === 0) return base;
-  const suffix = additions.join(" ");
-  if (/[?!.]$/.test(base)) {
-    return `${base.slice(0, -1)} (${suffix})${base.slice(-1)}`;
-  }
-  return `${base} (${suffix})`;
 }
 
 function formatVnNumber(value) {
@@ -163,11 +100,22 @@ function formatVnNumber(value) {
   }).format(num);
 }
 
-function formatLatencyMs(ms) {
-  if (ms === null || ms === undefined || Number.isNaN(Number(ms))) return "—";
-  const val = Number(ms);
-  if (val < 1000) return `${Math.round(val)} ms`;
-  return `${(val / 1000).toFixed(2).replace(".", ",")} giây`;
+/**
+ * Clean any residual English enum strings (e.g. from cached responses) into natural Vietnamese.
+ */
+function humanizeAnswerText(rawText) {
+  if (!rawText) return "Không tìm thấy thông tin phù hợp trong báo cáo tài chính.";
+  return String(rawText)
+    .replace(/\bbalance_sheet\b/g, "Bảng cân đối kế toán")
+    .replace(/\bincome_statement\b/g, "Báo cáo kết quả kinh doanh")
+    .replace(/\bcash_flow\b/g, "Báo cáo lưu chuyển tiền tệ")
+    .replace(/\bfinancial_note\b/g, "Thuyết minh BCTC")
+    .replace(/\bthousand_VND\b/g, "nghìn VND")
+    .replace(/\bmillion_VND\b/g, "triệu VND")
+    .replace(/\bbillion_VND\b/g, "tỷ VND")
+    .replace(/kiểm tra kế toán:\s*verified/gi, "đã đối chiếu khớp")
+    .replace(/kiểm tra kế toán:\s*not_applicable/gi, "trích đoạn báo cáo")
+    .replace(/kiểm tra kế toán:\s*mismatch/gi, "cần đối chiếu lại");
 }
 
 function escapeCsvCell(value) {
@@ -179,11 +127,11 @@ function escapeCsvCell(value) {
 }
 
 /**
- * Generate UTF-8 BOM CSV compatible with Microsoft Excel on Windows for Vietnamese labels.
+ * Generate UTF-8 BOM CSV compatible with Microsoft Excel on Windows for Vietnamese characters.
  */
 function buildFinancialCsv(extraction) {
   const unitLabel = UNIT_LABELS_VI[extraction.currency_unit] || extraction.currency_unit || "";
-  const headers = ["Mã số", "Chỉ tiêu tài chính", "Kỳ báo cáo", `Giá trị (${unitLabel})`, "Dòng tổng"];
+  const headers = ["Mã số", "Chỉ tiêu", "Kỳ báo cáo", `Giá trị (${unitLabel})`, "Dòng tổng"];
   const rows = [headers.map(escapeCsvCell).join(",")];
 
   for (const item of extraction.line_items || []) {
@@ -202,127 +150,83 @@ function buildFinancialCsv(extraction) {
   return `\uFEFF${rows.join("\r\n")}\r\n`;
 }
 
-function setStatusPill(kind, text) {
-  el.statusPill.classList.remove("status-checking", "status-ok", "status-degraded", "status-error");
-  el.statusPill.classList.add(`status-${kind}`);
-  el.statusText.textContent = text;
+function autoResizeTextarea() {
+  el.queryInput.style.height = "auto";
+  el.queryInput.style.height = `${Math.min(el.queryInput.scrollHeight, 180)}px`;
 }
 
-async function checkGatewayHealth() {
-  setStatusPill("checking", "Đang kiểm tra...");
-  const url = `${getGatewayBaseUrl()}/health`;
+/**
+ * Silent background health check — stays completely invisible while healthy.
+ */
+async function checkSilentHealth() {
   const ctrl = new AbortController();
   const timer = window.setTimeout(() => ctrl.abort(), HEALTH_TIMEOUT_MS);
-
   try {
-    const resp = await fetch(url, { method: "GET", signal: ctrl.signal });
-    if (!resp.ok) {
-      throw new Error(`HTTP ${resp.status}`);
-    }
+    const resp = await fetch(`${getGatewayBaseUrl()}/health`, { method: "GET", signal: ctrl.signal });
+    if (!resp.ok) throw new Error("unhealthy");
     const data = await resp.json();
-    const ok = data.status === "ok" && data.qdrant === "up" && data.redis === "up";
-    if (ok) {
-      setStatusPill("ok", "Hệ thống sẵn sàng");
-    } else {
-      setStatusPill("degraded", "Kết nối một phần");
-    }
-    el.healthDetailText.textContent =
-      `status=${data.status} | qdrant=${data.qdrant} | redis=${data.redis} | ` +
-      `vllm_configured=${data.vllm_configured} | commit=${data.git_commit || "n/a"}`;
-  } catch (err) {
-    setStatusPill("error", "Chưa kết nối");
-    el.healthDetailText.textContent = `Không thể kết nối tới ${url}: ${err.message || err}`;
+    el.offlineBanner.hidden = data.status === "ok";
+  } catch {
+    el.offlineBanner.hidden = false;
   } finally {
     window.clearTimeout(timer);
   }
 }
 
-function showAlert({ level, title, message, showRetry = false, showSettings = false }) {
-  el.alertBanner.hidden = false;
-  el.alertBanner.classList.remove("is-warning", "is-info");
-  if (level === "warning") el.alertBanner.classList.add("is-warning");
-  if (level === "info") el.alertBanner.classList.add("is-info");
+function showFeedback({ level, title, message, showRetry = false }) {
+  el.feedbackBanner.hidden = false;
+  el.feedbackBanner.classList.remove("is-warning", "is-error");
+  if (level === "warning") el.feedbackBanner.classList.add("is-warning");
+  if (level === "error") el.feedbackBanner.classList.add("is-error");
 
-  el.alertIcon.innerHTML = level === "info" ? ICONS.info : ICONS.alert;
-  el.alertTitle.textContent = title;
-  el.alertMessage.textContent = message;
-  el.alertRetryBtn.hidden = !showRetry;
-  el.alertSettingsBtn.hidden = !showSettings;
+  // Web Interface Guidelines: use role="alert" for errors, role="status" for calm info
+  el.feedbackBanner.setAttribute("role", level === "error" ? "alert" : "status");
+  el.feedbackBanner.setAttribute("aria-live", level === "error" ? "assertive" : "polite");
+
+  el.feedbackIcon.innerHTML = level === "info" ? ICONS.info : ICONS.alert;
+  el.feedbackTitle.textContent = title;
+  el.feedbackMessage.textContent = message;
+  el.feedbackRetryBtn.hidden = !showRetry;
 }
 
-function hideAlert() {
-  el.alertBanner.hidden = true;
+function hideFeedback() {
+  el.feedbackBanner.hidden = true;
+}
+
+function clearLoadingTimers() {
+  state.loadingTimers.forEach((id) => window.clearTimeout(id));
+  state.loadingTimers = [];
 }
 
 function setLoadingState(loading) {
   state.isLoading = loading;
+  el.submitBtn.hidden = loading;
   el.submitBtn.disabled = loading;
-  el.submitLabel.textContent = loading ? "Đang phân tích..." : "Phân tích";
-  el.cancelBtn.hidden = !loading;
-  el.loadingCard.hidden = !loading;
+  el.stopBtn.hidden = !loading;
+  el.loadingStrip.hidden = !loading;
 
-  // Single-tap guard: disable starter cards & history buttons while request is in-flight
-  document.querySelectorAll(".starter-card, .history-item").forEach((btn) => {
+  // Single-tap guard: disable starter cards, follow-up chips & recent items while in-flight
+  document.querySelectorAll(".starter-card, .followup-chip, .history-item").forEach((btn) => {
     btn.disabled = loading;
   });
 
+  clearLoadingTimers();
   if (loading) {
-    startProgressAnimation();
-  } else {
-    stopProgressAnimation();
+    el.loadingText.textContent = "Đang tìm trong báo cáo tài chính…";
+    state.loadingTimers.push(
+      window.setTimeout(() => {
+        if (state.isLoading) el.loadingText.textContent = "Đang tổng hợp và đối chiếu số liệu…";
+      }, 1800),
+      window.setTimeout(() => {
+        if (state.isLoading) {
+          el.loadingText.textContent = "Hệ thống đang khởi động dữ liệu, vui lòng đợi thêm giây lát…";
+        }
+      }, 8000)
+    );
   }
 }
 
-function startProgressAnimation() {
-  stopProgressAnimation();
-  const startedAt = performance.now();
-  const steps = Array.from(el.progressStepper.querySelectorAll(".step"));
-
-  const updateStepVisual = (activeIdx) => {
-    steps.forEach((node, idx) => {
-      node.classList.toggle("is-done", idx < activeIdx);
-      node.classList.toggle("is-active", idx === activeIdx);
-    });
-  };
-
-  updateStepVisual(0);
-  el.loadingElapsed.textContent = "0,0 giây";
-  el.loadingSubtitle.textContent =
-    "Hệ thống đang đọc dữ liệu báo cáo gốc và đối chiếu công thức kế toán.";
-
-  state.elapsedTimer = window.setInterval(() => {
-    const sec = (performance.now() - startedAt) / 1000;
-    el.loadingElapsed.textContent = `${sec.toFixed(1).replace(".", ",")} giây`;
-    if (sec >= 8) {
-      el.loadingSubtitle.textContent =
-        "Máy chủ GPU đang khởi động hoặc đang trích xuất bảng chi tiết (có thể mất 45–90 giây ở lần đầu).";
-    }
-  }, 150);
-
-  const schedule = [
-    { delay: 450, idx: 1 },
-    { delay: 1100, idx: 2 },
-    { delay: 2200, idx: 3 },
-  ];
-  state.stepTimer = schedule.map(({ delay, idx }) =>
-    window.setTimeout(() => {
-      if (state.isLoading) updateStepVisual(idx);
-    }, delay)
-  );
-}
-
-function stopProgressAnimation() {
-  if (state.elapsedTimer !== null) {
-    window.clearInterval(state.elapsedTimer);
-    state.elapsedTimer = null;
-  }
-  if (Array.isArray(state.stepTimer)) {
-    state.stepTimer.forEach((id) => window.clearTimeout(id));
-    state.stepTimer = null;
-  }
-}
-
-function cancelActiveRequest() {
+function stopActiveRequest() {
   if (!state.isLoading || !state.controller) return;
   state.cancelledByUser = true;
   state.controller.abort();
@@ -331,85 +235,34 @@ function cancelActiveRequest() {
 function setCompactMode(compact) {
   el.composerSection.classList.toggle("is-compact", compact);
   el.heroCopy.hidden = compact;
+  el.coverageNote.hidden = compact;
   el.starterSection.hidden = compact;
   el.newQueryBtn.hidden = !compact;
+  el.queryInput.rows = compact ? 1 : 2;
+  autoResizeTextarea();
 }
 
-function switchTab(tabName) {
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    const active = btn.dataset.tab === tabName;
-    btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-selected", String(active));
-  });
-  ["table", "json", "tech"].forEach((name) => {
-    const panel = $(`tab-panel-${name}`);
-    const active = name === tabName;
-    panel.hidden = !active;
-    panel.classList.toggle("is-active", active);
-  });
-}
-
-function makePill(className, iconSvg, text) {
-  const span = document.createElement("span");
-  span.className = `pill ${className}`;
-  span.innerHTML = iconSvg;
-  const label = document.createElement("span");
-  label.textContent = text;
-  span.appendChild(label);
-  return span;
-}
-
-function renderBadges(data) {
-  el.badgeStrip.innerHTML = "";
-  const routing = data.routing || {};
-  const telemetry = data.telemetry || {};
-  const acc = data.accounting_check || null;
-
-  // 1. Accounting verification badge
-  if (!acc) {
-    el.badgeStrip.appendChild(
-      makePill("pill-info", ICONS.info, "Hỏi đáp tóm tắt (không bật trích xuất bảng)")
-    );
-  } else if (acc.status === "verified") {
-    const errTxt =
-      acc.max_relative_error !== null && acc.max_relative_error !== undefined
-        ? ` (sai số ${(Number(acc.max_relative_error) * 100).toFixed(2)}%)`
-        : "";
-    el.badgeStrip.appendChild(
-      makePill("pill-verified", ICONS.check, `Khớp cân đối kế toán${errTxt}`)
-    );
-  } else if (acc.status === "mismatch") {
-    el.badgeStrip.appendChild(
-      makePill("pill-error", ICONS.alert, "Phát hiện lệch số liệu — đã đối chiếu chéo")
-    );
-  } else {
-    el.badgeStrip.appendChild(
-      makePill("pill-warning", ICONS.info, "Bảng trích đoạn (không có dòng tổng đối chiếu)")
-    );
+function renderTrustPill(accountingCheck) {
+  el.trustSlot.innerHTML = "";
+  if (!accountingCheck || accountingCheck.status === "not_applicable") {
+    return;
   }
 
-  // 2. Cache / Speed badge
-  const totalFmt = formatLatencyMs(telemetry.total_ms);
-  if (routing.cache_hit) {
-    el.badgeStrip.appendChild(
-      makePill("pill-verified", ICONS.bolt, `Phản hồi từ bộ nhớ đệm • ${totalFmt}`)
-    );
-  } else if (routing.cache_bypass) {
-    el.badgeStrip.appendChild(
-      makePill("pill-info", ICONS.shield, `Bỏ qua bộ nhớ đệm (an toàn đa mã) • ${totalFmt}`)
-    );
-  } else {
-    el.badgeStrip.appendChild(
-      makePill("", ICONS.cpu, `Phân tích trực tiếp bằng AI • ${totalFmt}`)
-    );
+  const pill = document.createElement("span");
+  if (accountingCheck.status === "verified") {
+    pill.className = "trust-pill";
+    pill.innerHTML = ICONS.check;
+    const lbl = document.createElement("span");
+    lbl.textContent = "Số liệu đã đối chiếu khớp";
+    pill.appendChild(lbl);
+  } else if (accountingCheck.status === "mismatch") {
+    pill.className = "trust-pill is-warning";
+    pill.innerHTML = ICONS.alert;
+    const lbl = document.createElement("span");
+    lbl.textContent = "Nên đối chiếu thêm trang báo cáo gốc";
+    pill.appendChild(lbl);
   }
-
-  // 3. Fallback badge if triggered
-  if (routing.fallback_triggered) {
-    el.badgeStrip.appendChild(
-      makePill("pill-warning", ICONS.alert, `Đã chuyển kiểm tra chéo: ${routing.model_used || "Gemini"}`)
-    );
-  }
+  el.trustSlot.appendChild(pill);
 }
 
 function renderKpiStrip(extraction) {
@@ -419,7 +272,7 @@ function renderKpiStrip(extraction) {
     return;
   }
 
-  const unitLabel = UNIT_LABELS_VI[extraction.currency_unit] || extraction.currency_unit || "";
+  const unitLabel = UNIT_LABELS_VI[extraction.currency_unit] || "";
   const entries = Object.entries(extraction.reported_totals).filter(
     ([, val]) => val !== null && val !== undefined && !Number.isNaN(Number(val))
   );
@@ -457,25 +310,19 @@ function renderFinancialTable(extraction) {
   const items = extraction && Array.isArray(extraction.line_items) ? extraction.line_items : [];
 
   if (!extraction || items.length === 0) {
-    el.tableToolbar.hidden = true;
-    el.tableScroll.hidden = true;
-    el.tableEmptyState.hidden = false;
-    el.tableEmptyText.textContent = extraction
-      ? "Không phát hiện dòng chỉ tiêu chi tiết nào trong ngữ cảnh truy xuất."
-      : "Câu hỏi này đang chạy ở chế độ tóm tắt nhanh (không trích xuất bảng số liệu).";
-    el.rerunStructuredBtn.hidden = Boolean(extraction);
+    el.tableCard.hidden = true;
     return;
   }
 
-  const stmtLabel = STATEMENT_LABELS_VI[extraction.statement_type] || extraction.statement_type || "";
-  const unitLabel = UNIT_LABELS_VI[extraction.currency_unit] || extraction.currency_unit || "";
+  const stmtLabel = STATEMENT_LABELS_VI[extraction.statement_type] || "";
+  const unitLabel = UNIT_LABELS_VI[extraction.currency_unit] || "";
   const metaParts = [];
-  if (extraction.company_ticker) metaParts.push(`Mã: ${extraction.company_ticker}`);
-  if (extraction.fiscal_year) metaParts.push(`Năm: ${extraction.fiscal_year}`);
+  if (extraction.company_ticker) metaParts.push(extraction.company_ticker);
+  if (extraction.fiscal_year) metaParts.push(`Năm ${extraction.fiscal_year}`);
   if (stmtLabel) metaParts.push(stmtLabel);
   if (unitLabel) metaParts.push(`Đơn vị: ${unitLabel}`);
 
-  el.tableMeta.textContent = metaParts.join("  •  ");
+  el.tableMeta.textContent = metaParts.join(" • ");
   el.tableValueColHeader.textContent = unitLabel ? `Giá trị (${unitLabel})` : "Giá trị";
 
   items.forEach((item) => {
@@ -501,46 +348,12 @@ function renderFinancialTable(extraction) {
     el.finTableBody.appendChild(tr);
   });
 
-  el.tableToolbar.hidden = false;
-  el.tableScroll.hidden = false;
-  el.tableEmptyState.hidden = true;
+  el.tableCard.hidden = false;
 }
 
-function renderJsonAndTelemetry(data) {
-  const extraction = data.extraction || null;
-  el.jsonViewer.textContent = extraction
-    ? JSON.stringify(extraction, null, 2)
-    : "// Không có dữ liệu FinancialExtraction JSON (chế độ tóm tắt nhanh).";
-
-  const routing = data.routing || {};
-  const telemetry = data.telemetry || {};
-  const acc = data.accounting_check || {};
-
-  const items = [
-    ["Mô hình AI sử dụng", routing.model_used || "—"],
-    ["Trạng thái bộ nhớ đệm", routing.cache_hit ? "Cache Hit (Redis)" : routing.cache_bypass ? "Cache Bypass (Đa mã)" : "Cache Miss (Live)"],
-    ["Fallback kiểm tra chéo", routing.fallback_triggered ? `Có (${routing.fallback_reason || "auto"})` : "Không (vLLM Primary)"],
-    ["Kiểm tra kế toán", acc.status ? `${acc.status}${acc.details ? ` — ${acc.details}` : ""}` : "Không áp dụng"],
-    ["Tổng thời gian phản hồi", formatLatencyMs(telemetry.total_ms)],
-    ["Truy xuất Qdrant", formatLatencyMs(telemetry.retrieval_ms)],
-    ["Suy luận vLLM GPU", telemetry.vllm_inference_ms != null ? formatLatencyMs(telemetry.vllm_inference_ms) : "0 ms (Cache)"],
-    ["Độ trễ mạng Tunnel", telemetry.tunnel_rtt_ms != null ? formatLatencyMs(telemetry.tunnel_rtt_ms) : "Nội bộ"],
-    ["Chi phí ước tính", `$${Number(telemetry.cost_usd || 0).toFixed(6)}`],
-    ["Mã truy vết (Request ID)", data.request_id || "—"],
-  ];
-
-  el.techGrid.innerHTML = "";
-  items.forEach(([label, val]) => {
-    const box = document.createElement("div");
-    box.className = "tech-item";
-    const dt = document.createElement("dt");
-    dt.textContent = label;
-    const dd = document.createElement("dd");
-    dd.className = "mono";
-    dd.textContent = String(val);
-    box.append(dt, dd);
-    el.techGrid.appendChild(box);
-  });
+function formatReadableDocName(docId) {
+  if (!docId) return "Báo cáo tài chính công bố";
+  return String(docId).replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim();
 }
 
 function renderCitations(citations) {
@@ -551,7 +364,7 @@ function renderCitations(citations) {
   if (list.length === 0) {
     const p = document.createElement("p");
     p.className = "muted-note";
-    p.textContent = "Không có trang tài liệu trích dẫn nào được trả về cho câu hỏi này.";
+    p.textContent = "Chưa có trang báo cáo trích dẫn cho câu hỏi này.";
     el.citationsList.appendChild(p);
     return;
   }
@@ -560,66 +373,114 @@ function renderCitations(citations) {
     const card = document.createElement("div");
     card.className = "citation-card";
 
-    const top = document.createElement("div");
-    top.className = "citation-top";
+    const head = document.createElement("div");
+    head.className = "citation-head";
 
-    const left = document.createElement("div");
-    left.className = "citation-meta";
-    const yearTxt = cit.fiscal_year ? `Năm ${cit.fiscal_year}` : "BCTC";
+    const tag = document.createElement("span");
+    tag.className = "ticker-tag";
+    tag.setAttribute("translate", "no");
+    tag.textContent = cit.ticker || "VN30";
+
+    const title = document.createElement("span");
+    title.className = "citation-title";
+    const yearTxt = cit.fiscal_year ? `Báo cáo năm ${cit.fiscal_year}` : "Báo cáo tài chính";
     const pageTxt = cit.page_num ? `Trang ${cit.page_num}` : "";
-    left.innerHTML = `<span class="ticker-tag">${escapeHtml(cit.ticker || "VN30")}</span> `;
-    const metaSpan = document.createElement("span");
-    metaSpan.textContent = [yearTxt, pageTxt].filter(Boolean).join(" • ");
-    left.appendChild(metaSpan);
+    title.textContent = [yearTxt, pageTxt].filter(Boolean).join(" — ");
 
-    const pct = Math.max(0, Math.min(100, Math.round(Number(cit.score || 0) * 100)));
-    const score = document.createElement("span");
-    score.className = "citation-score mono";
-    score.textContent = `${pct}%`;
-
-    top.append(left, score);
-
-    const bar = document.createElement("div");
-    bar.className = "score-bar";
-    const fill = document.createElement("div");
-    fill.className = "score-bar-fill";
-    fill.style.width = `${pct}%`;
-    bar.appendChild(fill);
+    head.append(tag, title);
 
     const doc = document.createElement("div");
-    doc.className = "citation-doc mono";
-    doc.textContent = cit.doc_id || "unknown_doc";
+    doc.className = "citation-doc";
+    doc.textContent = formatReadableDocName(cit.doc_id);
+    doc.title = cit.doc_id || "";
 
-    card.append(top, bar, doc);
+    card.append(head, doc);
     el.citationsList.appendChild(card);
   });
 }
 
-function escapeHtml(raw) {
-  return String(raw)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+function buildFollowUpSuggestions(data) {
+  const ticker =
+    (data.extraction && data.extraction.company_ticker) ||
+    (Array.isArray(data.citations) && data.citations[0] && data.citations[0].ticker) ||
+    "";
+  const year =
+    (data.extraction && data.extraction.fiscal_year) ||
+    (Array.isArray(data.citations) && data.citations[0] && data.citations[0].fiscal_year) ||
+    2024;
+
+  if (ticker && ticker !== "UNKNOWN") {
+    const peer = ticker === "VNM" ? "HPG" : "VNM";
+    return [
+      {
+        label: `Lợi nhuận sau thuế của ${ticker} năm ${year}`,
+        query: `Lợi nhuận sau thuế và doanh thu thuần của ${ticker} năm ${year} là bao nhiêu?`,
+        structured: true,
+      },
+      {
+        label: `Nợ phải trả & vốn chủ sở hữu ${ticker} ${year}`,
+        query: `Cơ cấu nợ phải trả và vốn chủ sở hữu của ${ticker} năm ${year} là bao nhiêu?`,
+        structured: true,
+      },
+      {
+        label: `So sánh ${ticker} với ${peer} năm ${year}`,
+        query: `So sánh doanh thu thuần và tổng tài sản của ${ticker} và ${peer} năm ${year}`,
+        structured: false,
+      },
+    ];
+  }
+
+  return [
+    {
+      label: "Tổng tài sản Vinamilk 2024",
+      query: "Tổng tài sản và doanh thu thuần của Vinamilk (VNM) năm 2024 là bao nhiêu?",
+      structured: true,
+    },
+    {
+      label: "Kết quả kinh doanh Hòa Phát 2024",
+      query: "Tổng tài sản và lợi nhuận sau thuế của Hòa Phát (HPG) năm 2024 là bao nhiêu?",
+      structured: true,
+    },
+  ];
+}
+
+function renderFollowUps(data) {
+  el.followupChips.innerHTML = "";
+  const suggestions = buildFollowUpSuggestions(data);
+  if (suggestions.length === 0) {
+    el.followupSection.hidden = true;
+    return;
+  }
+
+  suggestions.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "followup-chip";
+    btn.textContent = item.label;
+    btn.disabled = state.isLoading;
+    btn.addEventListener("click", () => {
+      submitQuestion(item.query, item.structured);
+    });
+    el.followupChips.appendChild(btn);
+  });
+
+  el.followupSection.hidden = false;
 }
 
 function renderResult(data, queryText) {
   state.lastPayload = data;
   state.lastQueryText = queryText;
 
-  hideAlert();
+  hideFeedback();
   setCompactMode(true);
   el.resultWorkspace.hidden = false;
 
-  renderBadges(data);
-  el.answerText.textContent = data.answer || "Không có câu trả lời được tạo.";
+  renderTrustPill(data.accounting_check);
+  el.answerText.textContent = humanizeAnswerText(data.answer);
   renderKpiStrip(data.extraction);
   renderFinancialTable(data.extraction);
-  renderJsonAndTelemetry(data);
   renderCitations(data.citations);
-
-  switchTab("table");
+  renderFollowUps(data);
 }
 
 function loadHistory() {
@@ -634,33 +495,26 @@ function loadHistory() {
 }
 
 function saveHistoryEntry(queryText, payload) {
-  const entry = {
-    query: queryText,
-    total_ms: payload?.telemetry?.total_ms ?? 0,
-    cache_hit: Boolean(payload?.routing?.cache_hit),
-    timestamp: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }),
-    payload,
-  };
+  const timeStr = new Intl.DateTimeFormat("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date());
+
+  const entry = { query: queryText, time: timeStr, payload };
   state.history = [entry, ...state.history].slice(0, MAX_HISTORY_ITEMS);
   try {
     window.sessionStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(state.history));
   } catch {
-    // Ignore storage quota errors cleanly
+    // Ignore storage quota errors
   }
   renderHistory();
 }
 
 function renderHistory() {
   el.historyList.innerHTML = "";
-  el.clearHistoryBtn.hidden = state.history.length === 0;
-
-  if (state.history.length === 0) {
-    const p = document.createElement("p");
-    p.className = "muted-note";
-    p.textContent = "Các câu hỏi bạn vừa tra cứu sẽ lưu tại đây để dễ dàng so sánh tốc độ phản hồi.";
-    el.historyList.appendChild(p);
-    return;
-  }
+  // Hide recent history card on first visit / single query to avoid redundant clutter
+  el.historyCard.hidden = state.history.length < 2;
+  if (state.history.length < 2) return;
 
   state.history.forEach((item) => {
     const btn = document.createElement("button");
@@ -672,64 +526,47 @@ function renderHistory() {
     qDiv.className = "history-q";
     qDiv.textContent = item.query;
 
-    const meta = document.createElement("div");
-    meta.className = "history-meta mono";
-    const timeSpan = document.createElement("span");
-    timeSpan.textContent = item.timestamp;
+    const tDiv = document.createElement("div");
+    tDiv.className = "history-time";
+    tDiv.textContent = item.time;
 
-    const latSpan = document.createElement("span");
-    latSpan.className = item.cache_hit ? "history-latency-hit" : "";
-    latSpan.textContent = item.cache_hit
-      ? `Cache • ${formatLatencyMs(item.total_ms)}`
-      : formatLatencyMs(item.total_ms);
-
-    meta.append(timeSpan, latSpan);
-    btn.append(qDiv, meta);
+    btn.append(qDiv, tDiv);
     btn.addEventListener("click", () => {
       if (state.isLoading) return;
       el.queryInput.value = item.query;
+      autoResizeTextarea();
       renderResult(item.payload, item.query);
     });
     el.historyList.appendChild(btn);
   });
 }
 
-async function submitAnalysis({ queryOverride = null, structuredOverride = null, cacheOverride = null } = {}) {
+async function submitQuestion(rawQuery, extractStructured = true) {
   if (state.isLoading) return;
 
-  const rawText = queryOverride !== null ? queryOverride : el.queryInput.value;
-  const ticker = queryOverride !== null ? "" : el.filterTicker.value;
-  const year = queryOverride !== null ? "" : el.filterYear.value;
-  const finalQuery = buildEnrichedQuery(rawText, ticker, year);
-
-  if (!finalQuery) {
-    showAlert({
+  const cleanQuery = (rawQuery || "").trim();
+  if (!cleanQuery) {
+    showFeedback({
       level: "warning",
-      title: "Chưa có câu hỏi",
-      message: "Vui lòng nhập câu hỏi về báo cáo tài chính VN30 hoặc chọn 1 thẻ gợi ý bên dưới.",
+      title: "Bạn chưa nhập câu hỏi",
+      message: "Hãy nhập tên công ty và chỉ tiêu muốn tra cứu, hoặc nhấn một câu hỏi gợi ý bên dưới.",
     });
     el.queryInput.focus();
     return;
   }
 
-  if (structuredOverride !== null) {
-    el.optExtractStructured.checked = Boolean(structuredOverride);
-  }
-  if (cacheOverride !== null) {
-    el.optUseCache.checked = Boolean(cacheOverride);
-  }
-
-  el.queryInput.value = finalQuery;
-  state.lastQueryText = finalQuery;
-  hideAlert();
+  el.queryInput.value = cleanQuery;
+  autoResizeTextarea();
+  state.lastQueryText = cleanQuery;
+  hideFeedback();
 
   // Strictly match `QueryRequest` (`extra="forbid"`) in src/contracts/api.py
   const requestBody = {
-    query: finalQuery,
+    query: cleanQuery,
     pipeline: "ocr",
-    top_k: Number(el.optTopK.value || 4),
-    use_cache: Boolean(el.optUseCache.checked),
-    extract_structured: Boolean(el.optExtractStructured.checked),
+    top_k: 4,
+    use_cache: true,
+    extract_structured: Boolean(extractStructured),
   };
 
   state.controller = new AbortController();
@@ -739,10 +576,9 @@ async function submitAnalysis({ queryOverride = null, structuredOverride = null,
   }, HTTP_TIMEOUT_MS);
 
   setLoadingState(true);
-  const endpoint = `${getGatewayBaseUrl()}/v1/query`;
 
   try {
-    const resp = await fetch(endpoint, {
+    const resp = await fetch(`${getGatewayBaseUrl()}/v1/query`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(requestBody),
@@ -750,61 +586,54 @@ async function submitAnalysis({ queryOverride = null, structuredOverride = null,
     });
 
     if (resp.status === 429) {
-      showAlert({
+      showFeedback({
         level: "warning",
-        title: "Đã đạt giới hạn tốc độ chế độ Demo (10 câu hỏi/phút)",
-        message: "Để bảo vệ tài nguyên GPU miễn phí, hệ thống giới hạn 10 yêu cầu mỗi phút. Vui lòng đợi khoảng 1 phút rồi thử lại.",
+        title: "Bạn đang hỏi quá nhanh",
+        message:
+          "Bản dùng thử giới hạn tối đa 10 câu hỏi mỗi phút. Vui lòng đợi khoảng 1 phút rồi thử lại.",
         showRetry: true,
       });
       return;
     }
 
     if (!resp.ok) {
-      let detail = `HTTP ${resp.status}`;
-      try {
-        const errJson = await resp.json();
-        if (errJson && errJson.detail) detail = String(errJson.detail);
-      } catch {
-        // Keep HTTP status fallback
-      }
-      showAlert({
+      showFeedback({
         level: "error",
-        title: resp.status === 503 ? "Dịch vụ phân tích AI tạm thời chưa sẵn sàng" : "Không thể hoàn tất yêu cầu",
-        message: detail,
+        title: "Chưa thể trả lời câu hỏi này lúc này",
+        message: "Dịch vụ tra cứu đang bận hoặc tạm thời không phản hồi. Vui lòng thử lại sau giây lát.",
         showRetry: true,
-        showSettings: true,
       });
       return;
     }
 
     const data = await resp.json();
-    renderResult(data, finalQuery);
-    saveHistoryEntry(finalQuery, data);
+    el.offlineBanner.hidden = true;
+    renderResult(data, cleanQuery);
+    saveHistoryEntry(cleanQuery, data);
   } catch (err) {
     if (err && err.name === "AbortError") {
       if (state.cancelledByUser) {
-        showAlert({
+        showFeedback({
           level: "info",
-          title: "Đã hủy yêu cầu phân tích",
-          message: "Bạn có thể chỉnh sửa câu hỏi hoặc chọn một câu hỏi mẫu khác.",
+          title: "Đã dừng tra cứu",
+          message: "Bạn có thể sửa lại câu hỏi hoặc chọn một gợi ý khác.",
         });
       } else {
-        showAlert({
+        showFeedback({
           level: "warning",
-          title: "Hết thời gian chờ phản hồi (>160 giây)",
-          message: "Máy chủ GPU đang khởi động từ chế độ tiết kiệm điện (cold start). Vui lòng bấm Thử lại — lần gửi kế tiếp sẽ phản hồi nhanh hơn.",
+          title: "Phản hồi lâu hơn dự kiến",
+          message: "Hệ thống đang khởi động lại để phục vụ bạn. Nhấn Thử lại để lấy kết quả nhanh hơn.",
           showRetry: true,
         });
       }
       return;
     }
 
-    showAlert({
+    showFeedback({
       level: "error",
-      title: "Không kết nối được tới máy chủ FinDoc-VLM",
-      message: `Chi tiết lỗi: ${err && err.message ? err.message : String(err)}. Kiểm tra máy chủ API trong mục Cài đặt.`,
+      title: "Không thể kết nối tới dịch vụ",
+      message: "Vui lòng kiểm tra kết nối mạng và nhấn Thử lại.",
       showRetry: true,
-      showSettings: true,
     });
   } finally {
     window.clearTimeout(timeoutId);
@@ -813,19 +642,21 @@ async function submitAnalysis({ queryOverride = null, structuredOverride = null,
   }
 }
 
-async function copyTextWithFeedback(buttonEl, text, originalLabel) {
+async function copyAnswer() {
   try {
-    await navigator.clipboard.writeText(text);
-    const labelTarget = buttonEl.querySelector("span") || buttonEl;
-    labelTarget.textContent = "Đã sao chép";
-    window.setTimeout(() => {
-      labelTarget.textContent = originalLabel;
-    }, 1800);
+    await navigator.clipboard.writeText(el.answerText.textContent || "");
+    const label = el.copyAnswerBtn.querySelector("span");
+    if (label) {
+      label.textContent = "Đã sao chép";
+      window.setTimeout(() => {
+        label.textContent = "Sao chép";
+      }, 1800);
+    }
   } catch {
-    showAlert({
-      level: "warning",
-      title: "Trình duyệt chặn sao chép tự động",
-      message: "Vui lòng bôi đen văn bản và nhấn Ctrl+C để sao chép thủ công.",
+    showFeedback({
+      level: "info",
+      title: "Không thể sao chép tự động",
+      message: "Bạn có thể bôi đen đoạn tóm tắt và nhấn Ctrl+C.",
     });
   }
 }
@@ -849,117 +680,102 @@ function downloadCsv() {
   URL.revokeObjectURL(url);
 }
 
-function toggleSettings(forceOpen = null) {
-  const willOpen = forceOpen !== null ? forceOpen : el.settingsPanel.hidden;
-  el.settingsPanel.hidden = !willOpen;
-  el.settingsToggle.setAttribute("aria-expanded", String(willOpen));
-}
-
-function resetToOnboarding() {
-  if (state.isLoading) cancelActiveRequest();
-  hideAlert();
+function resetToHome() {
+  if (state.isLoading) stopActiveRequest();
+  hideFeedback();
   el.resultWorkspace.hidden = true;
   setCompactMode(false);
   el.queryInput.value = "";
-  el.filterTicker.value = "";
-  el.filterYear.value = "";
+  autoResizeTextarea();
   el.queryInput.focus();
 }
 
 function init() {
   el.brandHome = $("brand-home");
-  el.statusPill = $("status-pill");
-  el.statusText = $("status-text");
   el.newQueryBtn = $("new-query-btn");
-  el.settingsToggle = $("settings-toggle");
-  el.settingsPanel = $("settings-panel");
-  el.settingsClose = $("settings-close");
-  el.gatewayUrlInput = $("gateway-url-input");
-  el.checkHealthBtn = $("check-health-btn");
-  el.healthDetailText = $("health-detail-text");
-  el.optUseCache = $("opt-use-cache");
-  el.optExtractStructured = $("opt-extract-structured");
-  el.optTopK = $("opt-top-k");
-  el.optTopKValue = $("opt-top-k-value");
+  el.offlineBanner = $("offline-banner");
+  el.offlineRetryBtn = $("offline-retry-btn");
 
   el.composerSection = $("composer-section");
   el.heroCopy = $("hero-copy");
+  el.coverageNote = $("coverage-note");
   el.starterSection = $("starter-section");
   el.queryForm = $("query-form");
   el.queryInput = $("query-input");
-  el.filterTicker = $("filter-ticker");
-  el.filterYear = $("filter-year");
   el.submitBtn = $("submit-btn");
-  el.submitLabel = $("submit-label");
-  el.cancelBtn = $("cancel-btn");
+  el.stopBtn = $("stop-btn");
 
-  el.alertBanner = $("alert-banner");
-  el.alertIcon = $("alert-icon");
-  el.alertTitle = $("alert-title");
-  el.alertMessage = $("alert-message");
-  el.alertRetryBtn = $("alert-retry-btn");
-  el.alertSettingsBtn = $("alert-settings-btn");
-
-  el.loadingCard = $("loading-card");
-  el.loadingSubtitle = $("loading-subtitle");
-  el.loadingElapsed = $("loading-elapsed");
-  el.loadingCancelBtn = $("loading-cancel-btn");
-  el.progressStepper = $("progress-stepper");
+  el.feedbackBanner = $("feedback-banner");
+  el.feedbackIcon = $("feedback-icon");
+  el.feedbackTitle = $("feedback-title");
+  el.feedbackMessage = $("feedback-message");
+  el.feedbackRetryBtn = $("feedback-retry-btn");
+  el.loadingStrip = $("loading-strip");
+  el.loadingText = $("loading-text");
 
   el.resultWorkspace = $("result-workspace");
-  el.badgeStrip = $("badge-strip");
+  el.trustSlot = $("trust-slot");
   el.answerText = $("answer-text");
   el.copyAnswerBtn = $("copy-answer-btn");
   el.kpiGrid = $("kpi-grid");
-
-  el.tableToolbar = $("table-toolbar");
+  el.tableCard = $("table-card");
   el.tableMeta = $("table-meta");
-  el.tableScroll = $("table-scroll");
-  el.finTableBody = $("fin-table-body");
   el.tableValueColHeader = $("table-value-col-header");
-  el.tableEmptyState = $("table-empty-state");
-  el.tableEmptyText = $("table-empty-text");
-  el.rerunStructuredBtn = $("rerun-structured-btn");
-  el.copyTableBtn = $("copy-table-btn");
+  el.finTableBody = $("fin-table-body");
   el.exportCsvBtn = $("export-csv-btn");
-  el.jsonViewer = $("json-viewer");
-  el.copyJsonBtn = $("copy-json-btn");
-  el.techGrid = $("tech-grid");
+  el.followupSection = $("followup-section");
+  el.followupChips = $("followup-chips");
 
   el.citationsCount = $("citations-count");
   el.citationsList = $("citations-list");
+  el.historyCard = $("history-card");
   el.historyList = $("history-list");
   el.clearHistoryBtn = $("clear-history-btn");
 
-  el.gatewayUrlInput.value = defaultGatewayUrl();
-
   el.brandHome.addEventListener("click", (ev) => {
     ev.preventDefault();
-    resetToOnboarding();
+    resetToHome();
   });
-  el.newQueryBtn.addEventListener("click", resetToOnboarding);
-  el.statusPill.addEventListener("click", checkGatewayHealth);
-  el.checkHealthBtn.addEventListener("click", checkGatewayHealth);
-  el.settingsToggle.addEventListener("click", () => toggleSettings());
-  el.settingsClose.addEventListener("click", () => toggleSettings(false));
+  el.newQueryBtn.addEventListener("click", resetToHome);
+  el.offlineRetryBtn.addEventListener("click", checkSilentHealth);
 
-  el.optTopK.addEventListener("input", () => {
-    el.optTopKValue.textContent = el.optTopK.value;
+  el.queryInput.addEventListener("input", autoResizeTextarea);
+  el.queryInput.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && !ev.shiftKey) {
+      ev.preventDefault();
+      submitQuestion(el.queryInput.value, true);
+    }
   });
 
   el.queryForm.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    submitAnalysis();
+    submitQuestion(el.queryInput.value, true);
   });
 
-  el.queryInput.addEventListener("keydown", (ev) => {
-    if (ev.key === "Enter" && !ev.shiftKey) {
-      ev.preventDefault();
-      submitAnalysis();
-    }
+  el.stopBtn.addEventListener("click", stopActiveRequest);
+
+  el.feedbackRetryBtn.addEventListener("click", () => {
+    submitQuestion(state.lastQueryText || el.queryInput.value, true);
   });
 
-  // Global keyboard shortcut Ctrl+K / Cmd+K to focus search box
+  // One-click starter cards
+  document.querySelectorAll(".starter-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      if (state.isLoading) return;
+      submitQuestion(card.dataset.query || "", card.dataset.structured !== "false");
+    });
+  });
+
+  el.copyAnswerBtn.addEventListener("click", copyAnswer);
+  el.exportCsvBtn.addEventListener("click", downloadCsv);
+
+  el.clearHistoryBtn.addEventListener("click", () => {
+    state.history = [];
+    window.sessionStorage.removeItem(HISTORY_STORAGE_KEY);
+    renderHistory();
+  });
+
+  // Keyboard shortcut Ctrl+K / Cmd+K to jump straight to question input
   document.addEventListener("keydown", (ev) => {
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
       ev.preventDefault();
@@ -968,66 +784,8 @@ function init() {
     }
   });
 
-  el.cancelBtn.addEventListener("click", cancelActiveRequest);
-  el.loadingCancelBtn.addEventListener("click", cancelActiveRequest);
-
-  el.alertRetryBtn.addEventListener("click", () => {
-    submitAnalysis({ queryOverride: state.lastQueryText || el.queryInput.value });
-  });
-  el.alertSettingsBtn.addEventListener("click", () => toggleSettings(true));
-
-  // One-click starter cards: fill & immediately run analysis
-  document.querySelectorAll(".starter-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      if (state.isLoading) return;
-      el.filterTicker.value = "";
-      el.filterYear.value = "";
-      submitAnalysis({
-        queryOverride: card.dataset.query || "",
-        cacheOverride: card.dataset.cache !== "false",
-        structuredOverride: card.dataset.structured === "true",
-      });
-    });
-  });
-
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
-
-  el.rerunStructuredBtn.addEventListener("click", () => {
-    submitAnalysis({
-      queryOverride: state.lastQueryText || el.queryInput.value,
-      structuredOverride: true,
-    });
-  });
-
-  el.copyAnswerBtn.addEventListener("click", () => {
-    copyTextWithFeedback(el.copyAnswerBtn, el.answerText.textContent || "", "Sao chép");
-  });
-
-  el.copyTableBtn.addEventListener("click", () => {
-    const ext = state.lastPayload && state.lastPayload.extraction;
-    if (!ext) return;
-    const tsv = (ext.line_items || [])
-      .map((i) => `${i.code || ""}\t${i.label_vi || ""}\t${i.period_label || ""}\t${i.value ?? ""}`)
-      .join("\n");
-    copyTextWithFeedback(el.copyTableBtn, tsv, "Sao chép bảng");
-  });
-
-  el.exportCsvBtn.addEventListener("click", downloadCsv);
-
-  el.copyJsonBtn.addEventListener("click", () => {
-    copyTextWithFeedback(el.copyJsonBtn, el.jsonViewer.textContent || "", "Sao chép JSON");
-  });
-
-  el.clearHistoryBtn.addEventListener("click", () => {
-    state.history = [];
-    window.sessionStorage.removeItem(HISTORY_STORAGE_KEY);
-    renderHistory();
-  });
-
   loadHistory();
-  checkGatewayHealth();
+  checkSilentHealth();
 }
 
 document.addEventListener("DOMContentLoaded", init);

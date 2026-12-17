@@ -607,18 +607,21 @@ def test_native_web_ui_routes_cors_and_dropdown_enriched_queries(tmp_path: Path)
         assert root_resp.status_code == 200
         assert "text/html" in root_resp.headers["content-type"]
         assert "Be+Vietnam+Pro" in root_resp.text
-        assert "/ui/styles.css?v=0.5.0" in root_resp.text
-        assert "/ui/app.js?v=0.5.0" in root_resp.text
+        assert "/ui/styles.css?v=0.6.0" in root_resp.text
+        assert "/ui/app.js?v=0.6.0" in root_resp.text
+        assert 'class="skip-link"' in root_resp.text
 
         css_resp = client.get("/ui/styles.css")
         assert css_resp.status_code == 200
         assert "Be Vietnam Pro" in css_resp.text
         assert "tabular-nums" in css_resp.text
+        assert "text-wrap: balance" in css_resp.text
 
         js_resp = client.get("/ui/app.js")
         assert js_resp.status_code == 200
         assert "AbortController" in js_resp.text
         assert "\\uFEFF" in js_resp.text
+        assert "buildFollowUpSuggestions" in js_resp.text
 
         # Wildcard CORS keeps allow_credentials=False
         preflight = client.options(

@@ -188,6 +188,29 @@ def build_freeform_rag_prompt(*, query: str, context_text: str, has_image: bool)
     return prompt
 
 
+_STATEMENT_VI_LABELS: dict[str, str] = {
+    "balance_sheet": "Bảng cân đối kế toán",
+    "income_statement": "Báo cáo kết quả kinh doanh",
+    "cash_flow": "Báo cáo lưu chuyển tiền tệ",
+    "invoice": "Hóa đơn tài chính",
+    "financial_note": "Thuyết minh BCTC",
+    "other": "Báo cáo tài chính",
+}
+_UNIT_VI_LABELS: dict[str, str] = {
+    "VND": "VND",
+    "thousand_VND": "nghìn VND",
+    "million_VND": "triệu VND",
+    "billion_VND": "tỷ VND",
+    "USD": "USD",
+    "unknown": "theo báo cáo",
+}
+_ACCOUNTING_VI_LABELS: dict[str, str] = {
+    "verified": "đã đối chiếu khớp",
+    "mismatch": "cần đối chiếu lại",
+    "not_applicable": "trích đoạn báo cáo",
+}
+
+
 def synthesize_answer_from_extraction(
     extraction: FinancialExtraction,
     accounting_check: AccountingCheckResult,
@@ -195,11 +218,14 @@ def synthesize_answer_from_extraction(
     """Format a concise human-readable Vietnamese summary from validated `FinancialExtraction`."""
     who = extraction.company_ticker or extraction.company_name or "Doanh nghiệp"
     year_txt = f" năm {extraction.fiscal_year}" if extraction.fiscal_year else ""
-    unit_txt = extraction.currency_unit.value
-    header = (
-        f"{who}{year_txt} ({extraction.statement_type.value}, đơn vị: {unit_txt}, "
-        f"kiểm tra kế toán: {accounting_check.status.value})"
+    stmt_txt = _STATEMENT_VI_LABELS.get(
+        extraction.statement_type.value, extraction.statement_type.value
     )
+    unit_txt = _UNIT_VI_LABELS.get(extraction.currency_unit.value, extraction.currency_unit.value)
+    acc_txt = _ACCOUNTING_VI_LABELS.get(
+        accounting_check.status.value, accounting_check.status.value
+    )
+    header = f"{who}{year_txt} ({stmt_txt}, đơn vị: {unit_txt}, {acc_txt})"
 
     highlights: list[str] = []
     for item in extraction.line_items[:6]:
