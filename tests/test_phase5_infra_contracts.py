@@ -47,6 +47,9 @@ def _make_modal_stub() -> types.ModuleType:
         def pip_install(self, *_args: Any, **_kwargs: Any) -> _DummyImage:
             return self
 
+        def uv_pip_install(self, *_args: Any, **_kwargs: Any) -> _DummyImage:
+            return self
+
         def run_function(self, *_args: Any, **_kwargs: Any) -> _DummyImage:
             return self
 

@@ -197,7 +197,12 @@ class RedisSemanticCache:
                     "Connected Redis instance lacks RediSearch module (`FT.INFO` unsupported). "
                     "Use `redis/redis-stack-server` or Redis Cloud with RediSearch enabled."
                 ) from exc
-            if "unknown index" not in msg and "no such index" not in msg:
+            if (
+                "unknown index" not in msg
+                and "no such index" not in msg
+                and "index not found" not in msg
+                and "search_index_not_found" not in msg
+            ):
                 raise
 
         schema = (
@@ -224,7 +229,7 @@ class RedisSemanticCache:
         try:
             ft.create_index(fields=schema, definition=definition)
         except ResponseError as exc:
-            if "index already exists" not in str(exc).lower():
+            if "already exists" not in str(exc).lower():
                 raise
         self._index_ready = True
 

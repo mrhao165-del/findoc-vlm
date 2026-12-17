@@ -20,7 +20,8 @@ from typing import Any
 import modal
 
 APP_NAME = "findoc-vlm-gateway"
-REPO_ROOT = Path(__file__).resolve().parents[2]
+_HERE = Path(__file__).resolve()
+REPO_ROOT = _HERE.parents[2] if len(_HERE.parents) > 2 else _HERE.parent
 HF_BAKED_CACHE = "/opt/hf_cache"
 
 app = modal.App(APP_NAME)
@@ -45,6 +46,8 @@ gateway_image = (
         "httpx>=0.27.0,<1.0.0",
         "numpy>=1.26.0,<3.0.0",
         "pillow>=10.4.0,<12.0.0",
+        "pypdfium2>=4.30.0,<5.0.0",
+        "pyyaml>=6.0.2,<7.0.0",
         "qdrant-client>=1.13.0,<2.0.0",
         "redis>=5.2.0,<6.0.0",
         "celery[redis]>=5.4.0,<6.0.0",
@@ -70,9 +73,13 @@ gateway_image = (
         }
     )
     .run_function(_preload_bge_m3_onnx)
-    .add_local_dir(str(REPO_ROOT / "src"), remote_path="/app/src")
-    .add_local_dir(str(REPO_ROOT / "configs"), remote_path="/app/configs")
 )
+if (REPO_ROOT / "src").is_dir():
+    gateway_image = gateway_image.add_local_dir(str(REPO_ROOT / "src"), remote_path="/app/src")
+if (REPO_ROOT / "configs").is_dir():
+    gateway_image = gateway_image.add_local_dir(
+        str(REPO_ROOT / "configs"), remote_path="/app/configs"
+    )
 
 
 def configure_demo_environment() -> None:
@@ -114,7 +121,7 @@ def configure_demo_environment() -> None:
 @app.function(
     image=gateway_image,
     cpu=2.0,
-    memory=2048,
+    memory=3072,
     secrets=[modal.Secret.from_name("findoc-demo-secrets")],
     scaledown_window=300,
     max_containers=2,

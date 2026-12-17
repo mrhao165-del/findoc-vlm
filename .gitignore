@@ -54,9 +54,12 @@ checkpoints/
 *.sqlite
 *.db
 
-# Re-allow small versioned test fixtures AFTER binary/document wildcard rules
+# Re-allow small versioned test fixtures & README visual assets AFTER binary/document wildcard rules
 !data/sample_fixtures/
 !data/sample_fixtures/**
+!docs/assets/
+!docs/assets/*.png
+!docs/assets/*.jpg
 
 # Reports & local MLflow tracking fallback
 reports/smoke/

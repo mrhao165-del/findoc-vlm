@@ -376,6 +376,46 @@ def test_vector_serialization_validates_dim() -> None:
         vector_to_float32_bytes([0.1, 0.2, 0.3])
 
 
+def test_ensure_index_handles_redis8_search_index_not_found() -> None:
+    """Redis 8 / Redis Cloud returns `SEARCH_INDEX_NOT_FOUND Index not found: ...`."""
+
+    class _Redis8FT:
+        def __init__(self) -> None:
+            self.created = False
+
+        def info(self) -> dict[str, Any]:
+            if not self.created:
+                raise ResponseError("SEARCH_INDEX_NOT_FOUND Index not found: idx:test")
+            return {
+                "attributes": [
+                    ["attribute", "ticker"],
+                    ["attribute", "fiscal_year"],
+                    ["attribute", "fiscal_quarter"],
+                    ["attribute", "pipeline"],
+                    ["attribute", "extract_structured"],
+                    ["attribute", "model_version"],
+                    ["attribute", "query_embedding"],
+                ]
+            }
+
+        def create_index(self, *, fields: Any, definition: Any) -> None:
+            _ = (fields, definition)
+            self.created = True
+
+    class _Redis8Client:
+        def __init__(self) -> None:
+            self._ft = _Redis8FT()
+
+        def ft(self, index_name: str) -> _Redis8FT:
+            _ = index_name
+            return self._ft
+
+    client = _Redis8Client()
+    cache = RedisSemanticCache(client, index_name="idx:test")  # type: ignore[arg-type]
+    cache.ensure_index()
+    assert client._ft.created is True
+
+
 def _live_redis_available(url: str) -> bool:
     try:
         client: redis.Redis[bytes] = redis.Redis.from_url(

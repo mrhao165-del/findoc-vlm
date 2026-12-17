@@ -30,8 +30,14 @@ app = modal.App(APP_NAME)
 hf_cache_volume = modal.Volume.from_name("findoc-hf-cache", create_if_missing=True)
 
 vllm_image = (
-    modal.Image.from_registry("vllm/vllm-openai:v0.8.5.post1", add_python=None)
+    modal.Image.from_registry("nvidia/cuda:12.4.1-devel-ubuntu22.04", add_python="3.11")
     .entrypoint([])
+    .uv_pip_install(
+        "vllm>=0.9.2,<1.0.0",
+        "transformers>=4.52.4,<5.0.0",
+        "qwen-vl-utils>=0.0.10,<1.0.0",
+        "huggingface_hub[hf_transfer]>=0.26.0,<1.0.0",
+    )
     .env(
         {
             "HF_HOME": "/root/.cache/huggingface",
@@ -53,7 +59,7 @@ def build_vllm_serve_command(*, api_key: str, model_id: str = MODEL_ID) -> list[
             "'findoc-demo-secrets' to prevent unauthorized direct calls to the L4 GPU endpoint."
         )
     mm_kwargs = json.dumps({"min_pixels": VLM_MIN_PIXELS, "max_pixels": VLM_MAX_PIXELS})
-    mm_limit = json.dumps({"image": 1})
+    mm_limit = json.dumps({"image": 1, "video": 0})
     return [
         "vllm",
         "serve",
@@ -90,7 +96,7 @@ def build_vllm_serve_command(*, api_key: str, model_id: str = MODEL_ID) -> list[
     timeout=600,
 )
 @modal.concurrent(max_inputs=32)
-@modal.web_server(port=VLLM_PORT, startup_timeout=600)
+@modal.web_server(port=VLLM_PORT, startup_timeout=240)
 def serve() -> None:
     """Launch OpenAI-compatible vLLM server on Modal L4 with scale-to-zero cost protection."""
     api_key = os.environ.get("VLLM_API_KEY", "")
